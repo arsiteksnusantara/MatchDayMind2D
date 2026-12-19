@@ -1,0 +1,458 @@
+object FraTransfers: TFraTransfers
+  Left = 0
+  Height = 620
+  Top = 0
+  Width = 1020
+  ClientHeight = 620
+  ClientWidth = 1020
+  Color = 2758415
+  DoubleBuffered = True
+  Font.Color = 16381425
+  Font.Height = -13
+  Font.Name = 'Segoe UI'
+  ParentBackground = False
+  ParentColor = False
+  TabOrder = 0
+  DesignLeft = 280
+  DesignTop = 140
+  object pnlTopBar: TPanel
+    Left = 0
+    Height = 60
+    Top = 0
+    Width = 1020
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 60
+    ClientWidth = 1020
+    Color = 3153429
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 24
+      Top = 6
+      Width = 280
+      AutoSize = False
+      Caption = 'TRANSFER HUB & SCOUTING'
+      Font.Color = 16381425
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblSummary: TLabel
+      Left = 16
+      Height = 18
+      Top = 32
+      Width = 540
+      AutoSize = False
+      Caption = 'Transfer Budget: $0  |  Avail. Wage: $0/wk'
+      Font.Color = 12100500
+      Font.Height = -12
+      Font.Name = 'Segoe UI'
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblWindowBadge: TLabel
+      Left = 470
+      Height = 18
+      Top = 8
+      Width = 216
+      Alignment = taRightJustify
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      Caption = 'Summer Window OPEN'
+      ParentColor = False
+    end
+    object btnTabMarket: TButton
+      Left = 698
+      Height = 30
+      Top = 15
+      Width = 98
+      Anchors = [akTop, akRight]
+      Caption = 'Market'
+      OnClick = btnTabMarketClick
+      TabOrder = 0
+    end
+    object btnTabShortlist: TButton
+      Left = 802
+      Height = 30
+      Top = 15
+      Width = 98
+      Anchors = [akTop, akRight]
+      Caption = 'Shortlist'
+      OnClick = btnTabShortlistClick
+      TabOrder = 1
+    end
+    object btnTabOffers: TButton
+      Left = 906
+      Height = 30
+      Top = 15
+      Width = 98
+      Anchors = [akTop, akRight]
+      Caption = 'Offers'
+      OnClick = btnTabOffersClick
+      TabOrder = 2
+    end
+  end
+  object pnlBody: TPanel
+    Left = 0
+    Height = 560
+    Top = 60
+    Width = 1020
+    Align = alClient
+    BevelOuter = bvNone
+    BorderWidth = 12
+    ClientHeight = 560
+    ClientWidth = 1020
+    Color = 2758415
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object pnlMarketView: TPanel
+      Left = 12
+      Height = 536
+      Top = 12
+      Width = 996
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 536
+      ClientWidth = 996
+      Color = 3876379
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object pnlFilterBar: TPanel
+        Left = 0
+        Height = 46
+        Top = 0
+        Width = 996
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 46
+        ClientWidth = 996
+        Color = 3153429
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object cbPosFilter: TComboBox
+          Left = 10
+          Height = 25
+          Top = 11
+          Width = 118
+          ItemHeight = 17
+          OnChange = FilterControlChange
+          Style = csDropDownList
+          TabOrder = 0
+        end
+        object cbMarketFilter: TComboBox
+          Left = 136
+          Height = 25
+          Top = 11
+          Width = 160
+          ItemHeight = 17
+          OnChange = FilterControlChange
+          Style = csDropDownList
+          TabOrder = 1
+        end
+        object cbAgeFilter: TComboBox
+          Left = 304
+          Height = 25
+          Top = 11
+          Width = 140
+          ItemHeight = 17
+          OnChange = FilterControlChange
+          Style = csDropDownList
+          TabOrder = 2
+        end
+        object cbSortMode: TComboBox
+          Left = 452
+          Height = 25
+          Top = 11
+          Width = 160
+          ItemHeight = 17
+          OnChange = FilterControlChange
+          Style = csDropDownList
+          TabOrder = 3
+        end
+        object edtSearch: TEdit
+          Left = 620
+          Height = 25
+          Top = 11
+          Width = 266
+          Anchors = [akTop, akLeft, akRight]
+          OnChange = FilterControlChange
+          TabOrder = 4
+          TextHint = 'Search player, position, or club...'
+        end
+        object btnResetFilters: TButton
+          Left = 894
+          Height = 26
+          Top = 10
+          Width = 92
+          Anchors = [akTop, akRight]
+          Caption = 'Reset'
+          OnClick = btnResetFiltersClick
+          TabOrder = 5
+        end
+      end
+      object pnlColHeader: TPanel
+        Left = 0
+        Height = 28
+        Top = 46
+        Width = 996
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 28
+        ClientWidth = 996
+        Color = 2101515
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object pbColHeader: TPaintBox
+          Left = 0
+          Height = 28
+          Top = 0
+          Width = 996
+          Align = alClient
+          OnPaint = pbColHeaderPaint
+        end
+      end
+      object lstMarket: TListBox
+        Left = 0
+        Height = 412
+        Top = 74
+        Width = 996
+        Align = alClient
+        BorderStyle = bsNone
+        Color = 3876379
+        ItemHeight = 36
+        OnDblClick = lstMarketDblClick
+        OnDrawItem = lstMarketDrawItem
+        OnSelectionChange = lstMarketSelectionChange
+        Style = lbOwnerDrawFixed
+        TabOrder = 2
+      end
+      object pnlMarketActions: TPanel
+        Left = 0
+        Height = 50
+        Top = 486
+        Width = 996
+        Align = alBottom
+        BevelOuter = bvNone
+        ClientHeight = 50
+        ClientWidth = 996
+        Color = 2101515
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 3
+        object lblSelectionInfo: TLabel
+          Left = 14
+          Height = 50
+          Top = 0
+          Width = 440
+          Anchors = [akTop, akLeft, akRight]
+          AutoSize = False
+          Caption = '0 players shown'
+          Layout = tlCenter
+          ParentColor = False
+        end
+        object btnViewProfile: TButton
+          Left = 474
+          Height = 30
+          Top = 10
+          Width = 112
+          Anchors = [akTop, akRight]
+          Caption = 'Player Profile'
+          OnClick = btnViewProfileClick
+          TabOrder = 0
+        end
+        object btnScoutPlayer: TButton
+          Left = 594
+          Height = 30
+          Top = 10
+          Width = 116
+          Anchors = [akTop, akRight]
+          Caption = 'Scout Player'
+          OnClick = btnScoutPlayerClick
+          TabOrder = 1
+        end
+        object btnToggleShortlist: TButton
+          Left = 718
+          Height = 30
+          Top = 10
+          Width = 128
+          Anchors = [akTop, akRight]
+          Caption = 'Add Shortlist'
+          OnClick = btnToggleShortlistClick
+          TabOrder = 2
+        end
+        object btnMakeOffer: TButton
+          Left = 854
+          Height = 30
+          Top = 10
+          Width = 130
+          Anchors = [akTop, akRight]
+          Caption = 'Make Offer'
+          OnClick = btnMakeOfferClick
+          TabOrder = 3
+        end
+      end
+    end
+    object pnlOffersView: TPanel
+      Left = 12
+      Height = 536
+      Top = 12
+      Width = 996
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 536
+      ClientWidth = 996
+      Color = 3876379
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      Visible = False
+      object pnlOffersToolbar: TPanel
+        Left = 0
+        Height = 46
+        Top = 0
+        Width = 996
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 46
+        ClientWidth = 996
+        Color = 3153429
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object lblOffersHeader: TLabel
+          Left = 14
+          Height = 46
+          Top = 0
+          Width = 340
+          AutoSize = False
+          Caption = 'CLUB TRANSFER OFFERS (0)'
+          Layout = tlCenter
+          ParentColor = False
+        end
+        object cbOfferFilter: TComboBox
+          Left = 810
+          Height = 25
+          Top = 11
+          Width = 174
+          Anchors = [akTop, akRight]
+          ItemHeight = 17
+          OnChange = cbOfferFilterChange
+          Style = csDropDownList
+          TabOrder = 0
+        end
+      end
+      object pnlOffersColHeader: TPanel
+        Left = 0
+        Height = 28
+        Top = 46
+        Width = 996
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 28
+        ClientWidth = 996
+        Color = 2101515
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object pbOffersColHeader: TPaintBox
+          Left = 0
+          Height = 28
+          Top = 0
+          Width = 996
+          Align = alClient
+          OnPaint = pbOffersColHeaderPaint
+        end
+      end
+      object lstOffers: TListBox
+        Left = 0
+        Height = 412
+        Top = 74
+        Width = 996
+        Align = alClient
+        BorderStyle = bsNone
+        Color = 3876379
+        ItemHeight = 38
+        OnDblClick = lstOffersDblClick
+        OnDrawItem = lstOffersDrawItem
+        OnSelectionChange = lstOffersSelectionChange
+        Style = lbOwnerDrawFixed
+        TabOrder = 2
+      end
+      object pnlOfferActions: TPanel
+        Left = 0
+        Height = 50
+        Top = 486
+        Width = 996
+        Align = alBottom
+        BevelOuter = bvNone
+        ClientHeight = 50
+        ClientWidth = 996
+        Color = 2101515
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 3
+        object lblOfferSelInfo: TLabel
+          Left = 14
+          Height = 50
+          Top = 0
+          Width = 460
+          Anchors = [akTop, akLeft, akRight]
+          AutoSize = False
+          Caption = 'Select an offer to manage'
+          Layout = tlCenter
+          ParentColor = False
+        end
+        object btnOfferProfile: TButton
+          Left = 500
+          Height = 30
+          Top = 10
+          Width = 116
+          Anchors = [akTop, akRight]
+          Caption = 'Player Profile'
+          OnClick = btnOfferProfileClick
+          TabOrder = 0
+        end
+        object btnAcceptOffer: TButton
+          Left = 624
+          Height = 30
+          Top = 10
+          Width = 114
+          Anchors = [akTop, akRight]
+          Caption = 'Accept Bid'
+          OnClick = btnAcceptOfferClick
+          TabOrder = 1
+        end
+        object btnRejectOffer: TButton
+          Left = 746
+          Height = 30
+          Top = 10
+          Width = 114
+          Anchors = [akTop, akRight]
+          Caption = 'Reject Bid'
+          OnClick = btnRejectOfferClick
+          TabOrder = 2
+        end
+        object btnCancelOffer: TButton
+          Left = 868
+          Height = 30
+          Top = 10
+          Width = 116
+          Anchors = [akTop, akRight]
+          Caption = 'Withdraw Bid'
+          OnClick = btnCancelOfferClick
+          TabOrder = 3
+        end
+      end
+    end
+  end
+end
+

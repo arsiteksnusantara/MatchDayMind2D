@@ -1,0 +1,453 @@
+object FraHistory: TFraHistory
+  Left = 0
+  Height = 620
+  Top = 0
+  Width = 1020
+  ClientHeight = 620
+  ClientWidth = 1020
+  Color = 2758415
+  DoubleBuffered = True
+  Font.Color = 16381425
+  Font.Height = -13
+  Font.Name = 'Segoe UI'
+  ParentBackground = False
+  ParentColor = False
+  TabOrder = 0
+  DesignLeft = 280
+  DesignTop = 140
+  object pnlTopBar: TPanel
+    Left = 0
+    Height = 58
+    Top = 0
+    Width = 1020
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 58
+    ClientWidth = 1020
+    Color = 3153429
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 24
+      Top = 6
+      Width = 280
+      AutoSize = False
+      Caption = 'HISTORY & RECORDS'
+      Font.Color = 16381425
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblSummary: TLabel
+      Left = 16
+      Height = 18
+      Top = 32
+      Width = 460
+      AutoSize = False
+      Caption = 'Season 2026/27  |  Archived Seasons: 0'
+      Font.Color = 12100500
+      Font.Height = -12
+      Font.Name = 'Segoe UI'
+      ParentColor = False
+      ParentFont = False
+    end
+    object cbLeague: TComboBox
+      Left = 486
+      Height = 25
+      Top = 16
+      Width = 184
+      Anchors = [akTop, akRight]
+      ItemHeight = 17
+      OnChange = cbLeagueChange
+      Style = csDropDownList
+      TabOrder = 0
+    end
+    object btnTabArchive: TButton
+      Left = 682
+      Height = 30
+      Top = 14
+      Width = 112
+      Anchors = [akTop, akRight]
+      Caption = 'Season Archive'
+      OnClick = btnTabArchiveClick
+      TabOrder = 1
+    end
+    object btnTabLeaders: TButton
+      Left = 800
+      Height = 30
+      Top = 14
+      Width = 108
+      Anchors = [akTop, akRight]
+      Caption = 'Season Leaders'
+      OnClick = btnTabLeadersClick
+      TabOrder = 2
+    end
+    object btnTabResults: TButton
+      Left = 914
+      Height = 30
+      Top = 14
+      Width = 94
+      Anchors = [akTop, akRight]
+      Caption = 'Club Results'
+      OnClick = btnTabResultsClick
+      TabOrder = 3
+    end
+  end
+  object pnlBody: TPanel
+    Left = 0
+    Height = 562
+    Top = 58
+    Width = 1020
+    Align = alClient
+    BevelOuter = bvNone
+    BorderWidth = 12
+    ClientHeight = 562
+    ClientWidth = 1020
+    Color = 2758415
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object pnlArchiveView: TPanel
+      Left = 12
+      Height = 538
+      Top = 12
+      Width = 996
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 538
+      ClientWidth = 996
+      Color = 2758415
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object pnlArchiveLeft: TPanel
+        Left = 0
+        Height = 538
+        Top = 0
+        Width = 674
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 538
+        ClientWidth = 674
+        Color = 3876379
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object pnlArchiveHeaderBar: TPanel
+          Left = 0
+          Height = 40
+          Top = 0
+          Width = 674
+          Align = alTop
+          BevelOuter = bvNone
+          ClientHeight = 40
+          ClientWidth = 674
+          Color = 3153429
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+          object lblArchiveHeader: TLabel
+            Left = 12
+            Height = 40
+            Top = 0
+            Width = 650
+            Align = alClient
+            BorderSpacing.Left = 12
+            BorderSpacing.Right = 12
+            Caption = 'PAST SEASONS ARCHIVE (0)'
+            Layout = tlCenter
+            ParentColor = False
+          end
+        end
+        object pnlArchiveColHdr: TPanel
+          Left = 0
+          Height = 28
+          Top = 40
+          Width = 674
+          Align = alTop
+          BevelOuter = bvNone
+          ClientHeight = 28
+          ClientWidth = 674
+          Color = 2101515
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 1
+          object pbArchiveColHdr: TPaintBox
+            Left = 0
+            Height = 28
+            Top = 0
+            Width = 674
+            Align = alClient
+            OnPaint = pbArchiveColHdrPaint
+          end
+        end
+        object lstArchive: TListBox
+          Left = 0
+          Height = 470
+          Top = 68
+          Width = 674
+          Align = alClient
+          BorderStyle = bsNone
+          Color = 3876379
+          ItemHeight = 36
+          OnDrawItem = lstArchiveDrawItem
+          Style = lbOwnerDrawFixed
+          TabOrder = 2
+        end
+      end
+      object pnlHonorsRight: TPanel
+        Left = 686
+        Height = 538
+        Top = 0
+        Width = 310
+        Align = alRight
+        BorderSpacing.Left = 12
+        BevelOuter = bvNone
+        ClientHeight = 538
+        ClientWidth = 310
+        Color = 3876379
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object pnlHonorsHeaderBar: TPanel
+          Left = 0
+          Height = 40
+          Top = 0
+          Width = 310
+          Align = alTop
+          BevelOuter = bvNone
+          ClientHeight = 40
+          ClientWidth = 310
+          Color = 3153429
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+          object lblHonorsHeader: TLabel
+            Left = 12
+            Height = 40
+            Top = 0
+            Width = 286
+            Align = alClient
+            BorderSpacing.Left = 12
+            BorderSpacing.Right = 12
+            Caption = 'HALL OF CHAMPIONS (0)'
+            Layout = tlCenter
+            ParentColor = False
+          end
+        end
+        object pnlHonorsColHdr: TPanel
+          Left = 0
+          Height = 28
+          Top = 40
+          Width = 310
+          Align = alTop
+          BevelOuter = bvNone
+          ClientHeight = 28
+          ClientWidth = 310
+          Color = 2101515
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 1
+          object pbHonorsColHdr: TPaintBox
+            Left = 0
+            Height = 28
+            Top = 0
+            Width = 310
+            Align = alClient
+            OnPaint = pbHonorsColHdrPaint
+          end
+        end
+        object lstHonors: TListBox
+          Left = 0
+          Height = 470
+          Top = 68
+          Width = 310
+          Align = alClient
+          BorderStyle = bsNone
+          Color = 3876379
+          ItemHeight = 34
+          OnDrawItem = lstHonorsDrawItem
+          Style = lbOwnerDrawFixed
+          TabOrder = 2
+        end
+      end
+    end
+    object pnlLeadersView: TPanel
+      Left = 12
+      Height = 538
+      Top = 12
+      Width = 996
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 538
+      ClientWidth = 996
+      Color = 3876379
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      Visible = False
+      object pnlLeadersToolbar: TPanel
+        Left = 0
+        Height = 44
+        Top = 0
+        Width = 996
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 44
+        ClientWidth = 996
+        Color = 3153429
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object lblLeadersHeader: TLabel
+          Left = 14
+          Height = 44
+          Top = 0
+          Width = 480
+          AutoSize = False
+          Caption = 'SEASON LEADERS'
+          Layout = tlCenter
+          ParentColor = False
+        end
+        object cbLeaderMetric: TComboBox
+          Left = 774
+          Height = 25
+          Top = 10
+          Width = 210
+          Anchors = [akTop, akRight]
+          ItemHeight = 17
+          OnChange = cbLeaderMetricChange
+          Style = csDropDownList
+          TabOrder = 0
+        end
+      end
+      object pnlLeadersColHdr: TPanel
+        Left = 0
+        Height = 28
+        Top = 44
+        Width = 996
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 28
+        ClientWidth = 996
+        Color = 2101515
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object pbLeadersColHdr: TPaintBox
+          Left = 0
+          Height = 28
+          Top = 0
+          Width = 996
+          Align = alClient
+          OnPaint = pbLeadersColHdrPaint
+        end
+      end
+      object lstLeaders: TListBox
+        Left = 0
+        Height = 466
+        Top = 72
+        Width = 996
+        Align = alClient
+        BorderStyle = bsNone
+        Color = 3876379
+        ItemHeight = 34
+        OnDblClick = lstLeadersDblClick
+        OnDrawItem = lstLeadersDrawItem
+        Style = lbOwnerDrawFixed
+        TabOrder = 2
+      end
+    end
+    object pnlResultsView: TPanel
+      Left = 12
+      Height = 538
+      Top = 12
+      Width = 996
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 538
+      ClientWidth = 996
+      Color = 3876379
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      Visible = False
+      object pnlResultsToolbar: TPanel
+        Left = 0
+        Height = 44
+        Top = 0
+        Width = 996
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 44
+        ClientWidth = 996
+        Color = 3153429
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object lblResultsHeader: TLabel
+          Left = 14
+          Height = 44
+          Top = 0
+          Width = 340
+          AutoSize = False
+          Caption = 'SEASON MATCH LOG (0 PLAYED)'
+          Layout = tlCenter
+          ParentColor = False
+        end
+        object lblRecordSummary: TLabel
+          Left = 420
+          Height = 44
+          Top = 0
+          Width = 562
+          Alignment = taRightJustify
+          Anchors = [akTop, akRight]
+          AutoSize = False
+          Caption = 'W 0  |  D 0  |  L 0  |  GF 0  |  GA 0  |  GD 0'
+          Layout = tlCenter
+          ParentColor = False
+        end
+      end
+      object pnlResultsColHdr: TPanel
+        Left = 0
+        Height = 28
+        Top = 44
+        Width = 996
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 28
+        ClientWidth = 996
+        Color = 2101515
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object pbResultsColHdr: TPaintBox
+          Left = 0
+          Height = 28
+          Top = 0
+          Width = 996
+          Align = alClient
+          OnPaint = pbResultsColHdrPaint
+        end
+      end
+      object lstResults: TListBox
+        Left = 0
+        Height = 466
+        Top = 72
+        Width = 996
+        Align = alClient
+        BorderStyle = bsNone
+        Color = 3876379
+        ItemHeight = 36
+        OnDrawItem = lstResultsDrawItem
+        Style = lbOwnerDrawFixed
+        TabOrder = 2
+      end
+    end
+  end
+end
+

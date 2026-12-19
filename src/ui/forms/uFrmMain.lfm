@@ -1,0 +1,744 @@
+object FrmMain: TFrmMain
+  Left = 120
+  Height = 760
+  Top = 60
+  Width = 1280
+  Caption = 'Matchday Mind 2D'
+  ClientHeight = 760
+  ClientWidth = 1280
+  Color = 2758415
+  Constraints.MinHeight = 680
+  Constraints.MinWidth = 1120
+  DoubleBuffered = True
+  Font.Color = 16381425
+  Font.Height = -13
+  Font.Name = 'Segoe UI'
+  KeyPreview = True
+  ParentDoubleBuffered = False
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnKeyDown = FormKeyDown
+  OnShow = FormShow
+  object pnlSidebar: TPanel
+    Left = 0
+    Height = 749
+    Top = 0
+    Width = 216
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 749
+    ClientWidth = 216
+    Color = 3876379
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object pnlBrand: TPanel
+      Left = 0
+      Height = 64
+      Top = 0
+      Width = 216
+      Align = alTop
+      BevelOuter = bvNone
+      ClientHeight = 64
+      ClientWidth = 216
+      Color = 2101515
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object lblAppTitle: TLabel
+        Left = 16
+        Height = 24
+        Top = 10
+        Width = 184
+        AutoSize = False
+        Caption = 'FOOTBALL MGR'
+        Font.Color = 8501520
+        Font.Height = -16
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblAppSeason: TLabel
+        Left = 16
+        Height = 16
+        Top = 36
+        Width = 184
+        AutoSize = False
+        Caption = 'Season 2026/27'
+        Font.Color = 12100500
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+      end
+    end
+    object pnlNavList: TPanel
+      Left = 0
+      Height = 559
+      Top = 64
+      Width = 216
+      Align = alClient
+      BevelOuter = bvNone
+      Color = 3876379
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+    end
+    object pnlSideFooter: TPanel
+      Left = 0
+      Height = 126
+      Top = 623
+      Width = 216
+      Align = alBottom
+      BevelOuter = bvNone
+      ClientHeight = 126
+      ClientWidth = 216
+      Color = 2101515
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      object btnDataEditor: TButton
+        Left = 12
+        Height = 30
+        Top = 12
+        Width = 192
+        Caption = 'Data & Assets (Ctrl+E)'
+        TabOrder = 0
+        OnClick = btnDataEditorClick
+      end
+      object btnSaveGame: TButton
+        Left = 12
+        Height = 30
+        Top = 48
+        Width = 192
+        Caption = 'Save Career (Ctrl+S)'
+        TabOrder = 1
+        OnClick = btnSaveGameClick
+      end
+      object btnCareerMenu: TButton
+        Left = 12
+        Height = 30
+        Top = 84
+        Width = 192
+        Caption = 'New / Load Career'
+        TabOrder = 2
+        OnClick = btnCareerMenuClick
+      end
+    end
+  end
+  object pnlWorkspace: TPanel
+    Left = 216
+    Height = 749
+    Top = 0
+    Width = 1064
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 749
+    ClientWidth = 1064
+    Color = 2758415
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object pnlTopBar: TPanel
+      Left = 0
+      Height = 64
+      Top = 0
+      Width = 1064
+      Align = alTop
+      BevelOuter = bvNone
+      ClientHeight = 64
+      ClientWidth = 1064
+      Color = 2101515
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object pbTopClubLogo: TPaintBox
+        Left = 16
+        Height = 44
+        Top = 10
+        Width = 44
+        OnPaint = pbTopClubLogoPaint
+      end
+      object lblClubHeader: TLabel
+        Left = 70
+        Height = 24
+        Top = 10
+        Width = 410
+        AutoSize = False
+        Caption = 'CLUB NAME'
+        Font.Color = 16381425
+        Font.Height = -16
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblManagerHeader: TLabel
+        Left = 70
+        Height = 16
+        Top = 36
+        Width = 410
+        AutoSize = False
+        Caption = 'Manager: -'
+        Font.Color = 12100500
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblCashBadge: TLabel
+        Left = 490
+        Height = 24
+        Top = 20
+        Width = 170
+        Alignment = taRightJustify
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = 'Cash: $0'
+        Layout = tlCenter
+        ParentColor = False
+      end
+      object lblDateVal: TLabel
+        Left = 674
+        Height = 22
+        Top = 11
+        Width = 210
+        Alignment = taRightJustify
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = 'Sat, 1 Aug 2026'
+        ParentColor = False
+      end
+      object lblWindowVal: TLabel
+        Left = 674
+        Height = 16
+        Top = 35
+        Width = 210
+        Alignment = taRightJustify
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = 'Summer Window Open'
+        ParentColor = False
+      end
+      object btnContinue: TButton
+        Left = 900
+        Height = 36
+        Top = 14
+        Width = 148
+        Anchors = [akTop, akRight]
+        Caption = 'Continue ->'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 0
+        OnClick = btnContinueClick
+      end
+    end
+    object pnlContent: TPanel
+      Left = 0
+      Height = 685
+      Top = 64
+      Width = 1064
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 685
+      ClientWidth = 1064
+      Color = 2758415
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object pnlDashboard: TPanel
+        Left = 0
+        Height = 685
+        Top = 0
+        Width = 1064
+        Align = alClient
+        BevelOuter = bvNone
+        BorderWidth = 14
+        ClientHeight = 685
+        ClientWidth = 1064
+        Color = 2758415
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object pnlDashTopRow: TPanel
+          Left = 14
+          Height = 192
+          Top = 14
+          Width = 1036
+          Align = alTop
+          BevelOuter = bvNone
+          ClientHeight = 192
+          ClientWidth = 1036
+          Color = 2758415
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+          object pnlNextMatchCard: TPanel
+            Left = 0
+            Height = 192
+            Top = 0
+            Width = 532
+            Align = alClient
+            BevelOuter = bvNone
+            ClientHeight = 192
+            ClientWidth = 532
+            Color = 4862002
+            ParentBackground = False
+            ParentColor = False
+            TabOrder = 0
+            object pbNextOppLogo: TPaintBox
+              Left = 432
+              Height = 84
+              Top = 36
+              Width = 84
+              Anchors = [akTop, akRight]
+              OnPaint = pbNextOppLogoPaint
+            end
+            object lblNextMatchHdr: TLabel
+              Left = 16
+              Height = 18
+              Top = 14
+              Width = 500
+              AutoSize = False
+              Caption = 'NEXT FIXTURE'
+              ParentColor = False
+            end
+            object lblNextOpponent: TLabel
+              Left = 16
+              Height = 30
+              Top = 38
+              Width = 404
+              Anchors = [akTop, akLeft, akRight]
+              AutoSize = False
+              Caption = 'vs Opponent'
+              ParentColor = False
+            end
+            object lblNextVenueDate: TLabel
+              Left = 16
+              Height = 20
+              Top = 74
+              Width = 404
+              Anchors = [akTop, akLeft, akRight]
+              AutoSize = False
+              Caption = 'MD 1  |  HOME  |  Date'
+              ParentColor = False
+            end
+            object lblNextCountdown: TLabel
+              Left = 16
+              Height = 20
+              Top = 100
+              Width = 404
+              Anchors = [akTop, akLeft, akRight]
+              AutoSize = False
+              Caption = 'In 3 days'
+              ParentColor = False
+            end
+            object btnDashPlayMatch: TButton
+              Left = 16
+              Height = 34
+              Top = 140
+              Width = 184
+              Caption = 'Advance to Match'
+              TabOrder = 0
+              OnClick = btnDashPlayMatchClick
+            end
+          end
+          object pnlClubPulseCard: TPanel
+            Left = 544
+            Height = 192
+            Top = 0
+            Width = 492
+            Align = alRight
+            BorderSpacing.Left = 12
+            BevelOuter = bvNone
+            ClientHeight = 192
+            ClientWidth = 492
+            Color = 4862002
+            ParentBackground = False
+            ParentColor = False
+            TabOrder = 1
+            object lblPulseHdr: TLabel
+              Left = 16
+              Height = 18
+              Top = 14
+              Width = 460
+              AutoSize = False
+              Caption = 'CLUB PULSE & BOARD STATUS'
+              ParentColor = False
+            end
+            object lblPulseRank: TLabel
+              Left = 16
+              Height = 26
+              Top = 36
+              Width = 460
+              AutoSize = False
+              Caption = '1st in Premier League'
+              ParentColor = False
+            end
+            object lblPulseTarget: TLabel
+              Left = 16
+              Height = 20
+              Top = 64
+              Width = 460
+              AutoSize = False
+              Caption = 'Target: Top 4'
+              ParentColor = False
+            end
+            object lblPulseFormCap: TLabel
+              Left = 16
+              Height = 16
+              Top = 94
+              Width = 210
+              AutoSize = False
+              Caption = 'RECENT FORM'
+              ParentColor = False
+            end
+            object pnlDashFormHost: TPanel
+              Left = 16
+              Height = 28
+              Top = 114
+              Width = 210
+              BevelOuter = bvNone
+              Color = 4862002
+              ParentBackground = False
+              ParentColor = False
+              TabOrder = 0
+            end
+            object lblPulseConfCap: TLabel
+              Left = 246
+              Height = 16
+              Top = 94
+              Width = 230
+              AutoSize = False
+              Caption = 'BOARD CONFIDENCE'
+              ParentColor = False
+            end
+            object pnlDashConfHost: TPanel
+              Left = 246
+              Height = 24
+              Top = 116
+              Width = 230
+              BevelOuter = bvNone
+              Color = 4862002
+              ParentBackground = False
+              ParentColor = False
+              TabOrder = 1
+            end
+          end
+        end
+        object pnlDashBottomRow: TPanel
+          Left = 14
+          Height = 453
+          Top = 218
+          Width = 1036
+          Align = alClient
+          BorderSpacing.Top = 12
+          BevelOuter = bvNone
+          ClientHeight = 453
+          ClientWidth = 1036
+          Color = 2758415
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 1
+          object pnlMiniTableCard: TPanel
+            Left = 0
+            Height = 453
+            Top = 0
+            Width = 604
+            Align = alClient
+            BevelOuter = bvNone
+            ClientHeight = 453
+            ClientWidth = 604
+            Color = 4862002
+            ParentBackground = False
+            ParentColor = False
+            TabOrder = 0
+            object lblMiniTableHdr: TLabel
+              Left = 14
+              Height = 17
+              Top = 6
+              Width = 576
+              Align = alTop
+              BorderSpacing.Left = 14
+              BorderSpacing.Top = 6
+              BorderSpacing.Right = 14
+              Caption = 'LEAGUE STANDINGS'
+              Layout = tlCenter
+              ParentColor = False
+            end
+            object pbMiniTableHdr: TPaintBox
+              Left = 0
+              Height = 26
+              Top = 23
+              Width = 604
+              Align = alTop
+              OnPaint = pbMiniTableHdrPaint
+            end
+            object lstMiniTable: TListBox
+              Left = 0
+              Height = 404
+              Top = 49
+              Width = 604
+              Align = alClient
+              BorderStyle = bsNone
+              Color = 3876379
+              ItemHeight = 28
+              Style = lbOwnerDrawFixed
+              TabOrder = 0
+              OnDrawItem = lstMiniTableDrawItem
+            end
+          end
+          object pnlDashFinanceCard: TPanel
+            Left = 616
+            Height = 453
+            Top = 0
+            Width = 420
+            Align = alRight
+            BorderSpacing.Left = 12
+            BevelOuter = bvNone
+            ClientHeight = 453
+            ClientWidth = 420
+            Color = 4862002
+            ParentBackground = False
+            ParentColor = False
+            TabOrder = 1
+            object lblDashFinHdr: TLabel
+              Left = 16
+              Height = 22
+              Top = 14
+              Width = 388
+              AutoSize = False
+              Caption = 'CLUB OVERVIEW & QUICK ACTIONS'
+              ParentColor = False
+            end
+            object lblDashCash: TLabel
+              Left = 16
+              Height = 24
+              Top = 48
+              Width = 388
+              AutoSize = False
+              Caption = 'Cash Balance: $0'
+              ParentColor = False
+            end
+            object lblDashTransfer: TLabel
+              Left = 16
+              Height = 22
+              Top = 78
+              Width = 388
+              AutoSize = False
+              Caption = 'Transfer Budget: $0'
+              ParentColor = False
+            end
+            object lblDashWage: TLabel
+              Left = 16
+              Height = 22
+              Top = 104
+              Width = 388
+              AutoSize = False
+              Caption = 'Weekly Wages: $0 / $0'
+              ParentColor = False
+            end
+            object lblDashUnread: TLabel
+              Left = 16
+              Height = 22
+              Top = 144
+              Width = 388
+              AutoSize = False
+              Caption = 'Unread Messages: 0'
+              ParentColor = False
+            end
+            object btnDashInbox: TButton
+              Left = 16
+              Height = 34
+              Top = 182
+              Width = 184
+              Caption = 'Open Inbox'
+              TabOrder = 0
+              OnClick = btnDashInboxClick
+            end
+            object btnDashTactics: TButton
+              Left = 212
+              Height = 34
+              Top = 182
+              Width = 192
+              Caption = 'Manage Tactics'
+              TabOrder = 1
+              OnClick = btnDashTacticsClick
+            end
+          end
+        end
+      end
+      object pnlSquadView: TPanel
+        Left = 0
+        Height = 685
+        Top = 0
+        Width = 1064
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 685
+        ClientWidth = 1064
+        Color = 3876379
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        Visible = False
+        object pnlSquadToolbar: TPanel
+          Left = 0
+          Height = 52
+          Top = 0
+          Width = 1064
+          Align = alTop
+          BevelOuter = bvNone
+          ClientHeight = 52
+          ClientWidth = 1064
+          Color = 3153429
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+          object lblSquadTitle: TLabel
+            Left = 16
+            Height = 52
+            Top = 0
+            Width = 380
+            AutoSize = False
+            Caption = 'SQUAD'
+            Layout = tlCenter
+            ParentColor = False
+          end
+          object cbSquadScope: TComboBox
+            Left = 562
+            Height = 25
+            Top = 14
+            Width = 144
+            Anchors = [akTop, akRight]
+            ItemHeight = 17
+            Style = csDropDownList
+            TabOrder = 0
+            OnChange = cbSquadFilterChange
+          end
+          object cbSquadPos: TComboBox
+            Left = 714
+            Height = 25
+            Top = 14
+            Width = 132
+            Anchors = [akTop, akRight]
+            ItemHeight = 17
+            Style = csDropDownList
+            TabOrder = 1
+            OnChange = cbSquadFilterChange
+          end
+          object edtSquadSearch: TEdit
+            Left = 854
+            Height = 25
+            Top = 14
+            Width = 194
+            Anchors = [akTop, akRight]
+            TabOrder = 2
+            TextHint = 'Search player...'
+            OnChange = edtSquadSearchChange
+          end
+        end
+        object pnlSquadGridHost: TPanel
+          Left = 0
+          Height = 633
+          Top = 52
+          Width = 1064
+          Align = alClient
+          BevelOuter = bvNone
+          Color = 3876379
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 1
+        end
+      end
+      object pnlLeagueView: TPanel
+        Left = 0
+        Height = 685
+        Top = 0
+        Width = 1064
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 685
+        ClientWidth = 1064
+        Color = 3876379
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 2
+        Visible = False
+        object pnlLeagueToolbar: TPanel
+          Left = 0
+          Height = 52
+          Top = 0
+          Width = 1064
+          Align = alTop
+          BevelOuter = bvNone
+          ClientHeight = 52
+          ClientWidth = 1064
+          Color = 3153429
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+          object lblLeagueTitle: TLabel
+            Left = 16
+            Height = 52
+            Top = 0
+            Width = 520
+            AutoSize = False
+            Caption = 'LEAGUE STANDINGS'
+            Layout = tlCenter
+            ParentColor = False
+          end
+          object cbLeagueSelect: TComboBox
+            Left = 812
+            Height = 25
+            Top = 14
+            Width = 236
+            Anchors = [akTop, akRight]
+            ItemHeight = 17
+            Style = csDropDownList
+            TabOrder = 0
+            OnChange = cbLeagueSelectChange
+          end
+        end
+        object pnlLeagueColHdr: TPanel
+          Left = 0
+          Height = 28
+          Top = 52
+          Width = 1064
+          Align = alTop
+          BevelOuter = bvNone
+          ClientHeight = 28
+          ClientWidth = 1064
+          Color = 2101515
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 1
+          object pbLeagueColHdr: TPaintBox
+            Left = 0
+            Height = 28
+            Top = 0
+            Width = 1064
+            Align = alClient
+            OnPaint = pbLeagueColHdrPaint
+          end
+        end
+        object lstLeagueTable: TListBox
+          Left = 0
+          Height = 605
+          Top = 80
+          Width = 1064
+          Align = alClient
+          BorderStyle = bsNone
+          Color = 3876379
+          ItemHeight = 34
+          Style = lbOwnerDrawFixed
+          TabOrder = 2
+          OnDrawItem = lstLeagueTableDrawItem
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,540 @@
+object FrmPlayerProfile: TFrmPlayerProfile
+  Left = 320
+  Height = 520
+  Top = 140
+  Width = 760
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsDialog
+  Caption = 'Player Profile'
+  ClientHeight = 520
+  ClientWidth = 760
+  Color = 7030838
+  DoubleBuffered = True
+  Font.Color = 16381425
+  Font.Height = -13
+  Font.Name = 'Segoe UI'
+  KeyPreview = True
+  OnCreate = FormCreate
+  OnKeyDown = FormKeyDown
+  Position = poMainFormCenter
+  LCLVersion = '3.4.0.0'
+  object pnlFrame: TPanel
+    Left = 1
+    Height = 518
+    Top = 1
+    Width = 758
+    Align = alClient
+    BorderSpacing.Around = 1
+    BevelOuter = bvNone
+    ClientHeight = 518
+    ClientWidth = 758
+    Color = 2758415
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object pnlHeader: TPanel
+      Left = 0
+      Height = 76
+      Top = 0
+      Width = 758
+      Align = alTop
+      BevelOuter = bvNone
+      ClientHeight = 76
+      ClientWidth = 758
+      Color = 3153429
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object pbPlayerPhoto: TPaintBox
+        Left = 16
+        Height = 60
+        Top = 8
+        Width = 60
+        OnPaint = pbPlayerPhotoPaint
+      end
+      object pnlPosBadge: TPanel
+        Left = 86
+        Height = 40
+        Top = 18
+        Width = 52
+        BevelOuter = bvNone
+        ClientHeight = 40
+        ClientWidth = 52
+        Color = 8501520
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object lblPosBadge: TLabel
+          Left = 0
+          Height = 40
+          Top = 0
+          Width = 52
+          Align = alClient
+          Alignment = taCenter
+          Caption = 'ST'
+          Font.Color = 16381425
+          Font.Height = -15
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Layout = tlCenter
+          ParentColor = False
+          ParentFont = False
+        end
+      end
+      object lblPlayerName: TLabel
+        Left = 148
+        Height = 28
+        Top = 14
+        Width = 428
+        AutoSize = False
+        Caption = 'Player Name #9'
+        Font.Color = 16381425
+        Font.Height = -20
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblSubHeader: TLabel
+        Left = 148
+        Height = 20
+        Top = 44
+        Width = 428
+        AutoSize = False
+        Caption = 'ENG  |  Age 24  |  Club Name'
+        Font.Color = 12100500
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+      end
+      object pnlRatingsBox: TPanel
+        Left = 588
+        Height = 56
+        Top = 10
+        Width = 154
+        Anchors = [akTop, akRight]
+        BevelOuter = bvNone
+        ClientHeight = 56
+        ClientWidth = 154
+        Color = 2101515
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object lblOvrCaption: TLabel
+          Left = 8
+          Height = 14
+          Top = 6
+          Width = 64
+          Alignment = taCenter
+          AutoSize = False
+          Caption = 'OVR'
+          Font.Color = 9139300
+          Font.Height = -11
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblOvrValue: TLabel
+          Left = 8
+          Height = 28
+          Top = 22
+          Width = 64
+          Alignment = taCenter
+          AutoSize = False
+          Caption = '78'
+          Font.Color = 761589
+          Font.Height = -20
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblPotCaption: TLabel
+          Left = 82
+          Height = 14
+          Top = 6
+          Width = 64
+          Alignment = taCenter
+          AutoSize = False
+          Caption = 'POT'
+          Font.Color = 9139300
+          Font.Height = -11
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object lblPotValue: TLabel
+          Left = 82
+          Height = 28
+          Top = 22
+          Width = 64
+          Alignment = taCenter
+          AutoSize = False
+          Caption = '84'
+          Font.Color = 16155195
+          Font.Height = -20
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+      end
+    end
+    object pnlStatusStrip: TPanel
+      Left = 0
+      Height = 52
+      Top = 76
+      Width = 758
+      Align = alTop
+      BevelOuter = bvNone
+      ClientHeight = 52
+      ClientWidth = 758
+      Color = 3876379
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object lblCondCaption: TLabel
+        Left = 16
+        Height = 14
+        Top = 6
+        Width = 156
+        AutoSize = False
+        Caption = 'CONDITION'
+        ParentColor = False
+      end
+      object pnlCondHost: TPanel
+        Left = 16
+        Height = 20
+        Top = 24
+        Width = 156
+        BevelOuter = bvNone
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+      end
+      object lblSharpCaption: TLabel
+        Left = 190
+        Height = 14
+        Top = 6
+        Width = 156
+        AutoSize = False
+        Caption = 'SHARPNESS'
+        ParentColor = False
+      end
+      object pnlSharpHost: TPanel
+        Left = 190
+        Height = 20
+        Top = 24
+        Width = 156
+        BevelOuter = bvNone
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+      end
+      object lblMoraleCaption: TLabel
+        Left = 364
+        Height = 14
+        Top = 6
+        Width = 156
+        AutoSize = False
+        Caption = 'MORALE'
+        ParentColor = False
+      end
+      object pnlMoraleHost: TPanel
+        Left = 364
+        Height = 20
+        Top = 24
+        Width = 156
+        BevelOuter = bvNone
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 2
+      end
+      object lblFormCaption: TLabel
+        Left = 538
+        Height = 14
+        Top = 6
+        Width = 200
+        AutoSize = False
+        Caption = 'RECENT FORM'
+        ParentColor = False
+      end
+      object pnlFormHost: TPanel
+        Left = 538
+        Height = 22
+        Top = 23
+        Width = 200
+        BevelOuter = bvNone
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 3
+      end
+    end
+    object pnlBody: TPanel
+      Left = 0
+      Height = 334
+      Top = 128
+      Width = 758
+      Align = alClient
+      BevelOuter = bvNone
+      BorderWidth = 12
+      ClientHeight = 334
+      ClientWidth = 758
+      Color = 2758415
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      object pnlLeftAttrs: TPanel
+        Left = 12
+        Height = 310
+        Top = 12
+        Width = 444
+        Align = alLeft
+        BevelOuter = bvNone
+        BorderWidth = 12
+        ClientHeight = 310
+        ClientWidth = 444
+        Color = 4862002
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object lblAttrsHeader: TLabel
+          Left = 12
+          Height = 24
+          Top = 12
+          Width = 420
+          Align = alTop
+          Caption = 'ATTRIBUTES'
+          ParentColor = False
+        end
+        object pbAttributes: TPaintBox
+          Left = 12
+          Height = 262
+          Top = 36
+          Width = 420
+          Align = alClient
+          OnPaint = pbAttributesPaint
+        end
+      end
+      object pnlRightInfo: TPanel
+        Left = 468
+        Height = 310
+        Top = 12
+        Width = 278
+        Align = alClient
+        BorderSpacing.Left = 12
+        BevelOuter = bvNone
+        ClientHeight = 310
+        ClientWidth = 278
+        Color = 2758415
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object pnlContractCard: TPanel
+          Left = 0
+          Height = 148
+          Top = 0
+          Width = 278
+          Align = alTop
+          BevelOuter = bvNone
+          BorderWidth = 12
+          ClientHeight = 148
+          ClientWidth = 278
+          Color = 4862002
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+          object lblContractHeader: TLabel
+            Left = 12
+            Height = 22
+            Top = 12
+            Width = 254
+            Align = alTop
+            Caption = 'CONTRACT & STATUS'
+            ParentColor = False
+          end
+          object pbClubLogo: TPaintBox
+            Left = 222
+            Height = 44
+            Top = 38
+            Width = 44
+            Anchors = [akTop, akRight]
+            OnPaint = pbClubLogoPaint
+          end
+          object lblClubVal: TLabel
+            Left = 12
+            Height = 20
+            Top = 38
+            Width = 202
+            AutoSize = False
+            Caption = 'Club: -'
+            ParentColor = False
+          end
+          object lblValueVal: TLabel
+            Left = 12
+            Height = 20
+            Top = 60
+            Width = 202
+            AutoSize = False
+            Caption = 'Market Value: -'
+            ParentColor = False
+          end
+          object lblWageVal: TLabel
+            Left = 12
+            Height = 20
+            Top = 80
+            Width = 202
+            AutoSize = False
+            Caption = 'Weekly Wage: -'
+            ParentColor = False
+          end
+          object lblContractVal: TLabel
+            Left = 12
+            Height = 20
+            Top = 100
+            Width = 254
+            AutoSize = False
+            Caption = 'Contract: -'
+            ParentColor = False
+          end
+          object lblAvailabilityVal: TLabel
+            Left = 12
+            Height = 20
+            Top = 122
+            Width = 254
+            AutoSize = False
+            Caption = 'Status: FIT'
+            ParentColor = False
+          end
+        end
+        object pnlStatsCard: TPanel
+          Left = 0
+          Height = 150
+          Top = 160
+          Width = 278
+          Align = alClient
+          BorderSpacing.Top = 12
+          BevelOuter = bvNone
+          BorderWidth = 12
+          ClientHeight = 150
+          ClientWidth = 278
+          Color = 4862002
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 1
+          object lblStatsHeader: TLabel
+            Left = 12
+            Height = 22
+            Top = 12
+            Width = 254
+            Align = alTop
+            Caption = 'SEASON STATS & SCOUTING'
+            ParentColor = False
+          end
+          object lblAppsVal: TLabel
+            Left = 12
+            Height = 20
+            Top = 38
+            Width = 254
+            AutoSize = False
+            Caption = 'Appearances: 0'
+            ParentColor = False
+          end
+          object lblGoalsAssistsVal: TLabel
+            Left = 12
+            Height = 20
+            Top = 60
+            Width = 254
+            AutoSize = False
+            Caption = 'Goals: 0   |   Assists: 0'
+            ParentColor = False
+          end
+          object lblAvgRatingVal: TLabel
+            Left = 12
+            Height = 20
+            Top = 82
+            Width = 254
+            AutoSize = False
+            Caption = 'Avg Rating: -'
+            ParentColor = False
+          end
+          object lblDisciplineVal: TLabel
+            Left = 12
+            Height = 20
+            Top = 104
+            Width = 254
+            AutoSize = False
+            Caption = 'Cards: 0Y / 0R'
+            ParentColor = False
+          end
+          object lblScoutVerdictVal: TLabel
+            Left = 12
+            Height = 20
+            Top = 124
+            Width = 254
+            AutoSize = False
+            Caption = 'Scout: -'
+            ParentColor = False
+          end
+        end
+      end
+    end
+    object pnlFooter: TPanel
+      Left = 0
+      Height = 56
+      Top = 462
+      Width = 758
+      Align = alBottom
+      BevelOuter = bvNone
+      ClientHeight = 56
+      ClientWidth = 758
+      Color = 2101515
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 3
+      object btnPrimaryAction: TButton
+        Left = 16
+        Height = 32
+        Top = 12
+        Width = 132
+        Caption = 'Make Offer'
+        OnClick = btnPrimaryActionClick
+        TabOrder = 0
+      end
+      object btnSecondaryAction: TButton
+        Left = 156
+        Height = 32
+        Top = 12
+        Width = 132
+        Caption = 'Add Shortlist'
+        OnClick = btnSecondaryActionClick
+        TabOrder = 1
+      end
+      object btnTertiaryAction: TButton
+        Left = 296
+        Height = 32
+        Top = 12
+        Width = 120
+        Caption = 'Scout Player'
+        OnClick = btnTertiaryActionClick
+        TabOrder = 2
+      end
+      object btnClose: TButton
+        Left = 638
+        Height = 32
+        Top = 12
+        Width = 104
+        Anchors = [akTop, akRight]
+        Cancel = True
+        Caption = 'Close'
+        Default = True
+        ModalResult = 11
+        OnClick = btnCloseClick
+        TabOrder = 3
+      end
+    end
+  end
+end

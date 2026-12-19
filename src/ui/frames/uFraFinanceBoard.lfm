@@ -1,0 +1,561 @@
+object FraFinanceBoard: TFraFinanceBoard
+  Left = 0
+  Height = 620
+  Top = 0
+  Width = 1020
+  ClientHeight = 620
+  ClientWidth = 1020
+  Color = 2758415
+  Font.Color = 16381425
+  Font.Height = -13
+  Font.Name = 'Segoe UI'
+  LCLVersion = '4.8.0.0'
+  ParentBackground = False
+  ParentColor = False
+  ParentFont = False
+  TabOrder = 0
+  DesignLeft = 280
+  DesignTop = 140
+  object pnlTopBar: TPanel
+    Left = 0
+    Height = 58
+    Top = 0
+    Width = 1020
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 58
+    ClientWidth = 1020
+    Color = 3153429
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 24
+      Top = 6
+      Width = 280
+      AutoSize = False
+      Caption = 'FINANCE & BOARDROOM'
+      Font.Color = 16381425
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblSummary: TLabel
+      Left = 16
+      Height = 18
+      Top = 32
+      Width = 520
+      AutoSize = False
+      Caption = 'Club Name  |  Season 2026/27'
+      Font.Color = 12100500
+      Font.Height = -12
+      Font.Name = 'Segoe UI'
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblConfCap: TLabel
+      Left = 660
+      Height = 14
+      Top = 8
+      Width = 186
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      Caption = 'BOARD CONFIDENCE'
+      ParentColor = False
+    end
+    object pnlConfHost: TPanel
+      Left = 660
+      Height = 20
+      Top = 26
+      Width = 186
+      Anchors = [akTop, akRight]
+      BevelOuter = bvNone
+      Color = 3153429
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+    end
+    object pnlBoardBadge: TPanel
+      Left = 860
+      Height = 32
+      Top = 13
+      Width = 144
+      Anchors = [akTop, akRight]
+      BevelOuter = bvNone
+      ClientHeight = 32
+      ClientWidth = 144
+      Color = 1403694
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object lblBoardBadge: TLabel
+        Left = 0
+        Height = 32
+        Top = 0
+        Width = 144
+        Align = alClient
+        Alignment = taCenter
+        Caption = 'SECURE'
+        Layout = tlCenter
+        ParentColor = False
+      end
+    end
+  end
+  object pnlBody: TPanel
+    Left = 0
+    Height = 562
+    Top = 58
+    Width = 1020
+    Align = alClient
+    BevelOuter = bvNone
+    BorderWidth = 12
+    ClientHeight = 562
+    ClientWidth = 1020
+    Color = 2758415
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object pnlLeftFinance: TPanel
+      Left = 12
+      Height = 538
+      Top = 12
+      Width = 514
+      Align = alLeft
+      BevelOuter = bvNone
+      ClientHeight = 538
+      ClientWidth = 514
+      Color = 2758415
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object pnlOverviewCard: TPanel
+        Left = 0
+        Height = 368
+        Top = 0
+        Width = 514
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 368
+        ClientWidth = 514
+        Color = 4862002
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object lblOverviewHeader: TLabel
+          Left = 14
+          Height = 22
+          Top = 12
+          Width = 486
+          AutoSize = False
+          Caption = 'FINANCIAL OVERVIEW & PAYROLL'
+          ParentColor = False
+        end
+        object lblCashCap: TLabel
+          Left = 14
+          Height = 16
+          Top = 42
+          Width = 232
+          AutoSize = False
+          Caption = 'CLUB CASH BALANCE'
+          ParentColor = False
+        end
+        object lblCashVal: TLabel
+          Left = 14
+          Height = 30
+          Top = 58
+          Width = 232
+          AutoSize = False
+          Caption = '$0'
+          ParentColor = False
+        end
+        object lblTransferCap: TLabel
+          Left = 262
+          Height = 16
+          Top = 42
+          Width = 238
+          AutoSize = False
+          Caption = 'TRANSFER BUDGET'
+          ParentColor = False
+        end
+        object lblTransferVal: TLabel
+          Left = 262
+          Height = 30
+          Top = 58
+          Width = 238
+          AutoSize = False
+          Caption = '$0'
+          ParentColor = False
+        end
+        object lblWageBillCap: TLabel
+          Left = 14
+          Height = 16
+          Top = 100
+          Width = 486
+          AutoSize = False
+          Caption = 'WEEKLY WAGE BILL / BUDGET'
+          ParentColor = False
+        end
+        object lblWageBillVal: TLabel
+          Left = 14
+          Height = 20
+          Top = 118
+          Width = 486
+          AutoSize = False
+          Caption = '$0/wk / $0/wk'
+          ParentColor = False
+        end
+        object pnlWageBarHost: TPanel
+          Left = 14
+          Height = 22
+          Top = 142
+          Width = 486
+          Anchors = [akTop, akLeft, akRight]
+          BevelOuter = bvNone
+          Color = 4862002
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+        end
+        object lblWageHeadroomVal: TLabel
+          Left = 14
+          Height = 20
+          Top = 170
+          Width = 486
+          AutoSize = False
+          Caption = 'Available Wage Headroom: $0/wk'
+          ParentColor = False
+        end
+        object lblHealthVal: TLabel
+          Left = 14
+          Height = 20
+          Top = 194
+          Width = 486
+          AutoSize = False
+          Caption = 'Financial Status: HEALTHY'
+          ParentColor = False
+        end
+        object pbFinanceChart: TPaintBox
+          Left = 14
+          Height = 134
+          Top = 222
+          Width = 486
+          Anchors = [akTop, akLeft, akRight, akBottom]
+          OnPaint = pbFinanceChartPaint
+        end
+      end
+      object pnlBudgetAdjustCard: TPanel
+        Left = 0
+        Height = 158
+        Top = 380
+        Width = 514
+        Align = alBottom
+        BorderSpacing.Top = 12
+        BevelOuter = bvNone
+        ClientHeight = 158
+        ClientWidth = 514
+        Color = 4862002
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object lblAdjustHeader: TLabel
+          Left = 14
+          Height = 22
+          Top = 12
+          Width = 486
+          AutoSize = False
+          Caption = 'BUDGET REALLOCATION (TRANSFER <-> WAGES)'
+          ParentColor = False
+        end
+        object lblAdjustDesc: TLabel
+          Left = 14
+          Height = 28
+          Top = 36
+          Width = 486
+          AutoSize = False
+          Caption = 'Rebalance transfer funds and annual wage capacity (52 weeks = 1x transfer equivalent).'
+          ParentColor = False
+          WordWrap = True
+        end
+        object btnShiftToWageSmall: TButton
+          Left = 14
+          Height = 32
+          Top = 74
+          Width = 236
+          Caption = '-$52K Transfer  ->  +$1K/wk Wage'
+          TabOrder = 0
+          OnClick = btnShiftToWageSmallClick
+        end
+        object btnShiftToWageLarge: TButton
+          Left = 14
+          Height = 32
+          Top = 112
+          Width = 236
+          Caption = '-$260K Transfer -> +$5K/wk Wage'
+          TabOrder = 1
+          OnClick = btnShiftToWageLargeClick
+        end
+        object btnShiftToTransSmall: TButton
+          Left = 264
+          Height = 32
+          Top = 74
+          Width = 236
+          Caption = '+$52K Transfer  <-  -$1K/wk Wage'
+          TabOrder = 2
+          OnClick = btnShiftToTransSmallClick
+        end
+        object btnShiftToTransLarge: TButton
+          Left = 264
+          Height = 32
+          Top = 112
+          Width = 236
+          Caption = '+$260K Transfer <- -$5K/wk Wage'
+          TabOrder = 3
+          OnClick = btnShiftToTransLargeClick
+        end
+      end
+    end
+    object pnlRightBoard: TPanel
+      Left = 538
+      Height = 538
+      Top = 12
+      Width = 470
+      Align = alClient
+      BorderSpacing.Left = 12
+      BevelOuter = bvNone
+      ClientHeight = 538
+      ClientWidth = 470
+      Color = 2758415
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object pnlBoardCard: TPanel
+        Left = 0
+        Height = 296
+        Top = 0
+        Width = 470
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 296
+        ClientWidth = 470
+        Color = 4862002
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object lblBoardHeader: TLabel
+          Left = 14
+          Height = 22
+          Top = 12
+          Width = 442
+          AutoSize = False
+          Caption = 'BOARD EXPECTATIONS & JOB SECURITY'
+          ParentColor = False
+        end
+        object lblTargetVal: TLabel
+          Left = 14
+          Height = 20
+          Top = 40
+          Width = 442
+          AutoSize = False
+          Caption = 'Season Objective: -'
+          ParentColor = False
+        end
+        object lblPositionVal: TLabel
+          Left = 14
+          Height = 20
+          Top = 62
+          Width = 442
+          AutoSize = False
+          Caption = 'Current Standing: -'
+          ParentColor = False
+        end
+        object lblManagerRepVal: TLabel
+          Left = 14
+          Height = 20
+          Top = 84
+          Width = 216
+          AutoSize = False
+          Caption = 'Manager Reputation: 50 / 99'
+          ParentColor = False
+        end
+        object lblClubRepVal: TLabel
+          Left = 240
+          Height = 20
+          Top = 84
+          Width = 216
+          Alignment = taRightJustify
+          Anchors = [akTop, akRight]
+          AutoSize = False
+          Caption = 'Club Reputation: 50 / 99'
+          ParentColor = False
+        end
+        object pnlUltimatum: TPanel
+          Left = 14
+          Height = 48
+          Top = 110
+          Width = 442
+          Anchors = [akTop, akLeft, akRight]
+          BevelOuter = bvNone
+          ClientHeight = 48
+          ClientWidth = 442
+          Color = 2500026
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+          Visible = False
+          object lblUltimatumTitle: TLabel
+            Left = 10
+            Height = 18
+            Top = 4
+            Width = 422
+            AutoSize = False
+            Caption = 'BOARD ULTIMATUM ACTIVE'
+            ParentColor = False
+          end
+          object lblUltimatumDetail: TLabel
+            Left = 10
+            Height = 20
+            Top = 22
+            Width = 422
+            AutoSize = False
+            ParentColor = False
+          end
+        end
+        object lblRequestsHeader: TLabel
+          Left = 14
+          Height = 16
+          Top = 168
+          Width = 442
+          AutoSize = False
+          Caption = 'BOARDROOM REQUESTS'
+          ParentColor = False
+        end
+        object btnReqTransfer: TButton
+          Left = 14
+          Height = 30
+          Top = 188
+          Width = 442
+          Anchors = [akTop, akLeft, akRight]
+          Caption = 'Request Extra Transfer Budget'
+          TabOrder = 1
+          OnClick = btnReqTransferClick
+        end
+        object btnReqWage: TButton
+          Left = 14
+          Height = 30
+          Top = 222
+          Width = 442
+          Anchors = [akTop, akLeft, akRight]
+          Caption = 'Request Extra Weekly Wage Budget'
+          TabOrder = 2
+          OnClick = btnReqWageClick
+        end
+        object btnReqTime: TButton
+          Left = 14
+          Height = 30
+          Top = 256
+          Width = 442
+          Anchors = [akTop, akLeft, akRight]
+          Caption = 'Request More Time (Ultimatum Only)'
+          TabOrder = 3
+          OnClick = btnReqTimeClick
+        end
+      end
+      object pnlFacilitiesCard: TPanel
+        Left = 0
+        Height = 230
+        Top = 308
+        Width = 470
+        Align = alClient
+        BorderSpacing.Top = 12
+        BevelOuter = bvNone
+        ClientHeight = 230
+        ClientWidth = 470
+        Color = 4862002
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object lblFacHeader: TLabel
+          Left = 14
+          Height = 22
+          Top = 12
+          Width = 442
+          AutoSize = False
+          Caption = 'STADIUM & CLUB INFRASTRUCTURE'
+          ParentColor = False
+        end
+        object lblStadiumVal: TLabel
+          Left = 14
+          Height = 20
+          Top = 38
+          Width = 442
+          AutoSize = False
+          Caption = 'Stadium: -'
+          ParentColor = False
+        end
+        object lblTrainFacVal: TLabel
+          Left = 14
+          Height = 30
+          Top = 70
+          Width = 248
+          AutoSize = False
+          Caption = 'Training Ground: Level 1 / 5'
+          Layout = tlCenter
+          ParentColor = False
+        end
+        object btnUpTrain: TButton
+          Left = 272
+          Height = 30
+          Top = 70
+          Width = 184
+          Anchors = [akTop, akRight]
+          Caption = 'Upgrade'
+          TabOrder = 0
+          OnClick = btnUpTrainClick
+        end
+        object lblMedFacVal: TLabel
+          Left = 14
+          Height = 30
+          Top = 112
+          Width = 248
+          AutoSize = False
+          Caption = 'Medical Center: Level 1 / 5'
+          Layout = tlCenter
+          ParentColor = False
+        end
+        object btnUpMed: TButton
+          Left = 272
+          Height = 30
+          Top = 112
+          Width = 184
+          Anchors = [akTop, akRight]
+          Caption = 'Upgrade'
+          TabOrder = 1
+          OnClick = btnUpMedClick
+        end
+        object lblYouthFacVal: TLabel
+          Left = 14
+          Height = 30
+          Top = 154
+          Width = 248
+          AutoSize = False
+          Caption = 'Youth Academy: Level 1 / 5'
+          Layout = tlCenter
+          ParentColor = False
+        end
+        object btnUpYouth: TButton
+          Left = 272
+          Height = 30
+          Top = 154
+          Width = 184
+          Anchors = [akTop, akRight]
+          Caption = 'Upgrade'
+          TabOrder = 2
+          OnClick = btnUpYouthClick
+        end
+      end
+    end
+  end
+end

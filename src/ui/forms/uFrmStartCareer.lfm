@@ -1,0 +1,571 @@
+object FrmStartCareer: TFrmStartCareer
+  Left = 260
+  Height = 580
+  Top = 120
+  Width = 860
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsDialog
+  Caption = 'Football Manager - Career Setup'
+  ClientHeight = 580
+  ClientWidth = 860
+  Color = 7030838
+  DoubleBuffered = True
+  Font.Color = 16381425
+  Font.Height = -13
+  Font.Name = 'Segoe UI'
+  KeyPreview = True
+  ParentDoubleBuffered = False
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  OnCreate = FormCreate
+  OnKeyDown = FormKeyDown
+  object pnlFrame: TPanel
+    Left = 1
+    Height = 578
+    Top = 1
+    Width = 858
+    Align = alClient
+    BorderSpacing.Around = 1
+    BevelOuter = bvNone
+    ClientHeight = 578
+    ClientWidth = 858
+    Color = 2758415
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object pnlAccent: TPanel
+      Left = 0
+      Height = 4
+      Top = 0
+      Width = 858
+      Align = alTop
+      BevelOuter = bvNone
+      Color = 8501520
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+    end
+    object pnlHeader: TPanel
+      Left = 0
+      Height = 68
+      Top = 4
+      Width = 858
+      Align = alTop
+      BevelOuter = bvNone
+      ClientHeight = 68
+      ClientWidth = 858
+      Color = 3153429
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object lblTitle: TLabel
+        Left = 18
+        Height = 28
+        Top = 10
+        Width = 420
+        AutoSize = False
+        Caption = 'CAREER SETUP'
+        Font.Color = 16381425
+        Font.Height = -20
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblSubtitle: TLabel
+        Left = 18
+        Height = 18
+        Top = 40
+        Width = 480
+        AutoSize = False
+        Caption = 'Start a new managerial career or continue from a saved slot'
+        Font.Color = 12100500
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        ParentColor = False
+        ParentFont = False
+      end
+      object btnTabNew: TButton
+        Left = 602
+        Height = 32
+        Top = 18
+        Width = 118
+        Anchors = [akTop, akRight]
+        Caption = 'New Career'
+        TabOrder = 0
+        OnClick = btnTabNewClick
+      end
+      object btnTabLoad: TButton
+        Left = 726
+        Height = 32
+        Top = 18
+        Width = 116
+        Anchors = [akTop, akRight]
+        Caption = 'Load Career'
+        TabOrder = 1
+        OnClick = btnTabLoadClick
+      end
+    end
+    object pnlBody: TPanel
+      Left = 0
+      Height = 450
+      Top = 72
+      Width = 858
+      Align = alClient
+      BevelOuter = bvNone
+      BorderWidth = 12
+      ClientHeight = 450
+      ClientWidth = 858
+      Color = 2758415
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      object pnlNewCareer: TPanel
+        Left = 12
+        Height = 426
+        Top = 12
+        Width = 834
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 426
+        ClientWidth = 834
+        Color = 2758415
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object pnlManagerBar: TPanel
+          Left = 0
+          Height = 68
+          Top = 0
+          Width = 834
+          Align = alTop
+          BevelOuter = bvNone
+          ClientHeight = 68
+          ClientWidth = 834
+          Color = 4862002
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+          object lblManagerCap: TLabel
+            Left = 14
+            Height = 16
+            Top = 8
+            Width = 240
+            AutoSize = False
+            Caption = 'MANAGER NAME'
+            ParentColor = False
+          end
+          object edtManagerName: TEdit
+            Left = 14
+            Height = 27
+            Top = 28
+            Width = 250
+            TabOrder = 0
+            Text = 'Manager'
+            OnChange = edtManagerNameChange
+          end
+          object lblSaveNameCap: TLabel
+            Left = 280
+            Height = 16
+            Top = 8
+            Width = 240
+            AutoSize = False
+            Caption = 'SAVE SLOT NAME'
+            ParentColor = False
+          end
+          object edtSaveName: TEdit
+            Left = 280
+            Height = 27
+            Top = 28
+            Width = 250
+            TabOrder = 1
+            Text = 'career_save'
+            OnChange = edtSaveNameChange
+          end
+          object lblLeagueCap: TLabel
+            Left = 546
+            Height = 16
+            Top = 8
+            Width = 274
+            AutoSize = False
+            Caption = 'STARTING LEAGUE'
+            ParentColor = False
+          end
+          object cbLeague: TComboBox
+            Left = 546
+            Height = 25
+            Top = 28
+            Width = 274
+            Anchors = [akTop, akLeft, akRight]
+            ItemHeight = 17
+            Style = csDropDownList
+            TabOrder = 2
+            OnChange = cbLeagueChange
+          end
+        end
+        object pnlClubSplit: TPanel
+          Left = 0
+          Height = 346
+          Top = 80
+          Width = 834
+          Align = alClient
+          BorderSpacing.Top = 12
+          BevelOuter = bvNone
+          ClientHeight = 346
+          ClientWidth = 834
+          Color = 2758415
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 1
+          object pnlClubListHost: TPanel
+            Left = 0
+            Height = 346
+            Top = 0
+            Width = 508
+            Align = alClient
+            BevelOuter = bvNone
+            ClientHeight = 346
+            ClientWidth = 508
+            Color = 3876379
+            ParentBackground = False
+            ParentColor = False
+            TabOrder = 0
+            object pnlClubColHdr: TPanel
+              Left = 0
+              Height = 28
+              Top = 0
+              Width = 508
+              Align = alTop
+              BevelOuter = bvNone
+              ClientHeight = 28
+              ClientWidth = 508
+              Color = 2101515
+              ParentBackground = False
+              ParentColor = False
+              TabOrder = 0
+              object pbClubColHdr: TPaintBox
+                Left = 0
+                Height = 28
+                Top = 0
+                Width = 508
+                Align = alClient
+                OnPaint = pbClubColHdrPaint
+              end
+            end
+            object lstClubs: TListBox
+              Left = 0
+              Height = 318
+              Top = 28
+              Width = 508
+              Align = alClient
+              BorderStyle = bsNone
+              Color = 3876379
+              ItemHeight = 36
+              Style = lbOwnerDrawFixed
+              TabOrder = 1
+              OnDblClick = lstClubsDblClick
+              OnDrawItem = lstClubsDrawItem
+              OnSelectionChange = lstClubsSelectionChange
+            end
+          end
+          object pnlClubPreview: TPanel
+            Left = 520
+            Height = 346
+            Top = 0
+            Width = 314
+            Align = alRight
+            BorderSpacing.Left = 12
+            BevelOuter = bvNone
+            ClientHeight = 346
+            ClientWidth = 314
+            Color = 4862002
+            ParentBackground = False
+            ParentColor = False
+            TabOrder = 1
+            object lblPreviewHeader: TLabel
+              Left = 14
+              Height = 16
+              Top = 12
+              Width = 286
+              AutoSize = False
+              Caption = 'CLUB DOSSIER'
+              ParentColor = False
+            end
+            object pbClubLogo: TPaintBox
+              Left = 14
+              Height = 52
+              Top = 32
+              Width = 52
+              OnPaint = pbClubLogoPaint
+            end
+            object lblClubName: TLabel
+              Left = 74
+              Height = 24
+              Top = 34
+              Width = 226
+              AutoSize = False
+              Caption = 'Select a Club'
+              ParentColor = False
+            end
+            object lblClubLeague: TLabel
+              Left = 74
+              Height = 18
+              Top = 60
+              Width = 226
+              AutoSize = False
+              Caption = '-'
+              ParentColor = False
+            end
+            object lblRepCap: TLabel
+              Left = 14
+              Height = 16
+              Top = 92
+              Width = 286
+              AutoSize = False
+              Caption = 'CLUB REPUTATION'
+              ParentColor = False
+            end
+            object pnlRepBarHost: TPanel
+              Left = 14
+              Height = 20
+              Top = 110
+              Width = 286
+              BevelOuter = bvNone
+              Color = 4862002
+              ParentBackground = False
+              ParentColor = False
+              TabOrder = 0
+            end
+            object lblStadiumVal: TLabel
+              Left = 14
+              Height = 20
+              Top = 140
+              Width = 286
+              AutoSize = False
+              Caption = 'Stadium: -'
+              ParentColor = False
+            end
+            object lblTargetVal: TLabel
+              Left = 14
+              Height = 20
+              Top = 166
+              Width = 286
+              AutoSize = False
+              Caption = 'Board Target: -'
+              ParentColor = False
+            end
+            object lblCashVal: TLabel
+              Left = 14
+              Height = 20
+              Top = 198
+              Width = 286
+              AutoSize = False
+              Caption = 'Cash Balance: -'
+              ParentColor = False
+            end
+            object lblTransferVal: TLabel
+              Left = 14
+              Height = 20
+              Top = 222
+              Width = 286
+              AutoSize = False
+              Caption = 'Transfer Budget: -'
+              ParentColor = False
+            end
+            object lblWageVal: TLabel
+              Left = 14
+              Height = 20
+              Top = 246
+              Width = 286
+              AutoSize = False
+              Caption = 'Wage Budget: -'
+              ParentColor = False
+            end
+            object lblSquadVal: TLabel
+              Left = 14
+              Height = 20
+              Top = 278
+              Width = 286
+              AutoSize = False
+              Caption = 'Squad Size: -'
+              ParentColor = False
+            end
+            object lblAvgOvrVal: TLabel
+              Left = 14
+              Height = 20
+              Top = 302
+              Width = 286
+              AutoSize = False
+              Caption = 'Squad Avg OVR: -'
+              ParentColor = False
+            end
+          end
+        end
+      end
+      object pnlLoadCareer: TPanel
+        Left = 12
+        Height = 426
+        Top = 12
+        Width = 834
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 426
+        ClientWidth = 834
+        Color = 3876379
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        Visible = False
+        object pnlLoadHdr: TPanel
+          Left = 0
+          Height = 48
+          Top = 0
+          Width = 834
+          Align = alTop
+          BevelOuter = bvNone
+          ClientHeight = 48
+          ClientWidth = 834
+          Color = 3153429
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 0
+          object lblLoadHeader: TLabel
+            Left = 14
+            Height = 20
+            Top = 6
+            Width = 340
+            AutoSize = False
+            Caption = 'SAVED CAREERS (0)'
+            ParentColor = False
+          end
+          object lblSaveDirInfo: TLabel
+            Left = 14
+            Height = 16
+            Top = 26
+            Width = 680
+            Anchors = [akTop, akLeft, akRight]
+            AutoSize = False
+            Caption = 'Folder:'
+            ParentColor = False
+          end
+          object btnRefreshSaves: TButton
+            Left = 724
+            Height = 28
+            Top = 10
+            Width = 96
+            Anchors = [akTop, akRight]
+            Caption = 'Refresh'
+            TabOrder = 0
+            OnClick = btnRefreshSavesClick
+          end
+        end
+        object pnlSaveColHdr: TPanel
+          Left = 0
+          Height = 28
+          Top = 48
+          Width = 834
+          Align = alTop
+          BevelOuter = bvNone
+          ClientHeight = 28
+          ClientWidth = 834
+          Color = 2101515
+          ParentBackground = False
+          ParentColor = False
+          TabOrder = 1
+          object pbSaveColHdr: TPaintBox
+            Left = 0
+            Height = 28
+            Top = 0
+            Width = 834
+            Align = alClient
+            OnPaint = pbSaveColHdrPaint
+          end
+        end
+        object lstSaves: TListBox
+          Left = 0
+          Height = 350
+          Top = 76
+          Width = 834
+          Align = alClient
+          BorderStyle = bsNone
+          Color = 3876379
+          ItemHeight = 40
+          Style = lbOwnerDrawFixed
+          TabOrder = 2
+          OnDblClick = lstSavesDblClick
+          OnDrawItem = lstSavesDrawItem
+          OnSelectionChange = lstSavesSelectionChange
+        end
+      end
+    end
+    object pnlFooter: TPanel
+      Left = 0
+      Height = 56
+      Top = 522
+      Width = 858
+      Align = alBottom
+      BevelOuter = bvNone
+      ClientHeight = 56
+      ClientWidth = 858
+      Color = 2101515
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 3
+      object lblStatusHint: TLabel
+        Left = 16
+        Height = 56
+        Top = 0
+        Width = 444
+        Anchors = [akTop, akLeft, akRight]
+        AutoSize = False
+        Caption = 'Ready'
+        Layout = tlCenter
+        ParentColor = False
+      end
+      object btnDataEditor: TButton
+        Left = 472
+        Height = 32
+        Top = 12
+        Width = 120
+        Anchors = [akTop, akRight]
+        Caption = 'Data & Assets'
+        TabOrder = 0
+        OnClick = btnDataEditorClick
+      end
+      object btnDeleteSave: TButton
+        Left = 472
+        Height = 32
+        Top = 12
+        Width = 120
+        Anchors = [akTop, akRight]
+        Caption = 'Delete Save'
+        TabOrder = 1
+        Visible = False
+        OnClick = btnDeleteSaveClick
+      end
+      object btnCancel: TButton
+        Left = 602
+        Height = 32
+        Top = 12
+        Width = 104
+        Anchors = [akTop, akRight]
+        Cancel = True
+        Caption = 'Cancel'
+        ModalResult = 2
+        TabOrder = 2
+        OnClick = btnCancelClick
+      end
+      object btnPrimary: TButton
+        Left = 714
+        Height = 32
+        Top = 12
+        Width = 128
+        Anchors = [akTop, akRight]
+        Caption = 'Start Career'
+        Default = True
+        TabOrder = 3
+        OnClick = btnPrimaryClick
+      end
+    end
+  end
+end

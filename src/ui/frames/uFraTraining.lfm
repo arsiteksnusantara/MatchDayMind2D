@@ -1,0 +1,433 @@
+object FraTraining: TFraTraining
+  Left = 0
+  Height = 620
+  Top = 0
+  Width = 1020
+  ClientHeight = 620
+  ClientWidth = 1020
+  Color = 2758415
+  Font.Color = 16381425
+  Font.Height = -13
+  Font.Name = 'Segoe UI'
+  LCLVersion = '4.8.0.0'
+  ParentBackground = False
+  ParentColor = False
+  ParentFont = False
+  TabOrder = 0
+  DesignLeft = 280
+  DesignTop = 140
+  object pnlTopBar: TPanel
+    Left = 0
+    Height = 56
+    Top = 0
+    Width = 1020
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 56
+    ClientWidth = 1020
+    Color = 3153429
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 24
+      Top = 6
+      Width = 280
+      AutoSize = False
+      Caption = 'TRAINING & MEDICAL CENTER'
+      Font.Color = 16381425
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblSummary: TLabel
+      Left = 16
+      Height = 18
+      Top = 31
+      Width = 540
+      AutoSize = False
+      Caption = 'Active: 0  |  Injured: 0'
+      Font.Color = 12100500
+      Font.Height = -12
+      Font.Name = 'Segoe UI'
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblAvgCondCap: TLabel
+      Left = 674
+      Height = 14
+      Top = 8
+      Width = 156
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      Caption = 'AVG SQUAD CONDITION'
+      ParentColor = False
+    end
+    object pnlAvgCondHost: TPanel
+      Left = 674
+      Height = 20
+      Top = 26
+      Width = 156
+      Anchors = [akTop, akRight]
+      BevelOuter = bvNone
+      Color = 3153429
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+    end
+    object lblAvgSharpCap: TLabel
+      Left = 846
+      Height = 14
+      Top = 8
+      Width = 156
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      Caption = 'AVG MATCH SHARPNESS'
+      ParentColor = False
+    end
+    object pnlAvgSharpHost: TPanel
+      Left = 846
+      Height = 20
+      Top = 26
+      Width = 156
+      Anchors = [akTop, akRight]
+      BevelOuter = bvNone
+      Color = 3153429
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+    end
+  end
+  object pnlBody: TPanel
+    Left = 0
+    Height = 564
+    Top = 56
+    Width = 1020
+    Align = alClient
+    BevelOuter = bvNone
+    BorderWidth = 12
+    ClientHeight = 564
+    ClientWidth = 1020
+    Color = 2758415
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object pnlLeftConfig: TPanel
+      Left = 12
+      Height = 540
+      Top = 12
+      Width = 310
+      Align = alLeft
+      BevelOuter = bvNone
+      ClientHeight = 540
+      ClientWidth = 310
+      Color = 2758415
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object pnlScheduleCard: TPanel
+        Left = 0
+        Height = 264
+        Top = 0
+        Width = 310
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 264
+        ClientWidth = 310
+        Color = 4862002
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object lblScheduleHeader: TLabel
+          Left = 14
+          Height = 22
+          Top = 12
+          Width = 282
+          AutoSize = False
+          Caption = 'WEEKLY TRAINING SCHEDULE'
+          ParentColor = False
+        end
+        object lblFocusCap: TLabel
+          Left = 14
+          Height = 16
+          Top = 42
+          Width = 282
+          AutoSize = False
+          Caption = 'PRIMARY FOCUS'
+          ParentColor = False
+        end
+        object cbFocus: TComboBox
+          Left = 14
+          Height = 25
+          Top = 60
+          Width = 282
+          ItemHeight = 17
+          Style = csDropDownList
+          TabOrder = 0
+          OnChange = cbFocusChange
+        end
+        object lblIntensityCap: TLabel
+          Left = 14
+          Height = 16
+          Top = 96
+          Width = 282
+          AutoSize = False
+          Caption = 'WORKLOAD INTENSITY'
+          ParentColor = False
+        end
+        object cbIntensity: TComboBox
+          Left = 14
+          Height = 25
+          Top = 114
+          Width = 282
+          ItemHeight = 17
+          Style = csDropDownList
+          TabOrder = 1
+          OnChange = cbIntensityChange
+        end
+        object lblFocusDesc: TLabel
+          Left = 14
+          Height = 18
+          Top = 148
+          Width = 282
+          AutoSize = False
+          Caption = 'Focus: Physical  |  Intensity: Medium'
+          ParentColor = False
+        end
+        object lblImpactCond: TLabel
+          Left = 14
+          Height = 20
+          Top = 172
+          Width = 282
+          AutoSize = False
+          Caption = 'Condition Effect: -'
+          ParentColor = False
+        end
+        object lblImpactSharp: TLabel
+          Left = 14
+          Height = 20
+          Top = 194
+          Width = 282
+          AutoSize = False
+          Caption = 'Sharpness Gain: -'
+          ParentColor = False
+        end
+        object lblImpactFam: TLabel
+          Left = 14
+          Height = 20
+          Top = 216
+          Width = 282
+          AutoSize = False
+          Caption = 'Familiarity Gain: -'
+          ParentColor = False
+        end
+        object lblImpactRisk: TLabel
+          Left = 14
+          Height = 20
+          Top = 238
+          Width = 282
+          AutoSize = False
+          Caption = 'Base Injury Risk: -'
+          ParentColor = False
+        end
+      end
+      object pnlFacilityCard: TPanel
+        Left = 0
+        Height = 264
+        Top = 276
+        Width = 310
+        Align = alClient
+        BorderSpacing.Top = 12
+        BevelOuter = bvNone
+        ClientHeight = 264
+        ClientWidth = 310
+        Color = 4862002
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object lblFacilityHeader: TLabel
+          Left = 14
+          Height = 22
+          Top = 12
+          Width = 282
+          AutoSize = False
+          Caption = 'FACILITIES & STAFF'
+          ParentColor = False
+        end
+        object lblTrainFacVal: TLabel
+          Left = 14
+          Height = 20
+          Top = 42
+          Width = 282
+          AutoSize = False
+          Caption = 'Training Ground: Lvl 1/5'
+          ParentColor = False
+        end
+        object btnUpgradeTrain: TButton
+          Left = 14
+          Height = 28
+          Top = 66
+          Width = 282
+          Caption = 'Upgrade Training Ground'
+          TabOrder = 0
+          OnClick = btnUpgradeTrainClick
+        end
+        object lblMedFacVal: TLabel
+          Left = 14
+          Height = 20
+          Top = 108
+          Width = 282
+          AutoSize = False
+          Caption = 'Medical Center: Lvl 1/5'
+          ParentColor = False
+        end
+        object btnUpgradeMed: TButton
+          Left = 14
+          Height = 28
+          Top = 132
+          Width = 282
+          Caption = 'Upgrade Medical Center'
+          TabOrder = 1
+          OnClick = btnUpgradeMedClick
+        end
+        object lblStaffHeader: TLabel
+          Left = 14
+          Height = 18
+          Top = 178
+          Width = 282
+          AutoSize = False
+          Caption = 'KEY COACHING & MEDICAL STAFF'
+          ParentColor = False
+        end
+        object lblAsstBonusVal: TLabel
+          Left = 14
+          Height = 20
+          Top = 200
+          Width = 282
+          AutoSize = False
+          Caption = 'Assistant: -'
+          ParentColor = False
+        end
+        object lblMedBonusVal: TLabel
+          Left = 14
+          Height = 20
+          Top = 224
+          Width = 282
+          AutoSize = False
+          Caption = 'Head of Medical: -'
+          ParentColor = False
+        end
+      end
+    end
+    object pnlRightSquad: TPanel
+      Left = 334
+      Height = 540
+      Top = 12
+      Width = 674
+      Align = alClient
+      BorderSpacing.Left = 12
+      BevelOuter = bvNone
+      ClientHeight = 540
+      ClientWidth = 674
+      Color = 3876379
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object pnlSquadToolbar: TPanel
+        Left = 0
+        Height = 46
+        Top = 0
+        Width = 674
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 46
+        ClientWidth = 674
+        Color = 3153429
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object lblSquadHeader: TLabel
+          Left = 12
+          Height = 46
+          Top = 0
+          Width = 178
+          AutoSize = False
+          Caption = 'SQUAD WORKLOAD'
+          Layout = tlCenter
+          ParentColor = False
+        end
+        object cbStatusFilter: TComboBox
+          Left = 200
+          Height = 25
+          Top = 11
+          Width = 146
+          Anchors = [akTop, akRight]
+          ItemHeight = 17
+          Style = csDropDownList
+          TabOrder = 0
+          OnChange = cbStatusFilterChange
+        end
+        object cbSortMode: TComboBox
+          Left = 354
+          Height = 25
+          Top = 11
+          Width = 146
+          Anchors = [akTop, akRight]
+          ItemHeight = 17
+          Style = csDropDownList
+          TabOrder = 1
+          OnChange = cbSortModeChange
+        end
+        object edtSearch: TEdit
+          Left = 508
+          Height = 25
+          Top = 11
+          Width = 154
+          Anchors = [akTop, akRight]
+          TabOrder = 2
+          TextHint = 'Search player...'
+          OnChange = edtSearchChange
+        end
+      end
+      object pnlColHeader: TPanel
+        Left = 0
+        Height = 28
+        Top = 46
+        Width = 674
+        Align = alTop
+        BevelOuter = bvNone
+        ClientHeight = 28
+        ClientWidth = 674
+        Color = 2101515
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object pbColHeader: TPaintBox
+          Left = 0
+          Height = 28
+          Top = 0
+          Width = 674
+          Align = alClient
+          OnPaint = pbColHeaderPaint
+        end
+      end
+      object lstPlayers: TListBox
+        Left = 0
+        Height = 466
+        Top = 74
+        Width = 674
+        Align = alClient
+        BorderStyle = bsNone
+        Color = 3876379
+        ItemHeight = 34
+        Style = lbOwnerDrawFixed
+        TabOrder = 2
+        OnDblClick = lstPlayersDblClick
+        OnDrawItem = lstPlayersDrawItem
+      end
+    end
+  end
+end
