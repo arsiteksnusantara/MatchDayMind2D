@@ -1,4 +1,7 @@
 ### MatchDay-Mind-2D
+![Lazarus Supported](https://img.shields.io/badge/Lazarus-Supported-blue.svg)
+![FPC Supported](https://img.shields.io/badge/FPC-Supported-yellow.svg)
+![BGRABitmap](https://img.shields.io/badge/Dependency-BGRABitmap-brightgreen.svg)
 
 A 2D football club management simulation game built with Lazarus / Free Pascal featuring an interactive live match engine, tactical formations, fog-of-war transfers, finances & board confidence, and a built-in database & asset editor.
 
