@@ -22,7 +22,8 @@ A 2D football club management simulation game built with Lazarus / Free Pascal f
 
 ## License
 
-This project uses the independent title **MatchDay Mind 2D**. GNU GPL3 if publishing as open source.
+This project is licensed under the GNU General Public License v3.0 — see the [LICENSE](LICENSE) file for details.  
+*(Note: `BASS` audio library is subject to its own licensing terms by Un4seen Developments.)*
 
 
 
