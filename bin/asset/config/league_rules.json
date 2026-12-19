@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "country": "England",
+    "currency": "GBP",
+    "mvp_divisions_count": 2
+  },
+  "season_calendar": {
+    "start_month": 7,
+    "start_day": 1,
+    "match_season_start_month": 8,
+    "match_season_end_month": 5,
+    "end_month": 6,
+    "end_day": 30,
+    "academy_intake_month": 3,
+    "academy_intake_day": 15,
+    "transfer_windows": [
+      { "name": "Summer Window", "start_month": 7, "start_day": 1, "end_month": 8, "end_day": 31 },
+      { "name": "Winter Window", "start_month": 1, "start_day": 1, "end_month": 1, "end_day": 31 }
+    ]
+  },
+  "scoring_and_tiebreakers": {
+    "points_win": 3,
+    "points_draw": 1,
+    "points_loss": 0,
+    "tiebreakers": [
+      "points",
+      "goal_difference",
+      "goals_for",
+      "head_to_head",
+      "club_name"
+    ]
+  },
+  "divisions": [
+    {
+      "id": 1,
+      "tier": 1,
+      "name": "National Championship",
+      "short_name": "CHAMP",
+      "team_count": 16,
+      "matches_per_team": 30,
+      "promotion_spots": 0,
+      "relegation_spots": 2,
+      "base_reputation": 70,
+      "prize_pool": {
+        "champion": 4500000,
+        "per_rank_drop": 220000,
+        "minimum_payout": 1000000
+      },
+      "tv_revenue_annual": 3200000,
+      "base_ticket_price": 28
+    },
+    {
+      "id": 2,
+      "tier": 2,
+      "name": "EFL League One",
+      "short_name": "L1",
+      "team_count": 16,
+      "matches_per_team": 30,
+      "promotion_spots": 2,
+      "relegation_spots": 0,
+      "base_reputation": 50,
+      "prize_pool": {
+        "champion": 1800000,
+        "per_rank_drop": 85000,
+        "minimum_payout": 400000
+      },
+      "tv_revenue_annual": 1100000,
+      "base_ticket_price": 18
+    }
+  ],
+  "squad_and_match_rules": {
+    "min_squad_size": 18,
+    "max_squad_size": 32,
+    "starting_xi": 11,
+    "max_substitutes_bench": 7,
+    "max_substitutions_used": 5,
+    "yellow_cards_for_suspension": 5,
+    "red_card_suspension_matches": 2
+  },
+  "financial_rules": {
+    "ffp_max_wage_to_revenue_ratio": 0.70,
+    "ffp_warning_wage_to_revenue_ratio": 0.65,
+    "board_operational_reserve_ratio": 0.15,
+    "wage_role_caps": {
+      "star": 1.00,
+      "first_team": 0.75,
+      "rotation": 0.45,
+      "backup_youth": 0.25
+    },
+    "promotion_wage_rise_ratio": 0.20,
+    "relegation_wage_cut_ratio": 0.30
+  },
+  "academy_and_lifecycle": {
+    "intake_min_players": 6,
+    "intake_max_players": 10,
+    "intake_age_min": 15,
+    "intake_age_max": 17,
+    "quality_pyramid": {
+      "squad_filler_ratio": 0.55,
+      "rotation_prospect_ratio": 0.30,
+      "club_star_prospect_ratio": 0.12,
+      "wonderkid_ratio": 0.03
+    },
+    "retirement_age_outfield_start": 33,
+    "retirement_age_gk_start": 36
+  },
+  "board_confidence": {
+    "weights": {
+      "competition_performance": 0.55,
+      "financial_health": 0.25,
+      "club_philosophy": 0.20
+    },
+    "warning_threshold": 49,
+    "ultimatum_threshold": 35,
+    "sack_threshold": 20,
+    "request_unlock_threshold": 70
+  }
+}
+

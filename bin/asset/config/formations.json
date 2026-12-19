@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "pitch_zones": 18,
+    "coordinate_system": "normalized_top_down_attack_up"
+  },
+  "formations": [
+    {
+      "id": "4-3-3",
+      "name": "4-3-3 Attack (Fluid)",
+      "style": "Attacking",
+      "slots": [
+        { "slot": 1,  "pos": "GK", "default_role": "Sweeper Keeper",     "base_zone": 17, "attack_zone": 14, "defense_zone": 17, "x": 0.50, "y": 0.90 },
+        { "slot": 2,  "pos": "LB", "default_role": "Full Back",          "base_zone": 13, "attack_zone": 10, "defense_zone": 16, "x": 0.14, "y": 0.72 },
+        { "slot": 3,  "pos": "CB", "default_role": "Ball-Playing Def",   "base_zone": 14, "attack_zone": 11, "defense_zone": 17, "x": 0.36, "y": 0.77 },
+        { "slot": 4,  "pos": "CB", "default_role": "No-Nonsense CB",     "base_zone": 14, "attack_zone": 11, "defense_zone": 17, "x": 0.64, "y": 0.77 },
+        { "slot": 5,  "pos": "RB", "default_role": "Wing Back",          "base_zone": 15, "attack_zone": 12, "defense_zone": 18, "x": 0.86, "y": 0.72 },
+        { "slot": 6,  "pos": "DM", "default_role": "Destroyer",          "base_zone": 11, "attack_zone": 8,  "defense_zone": 14, "x": 0.50, "y": 0.62 },
+        { "slot": 7,  "pos": "CM", "default_role": "Box-to-Box",         "base_zone": 8,  "attack_zone": 5,  "defense_zone": 11, "x": 0.35, "y": 0.46 },
+        { "slot": 8,  "pos": "AM", "default_role": "Advanced Playmaker", "base_zone": 8,  "attack_zone": 5,  "defense_zone": 11, "x": 0.65, "y": 0.38 },
+        { "slot": 9,  "pos": "LW", "default_role": "Winger",             "base_zone": 4,  "attack_zone": 1,  "defense_zone": 7,  "x": 0.16, "y": 0.28 },
+        { "slot": 10, "pos": "RW", "default_role": "Inside Forward",     "base_zone": 6,  "attack_zone": 3,  "defense_zone": 9,  "x": 0.84, "y": 0.28 },
+        { "slot": 11, "pos": "ST", "default_role": "Poacher",            "base_zone": 2,  "attack_zone": 2,  "defense_zone": 5,  "x": 0.50, "y": 0.15 }
+      ]
+    },
+    {
+      "id": "4-4-2",
+      "name": "4-4-2 Classic",
+      "style": "Balanced",
+      "slots": [
+        { "slot": 1,  "pos": "GK", "default_role": "Goalkeeper",         "base_zone": 17, "attack_zone": 14, "defense_zone": 17, "x": 0.50, "y": 0.90 },
+        { "slot": 2,  "pos": "LB", "default_role": "Full Back",          "base_zone": 13, "attack_zone": 10, "defense_zone": 16, "x": 0.14, "y": 0.74 },
+        { "slot": 3,  "pos": "CB", "default_role": "No-Nonsense CB",     "base_zone": 14, "attack_zone": 11, "defense_zone": 17, "x": 0.36, "y": 0.78 },
+        { "slot": 4,  "pos": "CB", "default_role": "Ball-Playing Def",   "base_zone": 14, "attack_zone": 11, "defense_zone": 17, "x": 0.64, "y": 0.78 },
+        { "slot": 5,  "pos": "RB", "default_role": "Full Back",          "base_zone": 15, "attack_zone": 12, "defense_zone": 18, "x": 0.86, "y": 0.74 },
+        { "slot": 6,  "pos": "LM", "default_role": "Winger",             "base_zone": 7,  "attack_zone": 4,  "defense_zone": 10, "x": 0.15, "y": 0.48 },
+        { "slot": 7,  "pos": "CM", "default_role": "Destroyer",          "base_zone": 11, "attack_zone": 8,  "defense_zone": 14, "x": 0.38, "y": 0.52 },
+        { "slot": 8,  "pos": "CM", "default_role": "Box-to-Box",         "base_zone": 8,  "attack_zone": 5,  "defense_zone": 11, "x": 0.62, "y": 0.52 },
+        { "slot": 9,  "pos": "RM", "default_role": "Winger",             "base_zone": 9,  "attack_zone": 6,  "defense_zone": 12, "x": 0.85, "y": 0.48 },
+        { "slot": 10, "pos": "ST", "default_role": "Target Forward",     "base_zone": 2,  "attack_zone": 2,  "defense_zone": 5,  "x": 0.38, "y": 0.18 },
+        { "slot": 11, "pos": "ST", "default_role": "Poacher",            "base_zone": 2,  "attack_zone": 2,  "defense_zone": 5,  "x": 0.62, "y": 0.18 }
+      ]
+    },
+    {
+      "id": "4-2-3-1",
+      "name": "4-2-3-1 Wide",
+      "style": "Control",
+      "slots": [
+        { "slot": 1,  "pos": "GK", "default_role": "Sweeper Keeper",     "base_zone": 17, "attack_zone": 14, "defense_zone": 17, "x": 0.50, "y": 0.90 },
+        { "slot": 2,  "pos": "LB", "default_role": "Wing Back",          "base_zone": 13, "attack_zone": 10, "defense_zone": 16, "x": 0.14, "y": 0.74 },
+        { "slot": 3,  "pos": "CB", "default_role": "Ball-Playing Def",   "base_zone": 14, "attack_zone": 11, "defense_zone": 17, "x": 0.36, "y": 0.78 },
+        { "slot": 4,  "pos": "CB", "default_role": "No-Nonsense CB",     "base_zone": 14, "attack_zone": 11, "defense_zone": 17, "x": 0.64, "y": 0.78 },
+        { "slot": 5,  "pos": "RB", "default_role": "Wing Back",          "base_zone": 15, "attack_zone": 12, "defense_zone": 18, "x": 0.86, "y": 0.74 },
+        { "slot": 6,  "pos": "DM", "default_role": "Destroyer",          "base_zone": 11, "attack_zone": 8,  "defense_zone": 14, "x": 0.37, "y": 0.58 },
+        { "slot": 7,  "pos": "DM", "default_role": "Deep Playmaker",     "base_zone": 11, "attack_zone": 8,  "defense_zone": 14, "x": 0.63, "y": 0.58 },
+        { "slot": 8,  "pos": "LW", "default_role": "Inside Forward",     "base_zone": 4,  "attack_zone": 1,  "defense_zone": 7,  "x": 0.16, "y": 0.34 },
+        { "slot": 9,  "pos": "AM", "default_role": "Advanced Playmaker", "base_zone": 5,  "attack_zone": 5,  "defense_zone": 8,  "x": 0.50, "y": 0.34 },
+        { "slot": 10, "pos": "RW", "default_role": "Winger",             "base_zone": 6,  "attack_zone": 3,  "defense_zone": 9,  "x": 0.84, "y": 0.34 },
+        { "slot": 11, "pos": "ST", "default_role": "Poacher",            "base_zone": 2,  "attack_zone": 2,  "defense_zone": 5,  "x": 0.50, "y": 0.15 }
+      ]
+    },
+    {
+      "id": "3-5-2",
+      "name": "3-5-2 Wing-Backs",
+      "style": "Counter",
+      "slots": [
+        { "slot": 1,  "pos": "GK", "default_role": "Goalkeeper",         "base_zone": 17, "attack_zone": 14, "defense_zone": 17, "x": 0.50, "y": 0.90 },
+        { "slot": 2,  "pos": "CB", "default_role": "Ball-Playing Def",   "base_zone": 13, "attack_zone": 10, "defense_zone": 16, "x": 0.25, "y": 0.77 },
+        { "slot": 3,  "pos": "CB", "default_role": "No-Nonsense CB",     "base_zone": 14, "attack_zone": 11, "defense_zone": 17, "x": 0.50, "y": 0.79 },
+        { "slot": 4,  "pos": "CB", "default_role": "Ball-Playing Def",   "base_zone": 15, "attack_zone": 12, "defense_zone": 18, "x": 0.75, "y": 0.77 },
+        { "slot": 5,  "pos": "LM", "default_role": "Wing Back",          "base_zone": 10, "attack_zone": 4,  "defense_zone": 13, "x": 0.13, "y": 0.52 },
+        { "slot": 6,  "pos": "DM", "default_role": "Destroyer",          "base_zone": 11, "attack_zone": 8,  "defense_zone": 14, "x": 0.50, "y": 0.60 },
+        { "slot": 7,  "pos": "CM", "default_role": "Box-to-Box",         "base_zone": 8,  "attack_zone": 5,  "defense_zone": 11, "x": 0.34, "y": 0.44 },
+        { "slot": 8,  "pos": "CM", "default_role": "Advanced Playmaker", "base_zone": 8,  "attack_zone": 5,  "defense_zone": 11, "x": 0.66, "y": 0.44 },
+        { "slot": 9,  "pos": "RM", "default_role": "Wing Back",          "base_zone": 12, "attack_zone": 6,  "defense_zone": 15, "x": 0.87, "y": 0.52 },
+        { "slot": 10, "pos": "ST", "default_role": "Target Forward",     "base_zone": 2,  "attack_zone": 2,  "defense_zone": 5,  "x": 0.37, "y": 0.18 },
+        { "slot": 11, "pos": "ST", "default_role": "Poacher",            "base_zone": 2,  "attack_zone": 2,  "defense_zone": 5,  "x": 0.63, "y": 0.18 }
+      ]
+    },
+    {
+      "id": "4-4-2-diamond",
+      "name": "4-4-2 Narrow Diamond",
+      "style": "Direct",
+      "slots": [
+        { "slot": 1,  "pos": "GK", "default_role": "Goalkeeper",         "base_zone": 17, "attack_zone": 14, "defense_zone": 17, "x": 0.50, "y": 0.90 },
+        { "slot": 2,  "pos": "LB", "default_role": "Wing Back",          "base_zone": 13, "attack_zone": 7,  "defense_zone": 16, "x": 0.14, "y": 0.72 },
+        { "slot": 3,  "pos": "CB", "default_role": "No-Nonsense CB",     "base_zone": 14, "attack_zone": 11, "defense_zone": 17, "x": 0.36, "y": 0.78 },
+        { "slot": 4,  "pos": "CB", "default_role": "No-Nonsense CB",     "base_zone": 14, "attack_zone": 11, "defense_zone": 17, "x": 0.64, "y": 0.78 },
+        { "slot": 5,  "pos": "RB", "default_role": "Wing Back",          "base_zone": 15, "attack_zone": 9,  "defense_zone": 18, "x": 0.86, "y": 0.72 },
+        { "slot": 6,  "pos": "DM", "default_role": "Destroyer",          "base_zone": 11, "attack_zone": 8,  "defense_zone": 14, "x": 0.50, "y": 0.62 },
+        { "slot": 7,  "pos": "CM", "default_role": "Box-to-Box",         "base_zone": 8,  "attack_zone": 5,  "defense_zone": 11, "x": 0.32, "y": 0.48 },
+        { "slot": 8,  "pos": "CM", "default_role": "Box-to-Box",         "base_zone": 8,  "attack_zone": 5,  "defense_zone": 11, "x": 0.68, "y": 0.48 },
+        { "slot": 9,  "pos": "AM", "default_role": "Advanced Playmaker", "base_zone": 5,  "attack_zone": 5,  "defense_zone": 8,  "x": 0.50, "y": 0.34 },
+        { "slot": 10, "pos": "ST", "default_role": "Poacher",            "base_zone": 2,  "attack_zone": 2,  "defense_zone": 5,  "x": 0.38, "y": 0.17 },
+        { "slot": 11, "pos": "ST", "default_role": "Target Forward",     "base_zone": 2,  "attack_zone": 2,  "defense_zone": 5,  "x": 0.62, "y": 0.17 }
+      ]
+    },
+    {
+      "id": "5-3-2",
+      "name": "5-3-2 Park the Bus",
+      "style": "Defensive",
+      "slots": [
+        { "slot": 1,  "pos": "GK", "default_role": "Goalkeeper",         "base_zone": 17, "attack_zone": 17, "defense_zone": 17, "x": 0.50, "y": 0.90 },
+        { "slot": 2,  "pos": "LB", "default_role": "Full Back",          "base_zone": 16, "attack_zone": 10, "defense_zone": 16, "x": 0.12, "y": 0.72 },
+        { "slot": 3,  "pos": "CB", "default_role": "No-Nonsense CB",     "base_zone": 14, "attack_zone": 14, "defense_zone": 17, "x": 0.30, "y": 0.78 },
+        { "slot": 4,  "pos": "CB", "default_role": "No-Nonsense CB",     "base_zone": 14, "attack_zone": 14, "defense_zone": 17, "x": 0.50, "y": 0.80 },
+        { "slot": 5,  "pos": "CB", "default_role": "No-Nonsense CB",     "base_zone": 14, "attack_zone": 14, "defense_zone": 17, "x": 0.70, "y": 0.78 },
+        { "slot": 6,  "pos": "RB", "default_role": "Full Back",          "base_zone": 18, "attack_zone": 12, "defense_zone": 18, "x": 0.88, "y": 0.72 },
+        { "slot": 7,  "pos": "CM", "default_role": "Destroyer",          "base_zone": 11, "attack_zone": 8,  "defense_zone": 14, "x": 0.32, "y": 0.54 },
+        { "slot": 8,  "pos": "DM", "default_role": "Destroyer",          "base_zone": 11, "attack_zone": 11, "defense_zone": 14, "x": 0.50, "y": 0.58 },
+        { "slot": 9,  "pos": "CM", "default_role": "Box-to-Box",         "base_zone": 11, "attack_zone": 8,  "defense_zone": 14, "x": 0.68, "y": 0.54 },
+        { "slot": 10, "pos": "ST", "default_role": "Target Forward",     "base_zone": 5,  "attack_zone": 2,  "defense_zone": 8,  "x": 0.38, "y": 0.22 },
+        { "slot": 11, "pos": "ST", "default_role": "Poacher",            "base_zone": 5,  "attack_zone": 2,  "defense_zone": 8,  "x": 0.62, "y": 0.22 }
+      ]
+    }
+  ]
+}
+

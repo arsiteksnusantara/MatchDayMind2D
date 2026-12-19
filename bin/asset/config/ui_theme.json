@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "name": "FM2D Dark Slate Emerald",
+    "version": "1.0.0"
+  },
+  "colors": {
+    "bg_app": "#121822",
+    "bg_topbar": "#151C28",
+    "bg_sidebar": "#161E2B",
+    "bg_statusbar": "#111720",
+    "bg_panel": "#1C2533",
+    "bg_panel_alt": "#222D3D",
+    "bg_input": "#131A24",
+    "bg_row_hover": "#263347",
+    "bg_row_selected": "#203B42",
+    "border_default": "#2B374A",
+    "border_subtle": "#222C3C",
+    "border_focus": "#27C485",
+    "text_primary": "#E8EEF5",
+    "text_secondary": "#8F9FB3",
+    "text_muted": "#5F7085",
+    "accent_primary": "#27C485",
+    "accent_primary_hover": "#2EDB96",
+    "accent_primary_text": "#0B1A14",
+    "accent_secondary": "#2B3B52",
+    "status_good": "#27C485",
+    "status_warning": "#E8A838",
+    "status_danger": "#E05252",
+    "status_info": "#4A90E2",
+    "status_neutral": "#6C7A89",
+    "badge_win": "#27C485",
+    "badge_draw": "#6C7A89",
+    "badge_loss": "#E05252",
+    "pitch_grass_dark": "#27573B",
+    "pitch_grass_light": "#2C6243",
+    "pitch_lines": "#78B08D",
+    "pitch_zone_grid": "#457D5C",
+    "pitch_arrow": "#A8D5BA",
+    "kit_home_primary": "#22406E",
+    "kit_home_trim": "#E8A838",
+    "kit_away_primary": "#C93B3B",
+    "kit_away_trim": "#FFFFFF",
+    "kit_gk_primary": "#C8D1DC",
+    "kit_gk_trim": "#1C2533"
+  },
+  "fonts": {
+    "family_ui": "Segoe UI",
+    "family_mono": "Consolas",
+    "size_club_title": 16,
+    "size_screen_title": 15,
+    "size_panel_header": 11,
+    "size_body": 9,
+    "size_small": 8,
+    "size_badge": 8
+  },
+  "layout": {
+    "topbar_height": 64,
+    "sidebar_width": 96,
+    "statusbar_height": 32,
+    "panel_padding": 12,
+    "control_spacing": 8,
+    "border_radius": 4,
+    "grid_row_height": 28
+  }
+}
+

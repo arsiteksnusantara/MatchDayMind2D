@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "match_duration_minutes": 90,
+    "ticks_per_minute": 4,
+    "bell_curve_samples": 3
+  },
+  "stamina": {
+    "normal_threshold": 75.0,
+    "physical_drop_threshold": 65.0,
+    "critical_threshold": 45.0,
+    "base_drain_per_minute": 0.42,
+    "sprint_action_drain": 0.65,
+    "physical_penalty_below_65": 0.15,
+    "technical_mental_penalty_below_45": 0.25,
+    "error_rate_multiplier_below_45": 1.65
+  },
+  "morale": {
+    "min_value": 0,
+    "max_value": 100,
+    "neutral_value": 50,
+    "high_morale_variance_scale": 0.75,
+    "low_morale_variance_scale": 1.45,
+    "goal_scored_boost": 8,
+    "goal_conceded_drop": -6
+  },
+  "momentum": {
+    "duration_minutes_min": 5,
+    "duration_minutes_max": 10,
+    "goal_wave_bonus": 0.12,
+    "red_card_wave_penalty": -0.15,
+    "crucial_save_wave_bonus": 0.08,
+    "substitution_dampen_factor": 0.50
+  },
+  "tactics_modifiers": {
+    "mentality": {
+      "defensive":      { "attack_bias": 0.78, "defense_bias": 1.22, "counter_vulnerability": 0.75 },
+      "balanced":       { "attack_bias": 1.00, "defense_bias": 1.00, "counter_vulnerability": 1.00 },
+      "attacking":      { "attack_bias": 1.18, "defense_bias": 0.86, "counter_vulnerability": 1.25 },
+      "very_attacking": { "attack_bias": 1.32, "defense_bias": 0.74, "counter_vulnerability": 1.45 }
+    },
+    "tempo": {
+      "slow":      { "pass_accuracy": 1.08, "stamina_drain": 0.85, "defense_set_chance": 1.15 },
+      "normal":    { "pass_accuracy": 1.00, "stamina_drain": 1.00, "defense_set_chance": 1.00 },
+      "fast":      { "pass_accuracy": 0.93, "stamina_drain": 1.15, "defense_set_chance": 0.85 },
+      "very_fast": { "pass_accuracy": 0.85, "stamina_drain": 1.30, "defense_set_chance": 0.72 }
+    },
+    "pressing": {
+      "low":        { "turnover_chance": 0.80, "stamina_drain": 0.85, "long_ball_vulnerability": 0.80 },
+      "mid_block":  { "turnover_chance": 1.00, "stamina_drain": 1.00, "long_ball_vulnerability": 1.00 },
+      "high_press": { "turnover_chance": 1.22, "stamina_drain": 1.20, "long_ball_vulnerability": 1.28 },
+      "overload":   { "turnover_chance": 1.35, "stamina_drain": 1.35, "long_ball_vulnerability": 1.45 }
+    },
+    "passing_style": {
+      "short": { "short_pass_bonus": 1.12, "long_pass_bonus": 0.88, "possession_bias": 1.15 },
+      "mixed": { "short_pass_bonus": 1.00, "long_pass_bonus": 1.00, "possession_bias": 1.00 },
+      "long":  { "short_pass_bonus": 0.90, "long_pass_bonus": 1.18, "possession_bias": 0.85 }
+    },
+    "width": {
+      "narrow":   { "central_control": 1.16, "flank_exposure": 1.22, "cross_frequency": 0.75 },
+      "standard": { "central_control": 1.00, "flank_exposure": 1.00, "cross_frequency": 1.00 },
+      "wide":     { "central_control": 0.88, "flank_exposure": 0.82, "cross_frequency": 1.28 }
+    },
+    "familiarity_max_bonus": 0.12,
+    "out_of_position_penalty": 0.20
+  },
+  "zones_18": {
+    "penalty_box_attack": 2,
+    "penalty_box_defense": 17,
+    "edge_of_box_attack": 5,
+    "edge_of_box_defense": 14,
+    "overload_pass_bonus_per_player": 0.08,
+    "shot_base_conversion": {
+      "penalty_box": 0.24,
+      "edge_of_box": 0.09,
+      "flank_attack": 0.06,
+      "long_range": 0.02
+    }
+  },
+  "set_pieces": {
+    "target_goal_share_ratio": 0.27,
+    "penalty_base_success": 0.78,
+    "direct_free_kick_base_success": 0.11,
+    "corner_header_base_success": 0.14,
+    "setup_pause_seconds": 1.5
+  },
+  "fouls_and_cards": {
+    "base_foul_chance_on_tackle": 0.18,
+    "light_fouls_for_yellow_min": 3,
+    "light_fouls_for_yellow_max": 4,
+    "yellow_card_caution_tackle_penalty": 0.15,
+    "dogso_direct_red_chance": 0.85,
+    "brutal_tackle_direct_red_chance": 0.65
+  },
+  "injuries": {
+    "base_collision_chance_per_duel": 0.004,
+    "muscle_injury_threshold_stamina": 55.0,
+    "muscle_injury_spike_multiplier": 2.50,
+    "light_injury_physical_penalty": 0.35,
+    "light_injury_worsen_chance_per_minute": 0.03
+  },
+  "ratings": {
+    "base_rating": 6.0,
+    "min_rating": 1.0,
+    "max_rating": 10.0,
+    "unrated_sub_minute_threshold": 80,
+    "goal_diminishing_returns": [1.0, 0.70, 0.45, 0.25],
+    "weights": {
+      "gk_save": 0.28,
+      "gk_clean_sheet": 0.65,
+      "gk_conceded": -0.30,
+      "def_tackle_won": 0.14,
+      "def_interception": 0.12,
+      "def_clean_sheet": 0.50,
+      "mid_key_pass": 0.22,
+      "mid_ball_recovery": 0.10,
+      "fwd_goal": 0.85,
+      "fwd_assist": 0.55,
+      "fwd_dribble_won": 0.12,
+      "yellow_card": -0.25,
+      "red_card": -1.50,
+      "missed_penalty": -0.80,
+      "error_leading_to_goal": -0.90
+    }
+  }
+}
+

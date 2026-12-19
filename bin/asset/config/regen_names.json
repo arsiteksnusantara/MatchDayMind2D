@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "default_nationality": "ENG"
+  },
+  "nationalities": [
+    { "code": "ENG", "name": "England",  "weight": 70 },
+    { "code": "SCO", "name": "Scotland", "weight": 8 },
+    { "code": "WAL", "name": "Wales",    "weight": 6 },
+    { "code": "IRL", "name": "Ireland",  "weight": 6 },
+    { "code": "FRA", "name": "France",   "weight": 4 },
+    { "code": "ESP", "name": "Spain",    "weight": 3 },
+    { "code": "NGA", "name": "Nigeria",  "weight": 3 }
+  ],
+  "pools": {
+    "ENG": {
+      "first_names": [
+        "Jack", "Harry", "Oliver", "George", "Charlie", "Noah", "Arthur", "Leo",
+        "Callum", "Liam", "Ethan", "Mason", "Alfie", "Sam", "Ben", "Tom",
+        "Luke", "Ryan", "Jake", "Josh", "Owen", "Max", "Dylan", "Adam",
+        "Daniel", "James", "William", "Henry", "Edward", "Lewis", "Nathan", "Jordan",
+        "Kyle", "Kieran", "Harvey", "Tyler", "Reece", "Marcus", "Toby", "Ellis"
+      ],
+      "last_names": [
+        "Smith", "Jones", "Taylor", "Brown", "Williams", "Wilson", "Johnson", "Davies",
+        "Robinson", "Wright", "Thompson", "Evans", "Walker", "White", "Roberts", "Green",
+        "Hall", "Wood", "Jackson", "Clarke", "Patel", "Khan", "Lewis", "James",
+        "Phillips", "Mason", "Mitchell", "Rose", "Davis", "Cox", "Alexander", "Ward",
+        "Turner", "Cooper", "Hill", "Morris", "Moore", "Clark", "Lee", "King",
+        "Baker", "Harrison", "Morgan", "Allen", "Bennett", "Parker", "Collins", "Edwards",
+        "Stewart", "Fletcher", "Palmer", "Brooks", "Sterling", "Henderson", "Miller", "Hughes"
+      ]
+    },
+    "SCO": {
+      "first_names": [
+        "Callum", "Fraser", "Finlay", "Rory", "Ewan", "Cameron", "Aidan", "Kieran",
+        "Gregor", "Hamish", "Lachlan", "Scott", "Craig", "Ross", "Gavin", "Stuart"
+      ],
+      "last_names": [
+        "MacLeod", "Campbell", "Stewart", "Robertson", "Thomson", "Anderson", "MacDonald", "Reid",
+        "Murray", "Clark", "Ross", "Young", "Mitchell", "Watson", "Morrison", "Henderson",
+        "Fraser", "Graham", "Kerr", "Ferguson", "McAllister", "McGinn", "Tierney", "Boyd"
+      ]
+    },
+    "WAL": {
+      "first_names": [
+        "Gareth", "Aaron", "Rhys", "Owain", "Dylan", "Iwan", "Gethin", "Morgan",
+        "Ben", "Joe", "Daniel", "Harry", "Tom", "Neco", "Brennan", "Ethan"
+      ],
+      "last_names": [
+        "Jones", "Williams", "Davies", "Evans", "Thomas", "Roberts", "Lewis", "Hughes",
+        "Morgan", "Griffiths", "Edwards", "Owen", "James", "Rees", "Jenkins", "Price",
+        "Phillips", "Pritchard", "Vaughan", "Ramsey", "Bale", "Allen", "Ward", "Wilson"
+      ]
+    },
+    "IRL": {
+      "first_names": [
+        "Conor", "Sean", "Cian", "Darragh", "Oisin", "Ronan", "Niall", "Shane",
+        "Ciaran", "Declan", "Brendan", "Eoin", "Aidan", "Cormac", "Liam", "Patrick"
+      ],
+      "last_names": [
+        "Murphy", "Kelly", "O'Sullivan", "Walsh", "Smith", "O'Brien", "Byrne", "Ryan",
+        "O'Connor", "O'Neill", "Reilly", "Doyle", "McCarthy", "Gallagher", "Doherty", "Kennedy",
+        "Lynch", "Murray", "Quinn", "Moore", "McLoughlin", "Carroll", "Connolly", "Daly"
+      ]
+    },
+    "FRA": {
+      "first_names": [
+        "Lucas", "Hugo", "Theo", "Enzo", "Mathis", "Nathan", "Antoine", "Julien",
+        "Maxime", "Romain", "Benoit", "Yanis", "Ibrahim", "Moussa", "Kylian", "Ousmane"
+      ],
+      "last_names": [
+        "Martin", "Bernard", "Dubois", "Thomas", "Robert", "Richard", "Petit", "Durand",
+        "Leroy", "Moreau", "Simon", "Laurent", "Lefebvre", "Michel", "Garcia", "David",
+        "Bertrand", "Roux", "Vincent", "Fournier", "Diallo", "Traore", "Kone", "Camara"
+      ]
+    },
+    "ESP": {
+      "first_names": [
+        "Alejandro", "Pablo", "Daniel", "Adrian", "David", "Javier", "Sergio", "Carlos",
+        "Diego", "Marcos", "Hugo", "Alvaro", "Iker", "Raul", "Ruben", "Mateo"
+      ],
+      "last_names": [
+        "Garcia", "Rodriguez", "Gonzalez", "Fernandez", "Lopez", "Martinez", "Sanchez", "Perez",
+        "Gomez", "Martin", "Jimenez", "Ruiz", "Hernandez", "Diaz", "Moreno", "Alvarez",
+        "Munoz", "Romero", "Alonso", "Gutierrez", "Navarro", "Torres", "Dominguez", "Vazquez"
+      ]
+    },
+    "NGA": {
+      "first_names": [
+        "Chukwudi", "Emeka", "Tunde", "Seyi", "Kelechi", "Victor", "Samuel", "Emmanuel",
+        "Taiwo", "Wilfred", "Alex", "Moses", "Ibrahim", "Yusuf", "Chidera", "Femi"
+      ],
+      "last_names": [
+        "Okafor", "Adeyemi", "Balogun", "Osimhen", "Ndidi", "Iwobi", "Chukwueze", "Aina",
+        "Eze", "Okoye", "Bassey", "Onyeka", "Iheanacho", "Awoniyi", "Lookman", "Musa",
+        "Sadiq", "Akpan", "Nwachukwu", "Ogunleye", "Abubakar", "Lawal", "Bello", "Danjuma"
+      ]
+    }
+  }
+}
+
