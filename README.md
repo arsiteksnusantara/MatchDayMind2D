@@ -4,6 +4,9 @@ A 2D football club management simulation game built with Lazarus / Free Pascal f
 
 ---
 
+<img width="1355" height="686" alt="matchday" src="https://github.com/user-attachments/assets/8f74e9d3-dc6e-4f4e-a52a-98d5cac11778" />
+
+
 ## BUILDING FROM SOURCE
 
 1. Ensure **Lazarus IDE** and the **Free Pascal Compiler (FPC)** are installed.
