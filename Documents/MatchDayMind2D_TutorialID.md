@@ -32,7 +32,7 @@ Berbeda dari gim sepak bola aksi yang mengandalkan kendali langsung atas satu pe
 * **Meracik Taktik & Skuad:** Susun *Starting XI* dan bangku cadangan (*bench*), atur formasi, mentalitas, *pressing*, serta tempo permainan, lalu pantau kondisi fisik, *sharpness*, dan moral setiap pemain.
 * **Simulasi Pertandingan 2D Interaktif:** Saksikan jalannya laga secara langsung di lapangan 2D dengan kecepatan 1x, 2x, hingga 4x, ubah taktik dari pinggir lapangan (*touchline*), lakukan hingga 5 pergantian pemain, atau gunakan *Instant Result* jika ingin hasil cepat.
 * **Scouting (*Fog-of-War*) & Bursa Transfer:** Nilai pemain luar tidak langsung terbuka sepenuhnya sebelum dipantau (*scout*). Anda dapat mengajukan tawaran transfer, merekrut pemain *Free Agent*, dan memantau kesesuaian anggaran secara langsung.
-* **Keuangan, Fasilitas & Direksi:** Seimbangkan kas klub, anggaran transfer, dan batas gaji mingguan, tingkatkan fasilitas klub, serta penuhi target klasemen agar terhindar dari ultimatum pemecatan.
+* **Keuangan, Fasilitas & Direksi:** Seimbangkan kas klub, cadangan operasional, anggaran transfer, dan batas gaji mingguan, tingkatkan fasilitas klub, serta penuhi target klasemen agar terhindar dari ultimatum pemecatan.
 * **Editor Database & Aset Visual:** Ubah profil klub dan pemain, serta unggah logo klub dan foto pemain kustom secara langsung dari dalam aplikasi.
 
 ### Alur Permainan Utama
@@ -119,7 +119,7 @@ Di bagian bawah *sidebar*, tersedia tiga tombol utilitas cepat:
 
 ## Bab 2: Manajemen Skuad & Profil Pemain
 
-Menu **Squad** adalah pusat kendali untuk memantau seluruh pemain yang berada di bawah kontrak klub Anda—baik tim utama (*Senior*) maupun pemain muda (*Academy*). Menjaga keseimbangan komposisi skuad (ukuran ideal berada di kisaran 18 hingga 32 pemain) sangat krusial agar tim tetap kompetitif sepanjang musim tanpa membebani anggaran gaji.
+Menu **Squad** adalah pusat kendali untuk memantau seluruh pemain yang berada di bawah kontrak klub Anda—baik tim utama (*Senior*) maupun pemain muda (*Academy*). Skuad memiliki batas maksimal **32 pemain** (dan batas minimum aman **15 pemain** saat menjual atau melepas pemain) agar kedalaman tim terjaga tanpa menggelembungkan beban gaji.
 
 ### 2.1 Navigasi & Filter di Layar Squad
 
@@ -140,7 +140,7 @@ Jendela **Player Profile** merangkum seluruh informasi teknis, fisik, kontrak, d
 * **OVR & POT:** Menampilkan nilai kemampuan menyeluruh saat ini (**OVR**) dan batas potensi perkembangan maksimal (**POT**, skala 1–99).
 
 #### 2. Strip Status (*Condition, Sharpness, Morale & Recent Form*)
-* **Condition (Kebugaran):** Tingkat stamina pemain dari 0–100%. Di atas 75% pemain berada dalam kondisi normal; di bawah 65% performa mulai menurun; di bawah 55% risiko cedera meningkat; dan di bawah 45% masuk kategori kritis sehingga sebaiknya diistirahatkan.
+* **Condition (Kebugaran):** Tingkat stamina pemain dari 0–100%. Di atas 75% pemain berada dalam kondisi normal; di bawah 65% performa fisik menurun; di bawah 55% risiko cedera otot meningkat tajam; dan di bawah 45% masuk kategori kritis (penurunan teknis/mental dan lonjakan kesalahan).
 * **Sharpness (Ketajaman Laga):** Kesiapan bertanding pemain berdasarkan menit bermain dan latihan.
 * **Morale (Moral):** Tingkat kepercayaan diri pemain (0–100) yang memengaruhi konsistensi di pertandingan.
 * **Recent Form:** Lima lencana hasil/performa terakhir pemain.
@@ -155,34 +155,34 @@ Kemampuan pemain terbagi ke dalam tiga kelompok utama (masing-masing atribut int
 | **MENTAL** | Composure, Teamwork, Determination |
 
 #### 4. Kartu Kontrak, Ketersediaan & Statistik Musim
-* **Contract & Status:** Menampilkan logo klub, nama klub, estimasi nilai pasar (*Market Value*), gaji mingguan (*Weekly Wage*), masa berlaku kontrak, serta status ketersediaan (*FIT*, cedera beserta jenis dan durasinya, atau skorsing). Sebagai catatan disiplin, akumulasi **5 kartu kuning** atau **kartu merah langsung** (skorsing 2 pertandingan) akan membuat pemain absen sementara.
-* **Season Stats & Scouting:** Merangkum jumlah penampilan (*Appearances*), gol dan *assist*, rata-rata rating pertandingan (*Avg Rating*, skala 1.0–10.0), catatan kartu kuning/merah, serta ringkasan penilaian *scout* (*Scout Verdict*).
+* **Contract & Status:** Menampilkan logo klub, nama klub, estimasi nilai pasar (*Market Value*), gaji mingguan (*Weekly Wage*), masa berlaku kontrak, serta status ketersediaan (*FIT*, cedera beserta jenis dan durasinya, atau skorsing). Sebagai catatan disiplin, akumulasi **5 kartu kuning** atau **2 kartu kuning dalam satu laga** berujung skorsing **1 pertandingan**, sedangkan **kartu merah langsung** berujung skorsing **2 pertandingan**.
+* **Season Stats & Scouting:** Merangkum jumlah penampilan (*Appearances*), gol dan *assist*, rata-rata rating pertandingan (*Avg Rating*, skala 3.0–10.0), catatan kartu kuning/merah, serta ringkasan penilaian *scout* (*Scout Verdict*).
 
 ### 2.3 Memahami Sistem *Fog-of-War*
 
 **MatchDay Mind 2D** menerapkan sistem *Fog-of-War* untuk menjaga realisme pemantauan pemain:
 
 * **Pemain Klub Sendiri:** Seluruh nilai **OVR**, **POT**, dan 13 atribut teknis/fisik/mental langsung terlihat secara presisi.
-* **Pemain Klub Lain & *Free Agent*:** Sebelum dipantau (*scout*), angka atribut dan peringkat tampil sebagai rentang perkiraan dengan warna netral. Lakukan tindakan **Scout Player** agar laporan lengkap, angka pasti, dan skor kecocokan (*Fit Score*) terbuka.
+* **Pemain Klub Lain & *Free Agent*:** Sebelum dipantau (*scout*), angka atribut dan peringkat tampil sebagai rentang perkiraan dengan lebar konsisten dan warna netral (sehingga kemampuan pemain elit tidak mudah ditebak dari lebar rentangnya). Lakukan **Scout Player** (biaya ekspres **$2.500**) atau manfaatkan penugasan *scout* mingguan agar angka pasti dan skor kecocokan (*Fit Score*) terbuka.
 
 ### 2.4 Aksi Cepat pada Profil Pemain
 
 Di bilah bawah jendela **Player Profile**, tombol aksi menyesuaikan secara otomatis tergantung kepemilikan pemain:
 
 #### Jika Membuka Pemain Klub Sendiri
-* **Transfer List / Remove from List:** Memasukkan pemain ke daftar jual agar menarik minat klub AI di bursa transfer, atau menariknya kembali dari daftar jual.
-* **Renew Contract (Pemain Senior):** Memperpanjang masa kontrak pemain dengan rekomendasi gaji wajar dan durasi baru.
-* **Promote to Senior (Pemain Akademi):** Mempromosikan pemain muda akademi ke skuad tim utama.
-* **Release Free:** Memutus kontrak pemain secara langsung ke status *Free Agent* tanpa biaya transfer (disertai dialog konfirmasi).
+* **Transfer List / Remove from List:** Memasukkan pemain ke daftar jual agar menarik minat klub AI di bursa transfer, atau menariknya kembali dari daftar jual (memasukkan ke daftar jual menurunkan moral pemain).
+* **Renew Contract (Pemain Senior):** Memperpanjang masa kontrak pemain. Pemain menolak tawaran gaji di bawah **90%** dari gaji saat ini atau nilai wajarnya, dan kenaikan gaji tetap harus masuk dalam sisa *Wage Budget*. Bonus moral (**+5**) hanya diberikan jika kontrak benar-benar diperpanjang atau gaji meningkat.
+* **Promote to Senior (Pemain Akademi):** Mempromosikan pemain muda akademi ke skuad tim utama dengan penyesuaian gaji senior (memerlukan ruang *Wage Budget* yang mencukupi).
+* **Release Free:** Memutus kontrak pemain secara langsung ke status *Free Agent* tanpa biaya transfer (tidak dapat dilakukan jika jumlah skuad akan turun di bawah **15 pemain**).
 
 #### Jika Membuka Pemain Luar / *Free Agent*
 * **Make Offer / Sign Free Agent:** Mengajukan tawaran transfer ke klub pemiliknya, atau langsung menawarkan kontrak untuk pemain tanpa klub (*Free Agent*).
 * **Add Shortlist / Unshortlist:** Menyimpan atau menghapus pemain dari daftar pantauan (*Shortlist*) Anda.
-* **Scout Player:** Meminta tim pemandu bakat memantau pemain tersebut (tombol otomatis hilang jika pemain sudah terpantau penuh).
+* **Scout Player:** Mengirim *scout* ekspres untuk memantau pemain tersebut secara instan dengan biaya operasional **$2.500** dari kas klub (tombol otomatis hilang jika pemain sudah terpantau penuh).
 
 ### 2.5 Siklus Usia & Pembinaan Akademi
 
-* **Usia Akademi (15–17 tahun):** Pemain muda dengan potensi tinggi yang bisa dibina lalu dipromosikan ke tim utama.
+* **Usia Akademi (15–17 tahun):** Pemain muda berpotensi yang masuk melalui regenerasi tahunan (**4–6 prospek** per musim, dibatasi ruang skuad maksimal 32 pemain) dan otomatis lulus ke tim senior pada usia 20 tahun jika belum dipromosikan.
 * **Usia Prima (23–28 tahun):** Periode puncak performa dan kestabilan atribut pemain.
 * **Usia Pensiun:** Pemain lapangan (*outfield*) mulai memasuki masa pensiun sejak usia **33 tahun**, sementara penjaga gawang (*GK*) umumnya bertahan lebih lama hingga usia **36 tahun**.
 
@@ -196,18 +196,19 @@ Menu **Tactics** adalah ruang strategi tempat Anda menentukan struktur permainan
 
 ### 3.1 Memilih Formasi Dasar
 
-**MatchDay Mind 2D** menyediakan 6 formasi bawaan yang dapat Anda ganti kapan saja sesuai komposisi skuad dan karakter lawan:
+**MatchDay Mind 2D** menyediakan **7 formasi bawaan** yang selaras langsung dengan mesin simulasi 18-zona:
 
 | Formasi | Karakteristik Utama | Cocok Digunakan Saat |
 | :--- | :--- | :--- |
+| **4-3-3** | Tiga penyerang (`LW`, `RW`, `ST`) ditopang satu `DM`, satu `CM`, dan satu `AM`. | Mengandalkan serangan sayap dan variasi kreativitas lini tengah. |
 | **4-4-2** | Seimbang di semua lini dengan dua penyerang tengah (`ST`). | Ingin permainan klasik yang solid dan duet lini depan. |
-| **4-3-3** | Tiga penyerang (`LW`, `ST`, `RW`) dengan satu gelandang bertahan (`DM`). | Mengandalkan serangan sayap dan tekanan tinggi. |
-| **4-2-3-1** | Dua gelandang bertahan (`DM`) menopang satu gelandang serang (`AM`). | Mengontrol lini tengah sekaligus melindungi lini belakang. |
-| **3-5-2** | Tiga bek tengah (`CB`) dengan dominasi lima pemain di lini tengah. | Menguasai penguasaan bola dan menyerang lewat dua striker. |
-| **5-3-2** | Lima bek (termasuk dua *wing-back*) yang sangat rapat di belakang. | Menghadapi lawan lebih kuat atau mempertahankan keunggulan. |
+| **4-2-3-1** | Dua gelandang bertahan (`DM`) menopang trio gelandang/sayap (`LW`, `AM`, `RW`). | Mengontrol lini tengah sekaligus melindungi lini belakang. |
+| **3-5-2** | Tiga bek tengah (`CB`) dengan dominasi lima pemain di lini tengah dan dua striker. | Menguasai penguasaan bola dan menyerang lewat dua striker. |
+| **4-4-2-diamond** | Empat gelandang berbentuk berlian (`DM`, dua `CM`, satu `AM`) di belakang dua striker. | Memaksimalkan dominasi jalur tengah dan umpan terobosan vertikal. |
+| **5-3-2** | Lima bek (termasuk dua bek sayap) yang rapat di belakang dengan dua striker. | Menghadapi lawan lebih kuat atau mempertahankan keunggulan. |
 | **4-1-4-1** | Satu jangkar (`DM`) di depan empat bek dan empat gelandang sejajar. | Meredam serangan tengah lawan dan mengandalkan serangan balik. |
 
-Semakin konsisten tim berlatih dan bermain dengan satu formasi, semakin tinggi tingkat **Tactical Familiarity** tim (hingga maksimal 100).
+Semakin konsisten tim berlatih dan bermain dengan satu formasi, semakin tinggi tingkat **Tactical Familiarity** tim (maksimal 100, memberi bonus hingga **+8%**). Mengganti formasi di tengah musim akan menurunkan *Tactical Familiarity* sebesar **-8%**.
 
 ### 3.2 Mengatur Starting XI & Bangku Cadangan (*Bench*)
 
@@ -215,32 +216,33 @@ Setiap skuad hari pertandingan terdiri dari **18 slot**: **11 pemain inti** di l
 
 * **Kode Posisi (Atas Node):** Peran taktis slot tersebut (`GK`, `LB`, `CB`, `DM`, `CM`, `AM`, `LW`, `RW`, atau `ST`).
 * **Lingkaran Node & Nomor Punggung:** Menampilkan nomor punggung pemain (warna emas untuk kiper dan biru untuk pemain lapangan). Jika slot masih kosong, node berwarna gelap dengan tanda **`+`**.
-* **Garis Tepi Peringatan (*Out-of-Position*):** Jika pemain dipasang di luar sektor aslinya, tepi lingkaran node berubah menjadi warna peringatan sebagai penanda bahwa efektivitas pemain akan berkurang.
+* **Peringatan Absen (`[INJ]` / `[SUSP]`):** Pemain yang sedang cedera atau terkena skorsing otomatis ditandai dengan warna merah di lapangan maupun kartu *bench*, disertai peringatan `UNAVAILABLE` pada bilah ringkasan atas.
+* **Garis Tepi Peringatan (*Out-of-Position*):** Jika pemain dipasang di luar posisi idealnya, tepi lingkaran node berubah menjadi warna peringatan. Penalti bermain di luar posisi cukup signifikan (hingga **-30%**), dan nilai **Eff OVR** serta rating sektor (*Attack, Midfield, Defense, Goalkeeper*) langsung mencerminkan kemampuan efektif sesuai kecocokan posisi.
 * **Bilah Stamina Mikro:** Garis tipis di bawah node yang menunjukkan sisa kebugaran pemain saat ini.
 * **Label Nama & OVR:** Menampilkan nama belakang pemain beserta nilai **OVR** di bawah node.
 
 ### 3.3 Interaksi Lapangan Taktik & *Auto-Pick*
 
-1. **Tukar via Klik (*Click-to-Swap*):** Klik satu node pemain (muncul lingkaran sorotan), lalu klik node lain atau pemain di daftar cadangan untuk menukar posisi keduanya.
-2. **Seret & Lepas (*Drag-and-Drop*):** Klik tahan node pemain, seret ke slot tujuan di lapangan, lalu lepas untuk langsung bertukar tempat.
-3. **Kosongkan Slot (*Right-Click*):** Klik kanan pada node pemain untuk mengeluarkan pemain tersebut dari slot lapangan.
-4. **Cek Profil Cepat (*Double-Click*):** Klik ganda pada node pemain mana pun untuk membuka jendela **Player Profile** tanpa meninggalkan layar taktik.
+1. **Tukar via Klik (*Click-to-Swap*):** Klik satu node pemain (muncul lingkaran sorotan), lalu klik node lain atau pemain di daftar skuad/*bench* untuk menukar posisi keduanya.
+2. **Kosongkan Slot (*Right-Click*):** Klik kanan pada node pemain di lapangan atau kartu *bench* untuk mengeluarkan pemain tersebut dari slot.
+3. **Cek Profil Cepat (*Double-Click*):** Klik ganda pada node pemain mana pun untuk membuka jendela **Player Profile** tanpa meninggalkan layar taktik.
 
-Gunakan tombol **Auto-Pick Best XI** untuk menyusun komposisi terkuat secara instan berdasarkan kebugaran dan nilai OVR terbaik di setiap posisi.
+Gunakan tombol **Auto-Pick Best XI** untuk menyusun komposisi terkuat secara instan berdasarkan kecocokan posisi spesifik, kebugaran, dan nilai OVR terbaik (otomatis melewati pemain yang cedera atau diskors).
 
 ### 3.4 Instruksi Gaya Bermain Tim
 
 | Parameter | Pilihan yang Tersedia | Pengaruh di Lapangan |
 | :--- | :--- | :--- |
-| **Mentality** | *Very Defensive*, *Defensive*, *Balanced*, *Attacking*, *All-Out Attack* | Mengatur keseimbangan risiko: seberapa agresif tim naik menyerang dibanding menjaga area pertahanan. |
-| **Pressing** | *Low Block*, *Balanced*, *High Press* | Menentukan seberapa tinggi dan agresif pemain menekan lawan saat kehilangan bola (tekanan tinggi lebih cepat menguras stamina). |
-| **Tempo** | *Slow*, *Normal*, *Fast* | Mengatur kecepatan aliran umpan dan transisi permainan. Tempo cepat mempercepat serangan, sedangkan tempo lambat lebih menjaga penguasaan bola dan menghemat tenaga. |
+| **Mentality** | *Very Defensive*, *Defensive*, *Balanced*, *Attacking*, *All-Out Attack* | Mengatur keseimbangan risiko: mentalitas agresif meningkatkan peluang serang tetapi memperbesar kerentanan terhadap serangan balik lawan. |
+| **Passing** | *Short Passing*, *Mixed*, *Direct* | Mengatur gaya distribusi bola dari penguasaan umpan pendek hingga umpan langsung ke lini depan. |
+| **Pressing** | *Low Block*, *Balanced*, *High Press* | Menentukan seberapa agresif tim menekan lawan. *High Press* meningkatkan peluang merebut bola namun mempercepat penurunan stamina dan membuka ruang umpan panjang lawan. |
+| **Tempo** | *Slow*, *Normal*, *Fast* | Mengatur kecepatan aliran umpan dan transisi. Tempo cepat mempercepat serangan tetapi menurunkan akurasi umpan dan menguras stamina lebih cepat. |
 
 ### 3.5 Tips Praktis Sebelum Hari Pertandingan
 
-* **Periksa Kebugaran & Status Absen:** Hindari menurunkan pemain dengan kondisi di bawah **65%** (dan terutama di bawah **55%** karena risiko cedera meningkat). Pastikan tidak ada pemain cedera atau terkena skorsing di *Starting XI*.
-* **Hindari Slot Kosong & *Out-of-Position*:** Cek kembali seluruh 11 node sebelum menekan tombol *Continue* menuju hari laga.
-* **Siapkan Bangku Cadangan Serbaguna:** Isi 7 slot *bench* dengan kombinasi minimal 1 kiper cadangan, 2 bek, 2 gelandang, dan 2 penyerang agar leluasa merespons cedera atau perubahan strategi selama laga.
+* **Periksa Kebugaran & Status Absen:** Hindari menurunkan pemain dengan kondisi di bawah **65%** (dan terutama di bawah **55%** karena risiko cedera otot meningkat tajam). Pastikan tidak ada tanda `[INJ]` atau `[SUSP]` di *Starting XI*.
+* **Hindari Taktik Agresif Tanpa Rotasi:** Menggabungkan *All-Out Attack* + *High Press* + *Fast Tempo* sepanjang laga akan membuat stamina pemain anjlok drastis pada 20 menit terakhir (`70'+`) dan rawan dihukum serangan balik.
+* **Siapkan Bangku Cadangan Serbaguna:** Isi 7 slot *bench* dengan kombinasi minimal 1 kiper cadangan, 2 bek, 2 gelandang, dan 2 penyerang agar leluasa merespons kelelahan atau cedera selama laga.
 
 ---
 
@@ -271,10 +273,10 @@ Sebelum menekan tombol mulai, pertandingan selalu berada dalam kondisi jeda (*pa
 ### 4.3 Mengubah Taktik & Melakukan Pergantian Pemain
 
 #### 1. Taktik Pinggir Lapangan (*Touchline Tactics*)
-Anda dapat mengubah **Mentality**, **Pressing**, dan **Tempo** secara langsung dari panel kanan. Setiap perubahan segera diterapkan ke mesin simulasi pada *tick* berikutnya.
+Anda dapat mengubah **Mentality**, **Pressing**, dan **Tempo** secara langsung dari panel kanan. Setiap perubahan segera diterapkan ke mesin simulasi pada *tick* berikutnya. Perhatikan kelelahan pemain—stamina kini berkurang baik per menit maupun saat pemain melakukan aksi intensitas tinggi (*sprint*, *dribble*, duel, tekel, atau tembakan), dengan eskalasi kelelahan tambahan mulai menit ke-70 bagi tim berintensitas tinggi.
 
 #### 2. Pergantian Pemain (*Substitutions*)
-Setiap tim memiliki jatah maksimal **5 pergantian pemain** per pertandingan (sisa kuota ditampilkan pada tajuk `SUBSTITUTIONS (X LEFT)`):
+Setiap tim memiliki jatah maksimal **5 pergantian pemain** per pertandingan (sisa kuota ditampilkan pada tajuk `SUBSTITUTIONS (X LEFT)`). Selain menyegarkan fisik pemain lelah, substitusi juga membantu meredam sebagian momentum lawan (**25%**):
 
 1. Pilih pemain yang sedang berada di lapangan pada dropdown pertama (menampilkan posisi, nama belakang, dan sisa stamina dalam persen).
 2. Pilih pemain cadangan yang belum bermain pada dropdown kedua (menampilkan posisi, nama belakang, dan nilai **OVR**).
@@ -284,7 +286,7 @@ Setiap tim memiliki jatah maksimal **5 pergantian pemain** per pertandingan (sis
 
 * **Live Commentary:** Kejadian terbaru selalu muncul di baris paling atas lengkap dengan menit kejadian, teks deskripsi, dan strip warna aksen di tepi kiri (gol, kartu kuning/merah, penyelamatan, pelanggaran, pergantian pemain), disertai efek suara stadion serta peluit wasit.
 * **Jeda Otomatis *Half-Time* (Menit 45):** Simulasi otomatis berhenti saat turun minum agar Anda bisa mengevaluasi statistik babak pertama, mengubah taktik, atau melakukan substitusi sebelum menekan **Start 2nd Half**.
-* **Peluit Akhir (*Full-Time*) & Evaluasi:** Saat laga berakhir di menit 90, sistem otomatis menghitung rating akhir seluruh pemain (pemain pengganti yang masuk di menit 80 atau setelahnya tidak mendapatkan rating), memperbarui klasemen liga, mencatat pemasukan tiket, mengirim laporan ke *Inbox*, dan mengevaluasi kepercayaan direksi (*Board*). Klik **Finish Match ->** untuk kembali ke *Dashboard*.
+* **Peluit Akhir (*Full-Time*) & Evaluasi:** Saat laga berakhir di menit 90 (+ *added time*), sistem otomatis menghitung rating akhir seluruh pemain secara objektif dan konsisten (pemain pengganti yang masuk di menit 80 atau setelahnya tidak mendapatkan rating kecuali mencetak gol/assist atau mendapat kartu merah), memperbarui klasemen liga, mencatat pemasukan tiket, mengirim laporan ke *Inbox*, dan mengevaluasi kepercayaan direksi (*Board*). Klik **Finish Match ->** untuk kembali ke *Dashboard*.
 
 ---
 
@@ -298,14 +300,15 @@ Tab **Market** menampilkan seluruh pemain yang tersedia di bursa, sedangkan tab 
 
 Tombol aksi cepat di bagian bawah daftar:
 * **Player Profile:** Membuka profil lengkap pemain (juga dapat diakses lewat klik ganda pada baris pemain).
-* **Scout Player:** Membuka *Fog-of-War* sehingga angka pasti OVR, POT, 13 atribut, dan *Fit Score* terlihat jelas.
+* **Scout Player:** Membuka *Fog-of-War* secara instan dengan biaya ekspres **$2.500** dari saldo kas klub sehingga angka pasti OVR, POT, 13 atribut, dan *Fit Score* terlihat jelas. *(Penugasan scout mingguan otomatis tetap gratis sesuai kapasitas scout klub, yakni 2–6 pemain per minggu.)*
 * **Add Shortlist / Unshortlist:** Menambah atau menghapus pemain dari tab **Shortlist**.
 * **Make Offer:** Membuka jendela negosiasi tawaran transfer atau perekrutan *Free Agent*.
 
 ### 5.2 Mengajukan Tawaran Transfer & Merekrut *Free Agent*
 
-* **Pemain Berkontrak:** Tawaran hanya dapat diajukan saat **jendela transfer terbuka** dan memerlukan biaya transfer ditambah kesepakatan gaji.
-* **Pemain Tanpa Klub (*Free Agent*):** Dapat direkrut **kapan saja** meskipun jendela transfer tutup, tanpa biaya transfer (`$0`), cukup menyepakati gaji mingguan dan durasi kontrak.
+* **Pemain Berkontrak:** Tawaran hanya dapat diajukan saat **jendela transfer terbuka** (Juli–Agustus & Januari) dan memerlukan biaya transfer ditambah kesepakatan gaji.
+* **Pemain Tanpa Klub (*Free Agent*):** Dapat direkrut **kapan saja** meskipun jendela transfer tutup, tanpa biaya transfer (`$0`), cukup menyepakati gaji mingguan dan durasi kontrak. Pemain *Free Agent* berating jauh di atas reputasi klub Anda (OVR melampaui reputasi + 22) hanya bersedia bergabung jika diberi penawaran gaji premium (minimal **1,35×** tuntutan normalnya).
+* **Batas Skuad & *Cooldown* Negosiasi:** Perekrutan tidak dapat dilakukan jika skuad sudah penuh (**32 pemain**). Jika tawaran Anda ditolak klub atau pemain, berlaku masa jeda **7 hari**—selama masa tersebut Anda tidak bisa mengirim tawaran yang sama atau lebih rendah kecuali menaikkannya minimal **+5%**.
 
 Jendela **Transfer Offer** terdiri dari empat bagian:
 1. **Header & Strip Anggaran:** Foto pemain, lencana posisi, identitas, logo klub pemilik (tersembunyi untuk *Free Agent*), serta ringkasan sisa anggaran dan status jendela transfer.
@@ -313,25 +316,25 @@ Jendela **Transfer Offer** terdiri dari empat bagian:
 3. **Weekly Wage & Contract:** Estimasi tuntutan gaji pemain, input gaji mingguan (minimal **`$250/wk`**), tombol cepat **`-10%`**, **`Match`**, **`+10%`**, serta pilihan durasi kontrak (**1 Year** hingga **5 Years**).
 4. **Negotiation Preview (Pratinjau Langsung):**
    * **Cek Kemampuan Finansial:** Memastikan biaya transfer tidak melebihi *Transfer Budget* maupun *Cash Balance*, serta gaji tidak melebihi sisa *Wage Budget*.
-   * **Reaksi Klub (*Club Reaction*):** Di atas **105%** sangat berpeluang diterima, **90%–104%** kompetitif/bisa dinegosiasikan, dan di bawah **90%** cenderung ditolak.
-   * **Reaksi Pemain (*Player Reaction*):** **100% ke atas** puas, **88%–99%** ragu-ragu, dan di bawah **88%** cenderung menolak.
+   * **Reaksi Klub (*Club Reaction*):** **105% ke atas** sangat berpeluang diterima, **92%–104%** kompetitif/bisa dinegosiasikan, dan di bawah **92%** cenderung ditolak.
+   * **Reaksi Pemain (*Player Reaction*):** **100% ke atas** puas, **90%–99%** ragu-ragu, dan di bawah **90%** cenderung menolak.
 
 Tekan **`Enter`** untuk langsung mengirimkan tawaran valid, atau **`Esc`** untuk membatalkan.
 
 ### 5.3 Mengelola Tawaran Masuk & Keluar (*Tab Offers*)
 
-Untuk menjual pemain skuad sendiri, buka profilnya lalu klik **Transfer List** agar klub AI tertarik mengajukan tawaran saat bursa buka. Pemberitahuan tawaran masuk akan muncul di **Inbox** dan dapat langsung menavigasi ke tab **Offers**.
+Untuk menjual pemain skuad sendiri, buka profilnya lalu klik **Transfer List** agar klub AI tertarik mengajukan tawaran saat bursa buka. Pemberitahuan tawaran masuk akan muncul di **Inbox** dan dapat langsung menavigasi ke tab **Offers**. Tawaran yang tidak direspons akan kedaluwarsa otomatis setelah **10 hari** atau saat jendela transfer ditutup.
 
 | Tombol | Fungsi |
 | :--- | :--- |
 | **Player Profile** | Meninjau ulang profil dan peran pemain yang terlibat dalam tawaran. |
-| **Accept Bid** | Menyetujui tawaran masuk dari klub lain untuk memproses penjualan pemain. |
+| **Accept Bid** | Menyetujui tawaran masuk dari klub lain saat bursa buka (ditolak jika jumlah skuad akan turun di bawah **15 pemain**). |
 | **Reject Bid** | Menolak tawaran masuk dan mempertahankan pemain di skuad Anda. |
 | **Withdraw Bid** | Membatalkan tawaran keluar yang sebelumnya Anda ajukan ke klub lain. |
 
 ### 5.4 Tips Praktis Bursa Transfer
 
-> * **Selalu *Scout* Sebelum Menawar:** Hindari membeli pemain sebelum laporan *scout* membuka angka atribut pastinya.
+> * **Prioritaskan *Scout* pada Target Utama:** Karena *express scouting* memotong kas **$2.500** per pemain, saring target dengan *filter* terlebih dahulu sebelum melakukan *scout* manual.
 > * **Jaga Ruang Gaji Mingguan (*Wage Headroom*):** Transaksi akan tertahan jika sisa anggaran gaji tidak mencukupi, meskipun anggaran transfer masih besar.
 > * **Manfaatkan *Free Agent* di Luar Bursa:** Gunakan pemain *Free Agent* untuk menambal skuad saat badai cedera terjadi di luar jendela transfer.
 
@@ -345,7 +348,8 @@ Kesuksesan jangka panjang dikelola melalui dua menu utama di *sidebar*: **Traini
 
 Program latihan dievaluasi secara rutin setiap hari Senin:
 
-* **Fokus & Intensitas Latihan:** Tentukan prioritas latihan tim (teknis, taktis, fisik, atau seimbang) serta tingkat intensitas dari ringan hingga berat. Perhatikan pratinjau dampak latihan terhadap pertumbuhan atribut dan risiko cedera—turunkan intensitas saat jadwal laga padat.
+* **Fokus & Intensitas Latihan:** Tentukan prioritas latihan tim (*Physical*, *Attacking*, *Defending*, *Tactics*, atau *Rest & Recovery*) serta tingkat intensitas (*Light*, *Medium*, atau *High*). Jika Anda memilih **Rest & Recovery**, intensitas otomatis terkunci ke **Light** (risiko cedera minimal, pemulihan kondisi optimal, dan pertumbuhan atribut terbatas pada 25%).
+* **Batas Potensi (*Potential Cap*):** Pemain muda terus berkembang selama masih di bawah batas potensinya. Pemain mapan (usia **23 tahun ke atas**) yang nilai OVR-nya sudah mencapai batas **POT** tidak lagi mengalami pertumbuhan atribut mingguan (kolom *Growth* akan menampilkan `0.00`).
 * **Peningkatan Fasilitas Klub (*Facility Upgrades*):**
 
 | Fasilitas | Dampak Jangka Panjang bagi Klub |
@@ -354,28 +358,38 @@ Program latihan dievaluasi secara rutin setiap hari Senin:
 | **Medical Facility** | Menekan risiko cedera saat latihan/pertandingan dan mempercepat pemulihan pemain cedera. |
 | **Youth Facility** | Meningkatkan kualitas prospek pemain muda pada regenerasi akademi setiap pergantian musim. |
 
+> **Catatan Pemeliharaan:** Setiap peningkatan level fasilitas (Level 1 hingga 5) diikuti biaya perawatan mingguan (*Facility Upkeep*) yang lebih tinggi, sehingga pastikan pendapatan klub mampu menopangnya.
+
 ### 6.2 Mengelola Keuangan Klub (*Menu Finance & Board*)
 
 Tiga indikator keuangan utama klub:
-* **Cash Balance (Saldo Kas):** Total uang tunai klub saat ini (bertambah dari tiket laga kandang & penjualan pemain; berkurang untuk gaji mingguan, pembelian pemain, & *upgrade* fasilitas).
+* **Cash Balance (Saldo Kas):** Total uang tunai klub saat ini (bertambah dari sponsor mingguan, tiket laga kandang, hadiah liga, hak siar TV, & penjualan pemain; berkurang untuk gaji mingguan, perawatan fasilitas, pembelian pemain, biaya *scout* ekspres, & *upgrade* fasilitas).
 * **Transfer Budget:** Batas dana khusus untuk membayar biaya transfer pemain baru.
-* **Wage Budget:** Batas total pengeluaran gaji seluruh pemain per minggu dibanding beban gaji aktual (*Weekly Wages*).
+* **Wage Budget:** Batas total pengeluaran gaji seluruh pemain dan staf per minggu dibanding beban gaji aktual (*Weekly Wages*).
 
-Di layar **Finance & Board**, Anda dapat menggeser alokasi antara **Transfer Budget** dan **Wage Budget** sesuai kebutuhan, serta memantau tren transaksi lewat grafik batang keuangan. Pemasukan tiket dicatat setiap laga kandang, sedangkan pemotongan gaji mingguan diproses setiap hari Senin.
+**Aturan Cadangan Operasional & Defisit:**
+* **Cadangan Operasional 15%:** Direksi menyisihkan **15%** saldo kas sebagai cadangan operasional (*Operational Reserve*). Pergeseran anggaran dari *Wage Budget* ke *Transfer Budget* tidak dapat melampaui kas yang boleh dibelanjakan (**85% saldo kas**), dan tetap mengunci batas gaji minimal di atas beban gaji aktual skuad.
+* **Penalti Defisit:** Jika saldo kas turun di bawah nol, kepercayaan direksi langsung terpangkas (**-4%**), lalu terus tergerus setiap minggu bila defisit memburuk (di bawah **-$100.000** sebesar **-1%/minggu**, dan di bawah **-$500.000** sebesar **-2%/minggu**).
 
 ### 6.3 Hubungan dengan Direksi (*Board Confidence, Requests & Ultimatum*)
 
-* **Evaluasi Bulanan (*Monthly Board Review*):** Setiap tanggal 1, direksi mengevaluasi posisi liga terhadap target klub, tren performa, dan keuangan, lalu mengirim laporan ke **Inbox**.
-* **Permintaan ke Direksi (*Boardroom Requests*):** Anda dapat mengajukan permintaan dukungan (seperti tambahan anggaran). Peluang persetujuan bergantung pada *Board Confidence* dan kecukupan kas klub.
-* **Ultimatum & Pemecatan (*Sacked*):** Jika performa terus merosot jauh di bawah target, direksi akan menerbitkan **Ultimatum**. Jika tidak segera membaik, kontrak Anda akan diputus (*Contract Terminated*) dan gim kembali ke **Career Setup**.
+* **Evaluasi Bulanan (*Monthly Board Review*):** Setiap tanggal 1, direksi mengevaluasi posisi liga terhadap target klub, tren performa, dan kesehatan finansial, lalu mengirim laporan ke **Inbox**.
+* **Ambang Status Direksi:**
+  * **Secure:** Kepercayaan $\ge 50\%$.
+  * **Under Pressure (*Warning*):** Kepercayaan di bawah **50%**.
+  * **Ultimatum:** Kepercayaan turun hingga **35%** ke bawah—Anda diberi target poin dalam 5 laga berikutnya untuk menyelamatkan pekerjaan.
+  * **Pemecatan (*Sacked*):** Terjadi jika gagal memenuhi target *Ultimatum*, kepercayaan anjlok hingga **18%** ke bawah secara instan, atau **22%** ke bawah (maupun terdegradasi jauh di bawah target) pada evaluasi akhir musim.
+* **Permintaan ke Direksi (*Boardroom Requests*):**
+  * **Tambahan *Transfer Budget* / *Wage Budget*:** Memerlukan *Board Confidence* minimal **78%** (sehingga Anda perlu membuktikan hasil terlebih dahulu sebelum meminta), memiliki masa jeda (**cooldown 90 hari**), dan terkunci saat status **Ultimatum**.
+  * **Tambahan Waktu (*More Time*):** Hanya aktif saat status **Ultimatum** (syarat reputasi manajer $\ge 55$), maksimal diajukan **1 kali** dalam 60 hari untuk menambah 2 laga jendela ultimatum dengan penalti kepercayaan **-2%**.
 
 ### 6.4 Pergantian Musim (*Season Rollover*)
 
 Setelah seluruh laga dalam satu musim selesai, lanjutkan kalender hingga tanggal **1 Juli** untuk memicu **Season Rollover**, yang secara otomatis memproses:
-* Pencatatan klasemen akhir ke arsip **History** dan daftar juara (*Hall of Champions*).
-* Promosi dan degradasi klub antar-tier liga.
-* Regenerasi pemain muda akademi, penuaan skuad, dan pensiun pemain senior.
-* Pembaruan anggaran klub, target direksi, dan penyusunan jadwal musim baru.
+* Pencatatan klasemen akhir ke arsip **History** dan daftar juara (*Hall of Champions*), serta pencairan hadiah peringkat liga dan dana hak siar TV.
+* Promosi dan degradasi klub antar-tier liga—klub yang **promosi** mengalami penyesuaian kenaikan gaji skuad **+25%**, sedangkan klub yang **terdegradasi** mengalami pemotongan gaji skuad **-35%**.
+* Regenerasi pemain muda akademi (**4–6 prospek** per klub sesuai ruang skuad), penuaan skuad, akhir kontrak, dan pensiun pemain senior.
+* Pembaruan anggaran klub, target direksi, dan penyusunan jadwal liga musim baru yang diacak ulang.
 
 ---
 
@@ -433,7 +447,7 @@ Setelah seluruh laga dalam satu musim selesai, lanjutkan kalender hingga tanggal
 #### Interaksi Mouse Praktis
 * **Klik Ganda Baris Pemain:** Membuka **Player Profile** dari layar *Squad*, *Tactics*, maupun *Transfers*.
 * **Klik Ganda Baris Klub / Slot Simpanan:** Langsung memulai atau memuat karier di *Career Setup*.
-* **Klik Kanan Node Taktik:** Mengosongkan slot pemain di kanvas formasi 2D.
+* **Klik Kanan Node Taktik / Kartu Bench:** Mengosongkan slot pemain di kanvas formasi 2D atau bangku cadangan.
 * **Klik Ikon Pemain di Lapangan 2D (*Live Matchday*):** Membuka **Player Profile** sekaligus menjeda simulasi otomatis.
 
 ---
@@ -443,21 +457,23 @@ Setelah seluruh laga dalam satu musim selesai, lanjutkan kalender hingga tanggal
 | Istilah / Singkatan | Penjelasan |
 | :--- | :--- |
 | **OVR** (*Overall*) | Nilai kemampuan menyeluruh pemain saat ini (skala 1–99). |
+| **Eff OVR** (*Effective OVR*) | Nilai kemampuan efektif pemain setelah memperhitungkan kecocokan terhadap posisi slot yang dimainkan. |
 | **POT** (*Potential*) | Batas maksimal perkembangan kemampuan pemain di masa depan (skala 1–99). |
 | **GK / DEF / MID / FWD** | Empat sektor posisi utama: *Goalkeeper*, *Defender*, *Midfielder*, dan *Forward*. |
-| **Condition** | Tingkat kebugaran/stamina pemain (0–100%). Di bawah 65% performa menurun; di bawah 55% risiko cedera meningkat. |
+| **Condition** | Tingkat kebugaran/stamina pemain (0–100%). Di bawah 65% performa fisik turun; di bawah 55% risiko cedera otot naik; di bawah 45% kritis. |
 | **Sharpness** | Tingkat ketajaman dan kesiapan bertanding pemain berdasarkan menit bermain serta latihan. |
 | **Morale** | Tingkat kepercayaan diri pemain (0–100) yang memengaruhi konsistensi performa. |
 | **Fog-of-War** | Mekanisme penyembunyian nilai pasti atribut pemain klub lain sebelum dilakukan pemantauan (*scouting*). |
 | **Fit Score** | Skor kecocokan pemain terhadap tim berdasarkan laporan *scout* penuh. |
 | **Free Agent** | Pemain tanpa klub yang dapat direkrut kapan saja tanpa biaya transfer (`$0`), bahkan saat jendela transfer tutup. |
 | **Transfer Listed** | Status pemain yang masuk daftar jual agar menarik minat tawaran dari klub AI. |
-| **REP** (*Reputation*) | Tingkat reputasi klub (skala 0–99) yang memengaruhi daya tarik klub di bursa transfer. |
+| **Operational Reserve** | Cadangan kas operasional sebesar **15%** dari saldo kas klub yang dijaga direksi agar klub tidak bangkrut. |
+| **REP** (*Reputation*) | Tingkat reputasi klub (skala 0–99) yang memengaruhi daya tarik klub di bursa transfer dan kehadiran penonton. |
 | **MD** (*Matchday*) | Nomor pekan pertandingan dalam kalender liga. |
 | **P / W / D / L** | Kolom statistik klasemen: *Played*, *Won*, *Drawn*, *Lost*. |
 | **GF / GA / GD / PTS** | *Goals For*, *Goals Against*, *Goal Difference*, dan *Points*. |
 | **Board Confidence** | Persentase kepercayaan jajaran direksi (0–100%) terhadap kinerja manajerial Anda. |
-| **Season Rollover** | Proses transisi pergantian musim pada 1 Juli (promosi/degradasi, regenerasi akademi, arsip sejarah, dan jadwal baru). |
+| **Season Rollover** | Proses transisi pergantian musim pada 1 Juli (promosi/degradasi, penyesuaian gaji, regenerasi akademi, arsip sejarah, dan jadwal acak baru). |
 
 ---
 
@@ -483,9 +499,15 @@ Setelah seluruh laga dalam satu musim selesai, lanjutkan kalender hingga tanggal
 | Masalah yang Ditemui | Kemungkinan Penyebab & Solusi |
 | :--- | :--- |
 | **Pesan *Master Database Error* saat pertama kali membuka gim** | File database master belum berada di jalur yang dikonfigurasi atau sedang dikunci oleh aplikasi eksternal (seperti DB Browser for SQLite). Tutup aplikasi database lain dan pastikan file master tersedia. |
-| **Tombol *Submit Offer* tidak bisa diklik** | Periksa tiga hal: (1) jendela transfer sedang tutup—hanya *Free Agent* yang bisa direkrut, (2) input gaji di bawah batas minimum **`$250/wk`**, atau (3) biaya/gaji melebihi *Transfer Budget*, *Cash Balance*, atau sisa *Wage Budget*. |
+| **Tombol *Submit Offer* tidak bisa diklik atau tawaran langsung ditolak** | Periksa lima hal: (1) jendela transfer sedang tutup—hanya *Free Agent* yang bisa direkrut, (2) skuad sudah penuh (**32 pemain**), (3) tawaran sebelumnya baru ditolak dalam **7 hari** terakhir—naikkan tawaran minimal **+5%** atau tunggu jeda berakhir, (4) input gaji di bawah batas minimum **`$250/wk`**, atau (5) biaya/gaji melebihi *Transfer Budget*, *Cash Balance*, atau sisa *Wage Budget*. |
+| **Tombol *Scout Player* gagal membuka atribut pemain** | *Express scouting* manual memerlukan biaya **$2.500** dari saldo kas klub. Pastikan *Cash Balance* mencukupi atau tunggu laporan penugasan *scout* mingguan. |
+| **Tombol geser anggaran ke *Transfer Budget* tidak aktif** | Penambahan *Transfer Budget* dibatasi oleh cadangan kas operasional (**15%**) dan sisa anggaran gaji di atas beban gaji aktual skuad. |
+| **Permintaan ke Direksi (*Board Request*) ditolak atau tidak bisa diklik** | Permintaan anggaran membutuhkan *Board Confidence* minimal **78%**, memiliki *cooldown* **90 hari**, dan dinonaktifkan selama status **Ultimatum**. Permintaan *More Time* hanya dapat diajukan 1 kali dalam 60 hari saat *Ultimatum*. |
+| **Dropdown Intensitas Latihan terkunci di *Light*** | Perilaku normal saat fokus latihan disetel ke **Rest & Recovery**. Ganti fokus latihan terlebih dahulu untuk mengubah intensitas ke *Medium* atau *High*. |
 | **Tombol *Space* tidak memajukan kalender** | Pastikan kursor tidak sedang berada di dalam kotak pencarian (*Edit*) atau *ComboBox*, dan Anda tidak sedang berada di layar *Live Matchday*. |
 | **Menu *Sidebar*, *Save*, dan *Data & Assets* tidak bisa diklik** | Perilaku normal saat sesi *Live Matchday 2D* sedang berjalan. Selesaikan pertandingan hingga *Full Time* lalu klik **Finish Match ->** untuk membuka kembali navigasi. |
 | **File simpanan tidak muncul di tab *Load Career*** | Pastikan file berada di folder penyimpanan aktif dengan ekstensi `.db` atau `.sqlite`, lalu klik tombol **Refresh**. |
 | **Logo klub atau foto pemain belum berubah setelah diganti** | Lakukan penggantian melalui **Data & Assets (`Ctrl+E`)** agar *cache* gambar langsung disegarkan, dan pastikan file sumber berupa PNG/JPG yang valid. |
 | **Sebagian elemen UI terlihat sempit atau terpotong** | Aplikasi dirancang dengan ukuran jendela minimum **`1120 × 680`** piksel; perbesar jendela atau aktifkan mode layar penuh (*Maximize*). |
+
+```
