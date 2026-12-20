@@ -64,7 +64,7 @@ object FrmDataEditor: TFrmDataEditor
         Top = 8
         Width = 420
         AutoSize = False
-        Caption = 'DATABASE & ASSET EDITOR'
+        Caption = 'DATABASE && ASSET EDITOR'
         Font.Color = 16381425
         Font.Height = -18
         Font.Name = 'Segoe UI'
@@ -642,7 +642,7 @@ object FrmDataEditor: TFrmDataEditor
             object lblFirstName: TLabel
               Left = 16
               Height = 16
-              Top = 10
+              Top = 5
               Width = 180
               AutoSize = False
               Caption = 'FIRST NAME'
@@ -658,7 +658,7 @@ object FrmDataEditor: TFrmDataEditor
             object lblLastName: TLabel
               Left = 218
               Height = 16
-              Top = 10
+              Top = 5
               Width = 180
               AutoSize = False
               Caption = 'LAST NAME'
@@ -674,7 +674,7 @@ object FrmDataEditor: TFrmDataEditor
             object lblNationality: TLabel
               Left = 420
               Height = 16
-              Top = 10
+              Top = 5
               Width = 72
               AutoSize = False
               Caption = 'NAT (3)'
@@ -691,7 +691,7 @@ object FrmDataEditor: TFrmDataEditor
             object lblPlayerPos: TLabel
               Left = 504
               Height = 16
-              Top = 10
+              Top = 5
               Width = 64
               AutoSize = False
               Caption = 'POS'
@@ -709,7 +709,7 @@ object FrmDataEditor: TFrmDataEditor
             object lblPlayerAge: TLabel
               Left = 584
               Height = 16
-              Top = 10
+              Top = 5
               Width = 62
               AutoSize = False
               Caption = 'AGE'
@@ -725,7 +725,7 @@ object FrmDataEditor: TFrmDataEditor
             object lblPlayerClub: TLabel
               Left = 16
               Height = 16
-              Top = 60
+              Top = 57
               Width = 220
               AutoSize = False
               Caption = 'CLUB'
@@ -743,7 +743,7 @@ object FrmDataEditor: TFrmDataEditor
             object lblPlayerShirt: TLabel
               Left = 246
               Height = 16
-              Top = 60
+              Top = 57
               Width = 52
               AutoSize = False
               Caption = 'NO.'
@@ -759,7 +759,7 @@ object FrmDataEditor: TFrmDataEditor
             object lblPlayerPot: TLabel
               Left = 308
               Height = 16
-              Top = 60
+              Top = 57
               Width = 54
               AutoSize = False
               Caption = 'POT'
@@ -775,7 +775,7 @@ object FrmDataEditor: TFrmDataEditor
             object lblPlayerValue: TLabel
               Left = 372
               Height = 16
-              Top = 60
+              Top = 57
               Width = 102
               AutoSize = False
               Caption = 'VALUE ($)'
@@ -791,7 +791,7 @@ object FrmDataEditor: TFrmDataEditor
             object lblPlayerWage: TLabel
               Left = 484
               Height = 16
-              Top = 60
+              Top = 57
               Width = 84
               AutoSize = False
               Caption = 'WAGE/WK'
@@ -807,7 +807,7 @@ object FrmDataEditor: TFrmDataEditor
             object lblPlayerContract: TLabel
               Left = 578
               Height = 16
-              Top = 60
+              Top = 57
               Width = 68
               AutoSize = False
               Caption = 'EXP YR'
@@ -822,10 +822,9 @@ object FrmDataEditor: TFrmDataEditor
             end
             object chkIsAcademy: TCheckBox
               Left = 16
-              Height = 21
+              Height = 17
               Top = 108
-              Width = 147
-              Caption = 'Youth Academy Player'
+              Width = 18
               TabOrder = 11
             end
             object lblAttrsTitle: TLabel
@@ -1057,6 +1056,16 @@ object FrmDataEditor: TFrmDataEditor
               Top = 220
               Width = 48
               TabOrder = 24
+            end
+            object Label1: TLabel
+              AnchorSideLeft.Control = chkIsAcademy
+              AnchorSideLeft.Side = asrBottom
+              Left = 36
+              Height = 17
+              Top = 108
+              Width = 128
+              BorderSpacing.Left = 2
+              Caption = 'Youth Academy Player'
             end
           end
           object pnlPlayerActions: TPanel

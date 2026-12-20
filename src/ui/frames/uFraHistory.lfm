@@ -6,12 +6,13 @@ object FraHistory: TFraHistory
   ClientHeight = 620
   ClientWidth = 1020
   Color = 2758415
-  DoubleBuffered = True
   Font.Color = 16381425
   Font.Height = -13
   Font.Name = 'Segoe UI'
+  LCLVersion = '4.8.0.0'
   ParentBackground = False
   ParentColor = False
+  ParentFont = False
   TabOrder = 0
   DesignLeft = 280
   DesignTop = 140
@@ -62,9 +63,9 @@ object FraHistory: TFraHistory
       Width = 184
       Anchors = [akTop, akRight]
       ItemHeight = 17
-      OnChange = cbLeagueChange
       Style = csDropDownList
       TabOrder = 0
+      OnChange = cbLeagueChange
     end
     object btnTabArchive: TButton
       Left = 682
@@ -73,8 +74,8 @@ object FraHistory: TFraHistory
       Width = 112
       Anchors = [akTop, akRight]
       Caption = 'Season Archive'
-      OnClick = btnTabArchiveClick
       TabOrder = 1
+      OnClick = btnTabArchiveClick
     end
     object btnTabLeaders: TButton
       Left = 800
@@ -83,8 +84,8 @@ object FraHistory: TFraHistory
       Width = 108
       Anchors = [akTop, akRight]
       Caption = 'Season Leaders'
-      OnClick = btnTabLeadersClick
       TabOrder = 2
+      OnClick = btnTabLeadersClick
     end
     object btnTabResults: TButton
       Left = 914
@@ -93,8 +94,8 @@ object FraHistory: TFraHistory
       Width = 94
       Anchors = [akTop, akRight]
       Caption = 'Club Results'
-      OnClick = btnTabResultsClick
       TabOrder = 3
+      OnClick = btnTabResultsClick
     end
   end
   object pnlBody: TPanel
@@ -194,9 +195,9 @@ object FraHistory: TFraHistory
           BorderStyle = bsNone
           Color = 3876379
           ItemHeight = 36
-          OnDrawItem = lstArchiveDrawItem
           Style = lbOwnerDrawFixed
           TabOrder = 2
+          OnDrawItem = lstArchiveDrawItem
         end
       end
       object pnlHonorsRight: TPanel
@@ -270,9 +271,9 @@ object FraHistory: TFraHistory
           BorderStyle = bsNone
           Color = 3876379
           ItemHeight = 34
-          OnDrawItem = lstHonorsDrawItem
           Style = lbOwnerDrawFixed
           TabOrder = 2
+          OnDrawItem = lstHonorsDrawItem
         end
       end
     end
@@ -320,9 +321,9 @@ object FraHistory: TFraHistory
           Width = 210
           Anchors = [akTop, akRight]
           ItemHeight = 17
-          OnChange = cbLeaderMetricChange
           Style = csDropDownList
           TabOrder = 0
+          OnChange = cbLeaderMetricChange
         end
       end
       object pnlLeadersColHdr: TPanel
@@ -356,10 +357,10 @@ object FraHistory: TFraHistory
         BorderStyle = bsNone
         Color = 3876379
         ItemHeight = 34
-        OnDblClick = lstLeadersDblClick
-        OnDrawItem = lstLeadersDrawItem
         Style = lbOwnerDrawFixed
         TabOrder = 2
+        OnDblClick = lstLeadersDblClick
+        OnDrawItem = lstLeadersDrawItem
       end
     end
     object pnlResultsView: TPanel
@@ -443,11 +444,10 @@ object FraHistory: TFraHistory
         BorderStyle = bsNone
         Color = 3876379
         ItemHeight = 36
-        OnDrawItem = lstResultsDrawItem
         Style = lbOwnerDrawFixed
         TabOrder = 2
+        OnDrawItem = lstResultsDrawItem
       end
     end
   end
 end
-

@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, ExtCtrls, StdCtrls,
-  LCLType, Math,
+  LCLType, Math, uCtrlCyberButton,
   uAppConstants, uGameTypes, uMathRNG,
   uModelPlayer, uModelClub, uModelTactics, uGameState,
   uUITheme, uStatusColors, uFormatHelpers,
@@ -22,7 +22,7 @@ type
   end;
 
   TFormationPreset = record
-    Name: string[10];
+    Name: string[16];
     Slots: array[1..11] of TFormationSlotDef;
   end;
 
@@ -111,7 +111,10 @@ type
     function GetPlayerPosGroup(APos: TPlayerPosition): Byte; inline;
     function FindPlayerSlot(APlayerId: Integer): Integer; inline;
     function GetSlotPlayer(ASlot: Integer): TPlayer; inline;
-    function CalcPlayerSlotFitness(APlayer: TPlayer; ATargetGroup: Byte): Double;
+    function CalcPlayerSlotFitness(APlayer: TPlayer;
+      const ASlotDef: TFormationSlotDef): Double;
+    procedure SanitizeLineup;
+    procedure SetControlsEnabled(AEnabled: Boolean);
 
     procedure AssignPlayerToSlot(ASlot: Integer; APlayer: TPlayer);
     procedure SwapSlots(ASlotA, ASlotB: Integer);
@@ -148,53 +151,54 @@ const
   BENCH_COUNT   = 7;
   NODE_RADIUS   = 18;
 
-  FORMATION_COUNT = 6;
+  // Synchronized 1:1 with asset/config/formations.json (slot indices & coordinates)
+  FORMATION_COUNT = 7;
   FORMATIONS: array[0..FORMATION_COUNT - 1] of TFormationPreset = (
-    (
-      Name: '4-4-2';
-      Slots: (
-        (LabelCode: 'GK'; PosGroup: 0; X: 0.50; Y: 0.90),
-        (LabelCode: 'LB'; PosGroup: 1; X: 0.16; Y: 0.72),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.38; Y: 0.74),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.62; Y: 0.74),
-        (LabelCode: 'RB'; PosGroup: 1; X: 0.84; Y: 0.72),
-        (LabelCode: 'LM'; PosGroup: 2; X: 0.16; Y: 0.46),
-        (LabelCode: 'CM'; PosGroup: 2; X: 0.39; Y: 0.49),
-        (LabelCode: 'CM'; PosGroup: 2; X: 0.61; Y: 0.49),
-        (LabelCode: 'RM'; PosGroup: 2; X: 0.84; Y: 0.46),
-        (LabelCode: 'ST'; PosGroup: 3; X: 0.38; Y: 0.18),
-        (LabelCode: 'ST'; PosGroup: 3; X: 0.62; Y: 0.18)
-      )
-    ),
     (
       Name: '4-3-3';
       Slots: (
         (LabelCode: 'GK'; PosGroup: 0; X: 0.50; Y: 0.90),
-        (LabelCode: 'LB'; PosGroup: 1; X: 0.16; Y: 0.72),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.38; Y: 0.74),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.62; Y: 0.74),
-        (LabelCode: 'RB'; PosGroup: 1; X: 0.84; Y: 0.72),
-        (LabelCode: 'CM'; PosGroup: 2; X: 0.28; Y: 0.48),
-        (LabelCode: 'DM'; PosGroup: 2; X: 0.50; Y: 0.55),
-        (LabelCode: 'CM'; PosGroup: 2; X: 0.72; Y: 0.48),
-        (LabelCode: 'LW'; PosGroup: 3; X: 0.18; Y: 0.22),
-        (LabelCode: 'ST'; PosGroup: 3; X: 0.50; Y: 0.16),
-        (LabelCode: 'RW'; PosGroup: 3; X: 0.82; Y: 0.22)
+        (LabelCode: 'LB'; PosGroup: 1; X: 0.14; Y: 0.72),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.36; Y: 0.77),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.64; Y: 0.77),
+        (LabelCode: 'RB'; PosGroup: 1; X: 0.86; Y: 0.72),
+        (LabelCode: 'DM'; PosGroup: 2; X: 0.50; Y: 0.62),
+        (LabelCode: 'CM'; PosGroup: 2; X: 0.35; Y: 0.46),
+        (LabelCode: 'AM'; PosGroup: 2; X: 0.65; Y: 0.38),
+        (LabelCode: 'LW'; PosGroup: 3; X: 0.16; Y: 0.28),
+        (LabelCode: 'RW'; PosGroup: 3; X: 0.84; Y: 0.28),
+        (LabelCode: 'ST'; PosGroup: 3; X: 0.50; Y: 0.15)
+      )
+    ),
+    (
+      Name: '4-4-2';
+      Slots: (
+        (LabelCode: 'GK'; PosGroup: 0; X: 0.50; Y: 0.90),
+        (LabelCode: 'LB'; PosGroup: 1; X: 0.14; Y: 0.74),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.36; Y: 0.78),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.64; Y: 0.78),
+        (LabelCode: 'RB'; PosGroup: 1; X: 0.86; Y: 0.74),
+        (LabelCode: 'LM'; PosGroup: 2; X: 0.15; Y: 0.48),
+        (LabelCode: 'CM'; PosGroup: 2; X: 0.38; Y: 0.52),
+        (LabelCode: 'CM'; PosGroup: 2; X: 0.62; Y: 0.52),
+        (LabelCode: 'RM'; PosGroup: 2; X: 0.85; Y: 0.48),
+        (LabelCode: 'ST'; PosGroup: 3; X: 0.38; Y: 0.18),
+        (LabelCode: 'ST'; PosGroup: 3; X: 0.62; Y: 0.18)
       )
     ),
     (
       Name: '4-2-3-1';
       Slots: (
         (LabelCode: 'GK'; PosGroup: 0; X: 0.50; Y: 0.90),
-        (LabelCode: 'LB'; PosGroup: 1; X: 0.16; Y: 0.73),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.38; Y: 0.75),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.62; Y: 0.75),
-        (LabelCode: 'RB'; PosGroup: 1; X: 0.84; Y: 0.73),
-        (LabelCode: 'DM'; PosGroup: 2; X: 0.37; Y: 0.56),
-        (LabelCode: 'DM'; PosGroup: 2; X: 0.63; Y: 0.56),
-        (LabelCode: 'LW'; PosGroup: 2; X: 0.18; Y: 0.34),
-        (LabelCode: 'AM'; PosGroup: 2; X: 0.50; Y: 0.35),
-        (LabelCode: 'RW'; PosGroup: 2; X: 0.82; Y: 0.34),
+        (LabelCode: 'LB'; PosGroup: 1; X: 0.14; Y: 0.74),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.36; Y: 0.78),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.64; Y: 0.78),
+        (LabelCode: 'RB'; PosGroup: 1; X: 0.86; Y: 0.74),
+        (LabelCode: 'DM'; PosGroup: 2; X: 0.37; Y: 0.58),
+        (LabelCode: 'DM'; PosGroup: 2; X: 0.63; Y: 0.58),
+        (LabelCode: 'LW'; PosGroup: 3; X: 0.16; Y: 0.34),
+        (LabelCode: 'AM'; PosGroup: 2; X: 0.50; Y: 0.34),
+        (LabelCode: 'RW'; PosGroup: 3; X: 0.84; Y: 0.34),
         (LabelCode: 'ST'; PosGroup: 3; X: 0.50; Y: 0.15)
       )
     ),
@@ -202,42 +206,58 @@ const
       Name: '3-5-2';
       Slots: (
         (LabelCode: 'GK'; PosGroup: 0; X: 0.50; Y: 0.90),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.26; Y: 0.73),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.50; Y: 0.75),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.74; Y: 0.73),
-        (LabelCode: 'LM'; PosGroup: 2; X: 0.14; Y: 0.48),
-        (LabelCode: 'CM'; PosGroup: 2; X: 0.34; Y: 0.52),
-        (LabelCode: 'DM'; PosGroup: 2; X: 0.50; Y: 0.58),
-        (LabelCode: 'CM'; PosGroup: 2; X: 0.66; Y: 0.52),
-        (LabelCode: 'RM'; PosGroup: 2; X: 0.86; Y: 0.48),
-        (LabelCode: 'ST'; PosGroup: 3; X: 0.38; Y: 0.18),
-        (LabelCode: 'ST'; PosGroup: 3; X: 0.62; Y: 0.18)
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.25; Y: 0.77),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.50; Y: 0.79),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.75; Y: 0.77),
+        (LabelCode: 'LM'; PosGroup: 2; X: 0.13; Y: 0.52),
+        (LabelCode: 'DM'; PosGroup: 2; X: 0.50; Y: 0.60),
+        (LabelCode: 'CM'; PosGroup: 2; X: 0.34; Y: 0.44),
+        (LabelCode: 'CM'; PosGroup: 2; X: 0.66; Y: 0.44),
+        (LabelCode: 'RM'; PosGroup: 2; X: 0.87; Y: 0.52),
+        (LabelCode: 'ST'; PosGroup: 3; X: 0.37; Y: 0.18),
+        (LabelCode: 'ST'; PosGroup: 3; X: 0.63; Y: 0.18)
+      )
+    ),
+    (
+      Name: '4-4-2-diamond';
+      Slots: (
+        (LabelCode: 'GK'; PosGroup: 0; X: 0.50; Y: 0.90),
+        (LabelCode: 'LB'; PosGroup: 1; X: 0.14; Y: 0.72),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.36; Y: 0.78),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.64; Y: 0.78),
+        (LabelCode: 'RB'; PosGroup: 1; X: 0.86; Y: 0.72),
+        (LabelCode: 'DM'; PosGroup: 2; X: 0.50; Y: 0.62),
+        (LabelCode: 'CM'; PosGroup: 2; X: 0.32; Y: 0.48),
+        (LabelCode: 'CM'; PosGroup: 2; X: 0.68; Y: 0.48),
+        (LabelCode: 'AM'; PosGroup: 2; X: 0.50; Y: 0.34),
+        (LabelCode: 'ST'; PosGroup: 3; X: 0.38; Y: 0.17),
+        (LabelCode: 'ST'; PosGroup: 3; X: 0.62; Y: 0.17)
       )
     ),
     (
       Name: '5-3-2';
       Slots: (
         (LabelCode: 'GK'; PosGroup: 0; X: 0.50; Y: 0.90),
-        (LabelCode: 'LB'; PosGroup: 1; X: 0.14; Y: 0.66),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.32; Y: 0.74),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.50; Y: 0.76),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.68; Y: 0.74),
-        (LabelCode: 'RB'; PosGroup: 1; X: 0.86; Y: 0.66),
-        (LabelCode: 'CM'; PosGroup: 2; X: 0.28; Y: 0.47),
-        (LabelCode: 'CM'; PosGroup: 2; X: 0.50; Y: 0.50),
-        (LabelCode: 'CM'; PosGroup: 2; X: 0.72; Y: 0.47),
-        (LabelCode: 'ST'; PosGroup: 3; X: 0.38; Y: 0.19),
-        (LabelCode: 'ST'; PosGroup: 3; X: 0.62; Y: 0.19)
+        (LabelCode: 'LB'; PosGroup: 1; X: 0.12; Y: 0.72),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.30; Y: 0.78),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.50; Y: 0.80),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.70; Y: 0.78),
+        (LabelCode: 'RB'; PosGroup: 1; X: 0.88; Y: 0.72),
+        (LabelCode: 'CM'; PosGroup: 2; X: 0.32; Y: 0.54),
+        (LabelCode: 'DM'; PosGroup: 2; X: 0.50; Y: 0.58),
+        (LabelCode: 'CM'; PosGroup: 2; X: 0.68; Y: 0.54),
+        (LabelCode: 'ST'; PosGroup: 3; X: 0.38; Y: 0.22),
+        (LabelCode: 'ST'; PosGroup: 3; X: 0.62; Y: 0.22)
       )
     ),
     (
       Name: '4-1-4-1';
       Slots: (
         (LabelCode: 'GK'; PosGroup: 0; X: 0.50; Y: 0.90),
-        (LabelCode: 'LB'; PosGroup: 1; X: 0.16; Y: 0.73),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.38; Y: 0.75),
-        (LabelCode: 'CB'; PosGroup: 1; X: 0.62; Y: 0.75),
-        (LabelCode: 'RB'; PosGroup: 1; X: 0.84; Y: 0.73),
+        (LabelCode: 'LB'; PosGroup: 1; X: 0.14; Y: 0.73),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.38; Y: 0.76),
+        (LabelCode: 'CB'; PosGroup: 1; X: 0.62; Y: 0.76),
+        (LabelCode: 'RB'; PosGroup: 1; X: 0.86; Y: 0.73),
         (LabelCode: 'DM'; PosGroup: 2; X: 0.50; Y: 0.58),
         (LabelCode: 'LM'; PosGroup: 2; X: 0.16; Y: 0.40),
         (LabelCode: 'CM'; PosGroup: 2; X: 0.39; Y: 0.42),
@@ -421,6 +441,7 @@ begin
   lstSquad.Font.Name      := UI_FONT_NAME;
   lstSquad.Font.Size      := UI_FONT_SM;
   lstSquad.Font.Color     := CLR_TEXT_PRIMARY;
+  TCyberButtonStyler.ApplyTo(Self);
 end;
 
 function TFraTactics.FindFormationIndex(const AName: string): Integer;
@@ -463,7 +484,7 @@ end;
 
 function TFraTactics.GetSlotPlayer(ASlot: Integer): TPlayer;
 var
-  PID, I: Integer;
+  PID: Integer;
 begin
   Result := nil;
   if (FClub = nil) or (FClub.Tactics = nil) or
@@ -474,36 +495,82 @@ begin
   if PID <= 0 then
     Exit;
 
-  if FState <> nil then
-    Result := FState.FindPlayerById(PID);
-
-  if Result = nil then
-    for I := 0 to FClub.Squad.Count - 1 do
-      if FClub.Squad[I].Id = PID then
-        Exit(FClub.Squad[I]);
+  // Strictly resolve against the active club squad so sold/released players never ghost
+  Result := FClub.FindPlayerById(PID);
+  if (Result <> nil) and (Result.IsRetired or (Result.ClubId <> FClub.Id)) then
+    Result := nil;
 end;
 
 function TFraTactics.CalcPlayerSlotFitness(APlayer: TPlayer;
-  ATargetGroup: Byte): Double;
+  const ASlotDef: TFormationSlotDef): Double;
 var
-  PGroup: Byte;
+  TargetPos: TPlayerPosition;
+  Suitability: Double;
 begin
   if (APlayer = nil) or APlayer.IsRetired or APlayer.IsInjured or
      (APlayer.SuspensionMatches > 0) then
     Exit(-1e6);
 
-  PGroup := GetPlayerPosGroup(APlayer.Position);
-  Result := (APlayer.GetOverallRating * 1.35) + (APlayer.Condition * 0.40) +
-            (APlayer.Morale * 0.10);
+  TargetPos   := StrToPos(ASlotDef.LabelCode);
+  Suitability := APlayer.GetPositionSuitability(TargetPos);
 
-  if PGroup = ATargetGroup then
-    Result := Result + 40.0
-  else if (ATargetGroup = 0) or (PGroup = 0) then
-    Result := Result - 65.0
-  else if Abs(Integer(PGroup) - Integer(ATargetGroup)) = 1 then
-    Result := Result - 12.0
-  else
-    Result := Result - 28.0;
+  Result := (APlayer.GetOverallRating * Suitability * 1.45) +
+            (APlayer.Condition * 0.35) +
+            (APlayer.Morale * 0.08);
+
+  if Suitability >= 0.90 then
+    Result := Result + 25.0
+  else if Suitability <= 0.30 then
+    Result := Result - 65.0;
+end;
+
+procedure TFraTactics.SanitizeLineup;
+var
+  I, J, PID: Integer;
+  P: TPlayer;
+  AChanged: Boolean;
+begin
+  if (FClub = nil) or (FClub.Tactics = nil) then
+    Exit;
+
+  AChanged := False;
+  for I := 1 to TOTAL_MATCHDAY_SLOTS do
+  begin
+    PID := FClub.Tactics.Slots[I].PlayerId;
+    if PID <= 0 then
+      Continue;
+
+    P := FClub.FindPlayerById(PID);
+    if (P = nil) or P.IsRetired or (P.ClubId <> FClub.Id) then
+    begin
+      FClub.Tactics.Slots[I].PlayerId := 0;
+      AChanged := True;
+      Continue;
+    end;
+
+    // Remove duplicate entries across slots
+    for J := 1 to I - 1 do
+      if FClub.Tactics.Slots[J].PlayerId = PID then
+      begin
+        FClub.Tactics.Slots[I].PlayerId := 0;
+        AChanged := True;
+        Break;
+      end;
+  end;
+
+  if AChanged and (FState <> nil) then
+    FState.MarkDirty;
+end;
+
+procedure TFraTactics.SetControlsEnabled(AEnabled: Boolean);
+begin
+  cbFormation.Enabled := AEnabled;
+  cbMentality.Enabled := AEnabled;
+  cbPassing.Enabled   := AEnabled;
+  cbPressing.Enabled  := AEnabled;
+  cbTempo.Enabled     := AEnabled;
+  btnAutoPick.Enabled := AEnabled;
+  btnClearXI.Enabled  := AEnabled;
 end;
 
 procedure TFraTactics.AssignPlayerToSlot(ASlot: Integer; APlayer: TPlayer);
@@ -513,6 +580,9 @@ var
 begin
   if (FClub = nil) or (FClub.Tactics = nil) or (APlayer = nil) or
      (ASlot < 1) or (ASlot > TOTAL_MATCHDAY_SLOTS) then
+    Exit;
+
+  if APlayer.IsRetired or (APlayer.ClubId <> FClub.Id) then
     Exit;
 
   if APlayer.IsInjured or (APlayer.SuspensionMatches > 0) then
@@ -577,7 +647,7 @@ var
   SlotIdx, PIdx, BestIdx, SquadCnt: Integer;
   BestScore, Score: Double;
   P: TPlayer;
-  TargetGroup: Byte;
+  SlotDef: TFormationSlotDef;
 begin
   if (FClub = nil) or (FClub.Tactics = nil) then
     Exit;
@@ -590,19 +660,19 @@ begin
   for SlotIdx := 1 to TOTAL_MATCHDAY_SLOTS do
     FClub.Tactics.Slots[SlotIdx].PlayerId := 0;
 
-  // 1. Fill Starting XI (Slots 1..11) by formation positional group
+  // 1. Fill Starting XI (Slots 1..11) by exact positional suitability
   for SlotIdx := 1 to STARTER_COUNT do
   begin
-    TargetGroup := FORMATIONS[FPresetIndex].Slots[SlotIdx].PosGroup;
-    BestIdx     := -1;
-    BestScore   := -1e5;
+    SlotDef   := FORMATIONS[FPresetIndex].Slots[SlotIdx];
+    BestIdx   := -1;
+    BestScore := -1e5;
 
     for PIdx := 0 to SquadCnt - 1 do
     begin
       if Used[PIdx] then
         Continue;
       P := FClub.Squad[PIdx];
-      Score := CalcPlayerSlotFitness(P, TargetGroup);
+      Score := CalcPlayerSlotFitness(P, SlotDef);
       if Score > BestScore then
       begin
         BestScore := Score;
@@ -787,13 +857,15 @@ end;
 
 procedure TFraTactics.UpdateSummaryAndRatings;
 var
-  I, StartersFilled, BenchFilled: Integer;
-  SumOvr, SumCond: Double;
-  SumAtk, CntAtk, SumMid, CntMid, SumDef, CntDef, SumGK, CntGK: Integer;
+  I, StartersFilled, BenchFilled, UnavailXI: Integer;
+  SumOvr, SumCond, EffOvr: Double;
+  SumAtk, SumMid, SumDef, SumGK: Double;
+  CntAtk, CntMid, CntDef, CntGK: Integer;
   P: TPlayer;
-  SlotGrp: Byte;
+  Def: TFormationSlotDef;
   AvgOvr, AvgCond: Integer;
-  function SectorAvg(ASum, ACnt: Integer): string; inline;
+  WarnStr: string;
+  function SectorAvg(ASum: Double; ACnt: Integer): string; inline;
   begin
     if ACnt = 0 then Result := '-'
     else Result := IntToStr(Round(ASum / ACnt));
@@ -812,12 +884,13 @@ begin
 
   StartersFilled := 0;
   BenchFilled    := 0;
+  UnavailXI      := 0;
   SumOvr  := 0.0;
   SumCond := 0.0;
-  SumAtk := 0; CntAtk := 0;
-  SumMid := 0; CntMid := 0;
-  SumDef := 0; CntDef := 0;
-  SumGK  := 0; CntGK  := 0;
+  SumAtk := 0.0; CntAtk := 0;
+  SumMid := 0.0; CntMid := 0;
+  SumDef := 0.0; CntDef := 0;
+  SumGK  := 0.0; CntGK  := 0;
 
   for I := 1 to STARTER_COUNT do
   begin
@@ -826,15 +899,20 @@ begin
       Continue;
 
     Inc(StartersFilled);
-    SumOvr  := SumOvr + P.GetOverallRating;
+    if P.IsInjured or (P.SuspensionMatches > 0) then
+      Inc(UnavailXI);
+
+    Def    := FORMATIONS[FPresetIndex].Slots[I];
+    EffOvr := P.GetOverallRating * P.GetPositionSuitability(StrToPos(Def.LabelCode));
+
+    SumOvr  := SumOvr + EffOvr;
     SumCond := SumCond + P.Condition;
 
-    SlotGrp := FORMATIONS[FPresetIndex].Slots[I].PosGroup;
-    case SlotGrp of
-      0: begin Inc(SumGK,  P.GetOverallRating); Inc(CntGK);  end;
-      1: begin Inc(SumDef, P.GetOverallRating); Inc(CntDef); end;
-      2: begin Inc(SumMid, P.GetOverallRating); Inc(CntMid); end;
-      3: begin Inc(SumAtk, P.GetOverallRating); Inc(CntAtk); end;
+    case Def.PosGroup of
+      0: begin SumGK  := SumGK  + EffOvr; Inc(CntGK);  end;
+      1: begin SumDef := SumDef + EffOvr; Inc(CntDef); end;
+      2: begin SumMid := SumMid + EffOvr; Inc(CntMid); end;
+      3: begin SumAtk := SumAtk + EffOvr; Inc(CntAtk); end;
     end;
   end;
 
@@ -853,12 +931,17 @@ begin
     AvgCond := 0;
   end;
 
+  if UnavailXI > 0 then
+    WarnStr := '  |  UNAVAILABLE: ' + IntToStr(UnavailXI)
+  else
+    WarnStr := '';
+
   lblSummary.Caption :=
     FClub.Name + '  |  ' + FORMATIONS[FPresetIndex].Name +
     '  |  XI: ' + IntToStr(StartersFilled) + '/11' +
     '  |  Subs: ' + IntToStr(BenchFilled) + '/7' +
-    '  |  Avg OVR: ' + IntToStr(AvgOvr) +
-    '  |  Avg Cond: ' + IntToStr(AvgCond) + '%';
+    '  |  Eff OVR: ' + IntToStr(AvgOvr) +
+    '  |  Cond: ' + IntToStr(AvgCond) + '%' + WarnStr;
 
   FBarFamiliarity.SetRangeValue(FClub.Tactics.Familiarity, 0, 100);
 
@@ -884,18 +967,23 @@ begin
   else
     FClub := nil;
 
+  SanitizeLineup;
+
   FSelectedSlot := 0;
   FUpdatingUI   := True;
   try
     if (FClub <> nil) and (FClub.Tactics <> nil) then
     begin
+      SetControlsEnabled(True);
       FPresetIndex          := FindFormationIndex(FClub.Tactics.FormationId);
       cbFormation.ItemIndex := FPresetIndex;
       cbMentality.ItemIndex := ClampInt(Ord(FClub.Tactics.Mentality), 0, cbMentality.Items.Count - 1);
       cbPassing.ItemIndex   := ClampInt(Ord(FClub.Tactics.PassingStyle), 0, cbPassing.Items.Count - 1);
       cbPressing.ItemIndex  := ClampInt(Ord(FClub.Tactics.Pressing), 0, cbPressing.Items.Count - 1);
       cbTempo.ItemIndex     := ClampInt(Ord(FClub.Tactics.Tempo), 0, cbTempo.Items.Count - 1);
-    end;
+    end
+    else
+      SetControlsEnabled(False);
   finally
     FUpdatingUI := False;
   end;
@@ -1033,7 +1121,7 @@ var
   I, SX, SY, BarW, FillW: Integer;
   Def: TFormationSlotDef;
   P: TPlayer;
-  IsSelected, OutOfPos: Boolean;
+  IsSelected, OutOfPos, IsUnavail: Boolean;
   FillClr, BorderClr, TxtClr: TColor;
   NodeR, NameR: TRect;
   MainTxt, SubTxt: string;
@@ -1059,16 +1147,25 @@ begin
     PitchNodeToScreen(Def.X, Def.Y, SX, SY);
     P := GetSlotPlayer(I);
     IsSelected := (FSelectedSlot = I);
+    IsUnavail  := (P <> nil) and (P.IsInjured or (P.SuspensionMatches > 0));
 
     if P <> nil then
     begin
-      OutOfPos := GetPlayerPosGroup(P.Position) <> Def.PosGroup;
-      if Def.PosGroup = 0 then
+      OutOfPos := P.GetPositionSuitability(StrToPos(Def.LabelCode)) < 0.85;
+      if IsUnavail then
+        FillClr := CLR_STATUS_DANGER
+      else if Def.PosGroup = 0 then
         FillClr := CLR_ACCENT_GOLD
       else
         FillClr := CLR_ACCENT_INFO;
+
       MainTxt := IntToStr(P.ShirtNumber);
-      SubTxt  := P.LastName + ' (' + IntToStr(P.GetOverallRating) + ')';
+      if P.IsInjured then
+        SubTxt := '[INJ] ' + P.LastName
+      else if P.SuspensionMatches > 0 then
+        SubTxt := '[SUSP] ' + P.LastName
+      else
+        SubTxt := P.LastName + ' (' + IntToStr(P.GetOverallRating) + ')';
     end
     else
     begin
@@ -1091,7 +1188,9 @@ begin
     end;
 
     // Node Circle
-    if OutOfPos then
+    if IsUnavail then
+      BorderClr := CLR_TEXT_PRIMARY
+    else if OutOfPos then
       BorderClr := CLR_STATUS_WARNING
     else if P <> nil then
       BorderClr := CLR_TEXT_PRIMARY
@@ -1153,7 +1252,9 @@ begin
     C.Brush.Style := bsClear;
     C.Font.Size   := 7;
     C.Font.Style  := [fsBold];
-    if P <> nil then
+    if IsUnavail then
+      C.Font.Color := CLR_STATUS_DANGER
+    else if P <> nil then
       C.Font.Color := CLR_TEXT_PRIMARY
     else
       C.Font.Color := CLR_TEXT_MUTED;
@@ -1221,9 +1322,8 @@ begin
   P := GetSlotPlayer(HitSlot);
   if (P <> nil) and TFrmPlayerProfile.Execute(P, FClub, FState, Self) then
   begin
-    RebuildSquadList;
-    UpdateSummaryAndRatings;
-    pbPitch.Invalidate;
+    RefreshTactics(FClub, FState);
+    NotifyChanged;
   end;
 end;
 
@@ -1233,8 +1333,9 @@ var
   W, H, SlotW, I, SlotNum, X1: Integer;
   CardR, TopR, BotR: TRect;
   P: TPlayer;
-  IsSel: Boolean;
+  IsSel, IsUnavail: Boolean;
   PosPair: TStatusColorPair;
+  BadgeTxt: string;
   TS: TTextStyle;
 begin
   W := pbBench.Width;
@@ -1260,11 +1361,12 @@ begin
 
   for I := 0 to BENCH_COUNT - 1 do
   begin
-    SlotNum := STARTER_COUNT + 1 + I;
-    P       := GetSlotPlayer(SlotNum);
-    IsSel   := (FSelectedSlot = SlotNum);
-    X1      := I * SlotW;
-    CardR   := Rect(X1 + 3, 2, X1 + SlotW - 3, H - 4);
+    SlotNum   := STARTER_COUNT + 1 + I;
+    P         := GetSlotPlayer(SlotNum);
+    IsSel     := (FSelectedSlot = SlotNum);
+    IsUnavail := (P <> nil) and (P.IsInjured or (P.SuspensionMatches > 0));
+    X1        := I * SlotW;
+    CardR     := Rect(X1 + 3, 2, X1 + SlotW - 3, H - 4);
 
     C.Brush.Style := bsSolid;
     if IsSel then
@@ -1275,6 +1377,8 @@ begin
     C.Pen.Style := psSolid;
     if IsSel then
       C.Pen.Color := CLR_ACCENT_PRIMARY
+    else if IsUnavail then
+      C.Pen.Color := CLR_STATUS_DANGER
     else
       C.Pen.Color := CLR_BORDER_SUBTLE;
     C.RoundRect(CardR.Left, CardR.Top, CardR.Right, CardR.Bottom, 6, 6);
@@ -1288,12 +1392,24 @@ begin
       C.Font.Name  := UI_FONT_NAME;
       C.Font.Size  := 7;
       C.Font.Style := [fsBold];
-      TUITheme.DrawBadge(C, TopR, PosToStr(P.Position) + ' ' + IntToStr(P.GetOverallRating),
-        PosPair.Bg, PosPair.Fg);
+      if IsUnavail then
+      begin
+        if P.IsInjured then
+          BadgeTxt := 'INJ'
+        else
+          BadgeTxt := 'SUSP';
+        TUITheme.DrawBadge(C, TopR, BadgeTxt, CLR_STATUS_DANGER, CLR_TEXT_PRIMARY);
+      end
+      else
+        TUITheme.DrawBadge(C, TopR, PosToStr(P.Position) + ' ' + IntToStr(P.GetOverallRating),
+          PosPair.Bg, PosPair.Fg);
 
       C.Brush.Style := bsClear;
       C.Font.Size   := UI_FONT_XS;
-      C.Font.Color  := CLR_TEXT_PRIMARY;
+      if IsUnavail then
+        C.Font.Color := CLR_STATUS_DANGER
+      else
+        C.Font.Color := CLR_TEXT_PRIMARY;
       C.TextRect(BotR, BotR.Left, BotR.Top, P.LastName, TS);
     end
     else
@@ -1358,24 +1474,22 @@ begin
   P := GetSlotPlayer(HitSlot);
   if (P <> nil) and TFrmPlayerProfile.Execute(P, FClub, FState, Self) then
   begin
-    RebuildSquadList;
-    UpdateSummaryAndRatings;
-    pbBench.Invalidate;
+    RefreshTactics(FClub, FState);
+    NotifyChanged;
   end;
 end;
 
 procedure TFraTactics.cbFormationChange(Sender: TObject);
 begin
-  if FUpdatingUI or (FClub = nil) or (FClub.Tactics = nil) then
+  if FUpdatingUI or (FClub = nil) or (FClub.Tactics = nil) or (cbFormation.ItemIndex < 0) then
     Exit;
 
   FPresetIndex := ClampInt(cbFormation.ItemIndex, 0, FORMATION_COUNT - 1);
-  if FClub.Tactics.FormationId <> FORMATIONS[FPresetIndex].Name then
+  if not SameText(FClub.Tactics.FormationId, FORMATIONS[FPresetIndex].Name) then
   begin
     FClub.Tactics.FormationId := FORMATIONS[FPresetIndex].Name;
-    // Slight familiarity dip when changing shape mid-season
-    if FClub.Tactics.Familiarity > 15 then
-      Dec(FClub.Tactics.Familiarity, 5);
+    // Match TClubTactics.ApplyFormationDefaults familiarity penalty (-8)
+    FClub.Tactics.AdjustFamiliarity(-8);
     if FState <> nil then
       FState.MarkDirty;
   end;
@@ -1390,10 +1504,22 @@ begin
   if FUpdatingUI or (FClub = nil) or (FClub.Tactics = nil) then
     Exit;
 
-  FClub.Tactics.Mentality    := TTacticMentality(cbMentality.ItemIndex);
-  FClub.Tactics.PassingStyle := TTacticPassing(cbPassing.ItemIndex);
-  FClub.Tactics.Pressing     := TTacticPressing(cbPressing.ItemIndex);
-  FClub.Tactics.Tempo        := TTacticTempo(cbTempo.ItemIndex);
+  if cbMentality.ItemIndex >= 0 then
+    FClub.Tactics.Mentality := TTacticMentality(
+      ClampInt(cbMentality.ItemIndex, Ord(Low(TTacticMentality)), Ord(High(TTacticMentality)))
+    );
+  if cbPassing.ItemIndex >= 0 then
+    FClub.Tactics.PassingStyle := TTacticPassing(
+      ClampInt(cbPassing.ItemIndex, Ord(Low(TTacticPassing)), Ord(High(TTacticPassing)))
+    );
+  if cbPressing.ItemIndex >= 0 then
+    FClub.Tactics.Pressing := TTacticPressing(
+      ClampInt(cbPressing.ItemIndex, Ord(Low(TTacticPressing)), Ord(High(TTacticPressing)))
+    );
+  if cbTempo.ItemIndex >= 0 then
+    FClub.Tactics.Tempo := TTacticTempo(
+      ClampInt(cbTempo.ItemIndex, Ord(Low(TTacticTempo)), Ord(High(TTacticTempo)))
+    );
 
   if FState <> nil then
     FState.MarkDirty;
@@ -1556,10 +1682,8 @@ begin
   if (Idx >= 0) and (Idx < FSquadCount) then
     if TFrmPlayerProfile.Execute(FSquadVisible[Idx], FClub, FState, Self) then
     begin
-      RebuildSquadList;
-      UpdateSummaryAndRatings;
-      pbPitch.Invalidate;
-      pbBench.Invalidate;
+      RefreshTactics(FClub, FState);
+      NotifyChanged;
     end;
 end;
 

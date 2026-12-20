@@ -7,7 +7,7 @@ interface
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, ExtCtrls, StdCtrls,
   LCLType, Math,
-  uAppConstants, uGameTypes,
+  uAppConstants, uGameTypes,uCtrlCyberButton,
   uModelInbox, uModelTransfer, uGameState,
   uTransferEngine, uInboxGenerator,
   uUITheme, uStatusColors, uFormatHelpers, uFrmConfirmDialog;
@@ -188,6 +188,7 @@ begin
   memBody.Font.Name   := UI_FONT_NAME;
   memBody.Font.Size   := UI_FONT_MD;
   memBody.Font.Color  := CLR_TEXT_PRIMARY;
+  TCyberButtonStyler.ApplyTo(Self);
 end;
 
 function TFraInbox.MatchesFilter(AMsg: TInboxMessage): Boolean;

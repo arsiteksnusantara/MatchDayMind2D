@@ -10,7 +10,7 @@ uses
   StdCtrls, LCLType, Math,
   uAppConstants, uGameTypes,
   uModelPlayer, uModelClub, uModelLeague, uGameState,
-  uBoardEngine,
+  uBoardEngine, uCtrlCyberButton,
   uUITheme, uStatusColors, uFormatHelpers, uAssetManager,
   uCtrlProgressBar, uFrmConfirmDialog, uFrmDataEditor;
 
@@ -294,6 +294,7 @@ begin
 
   StyleList(lstClubs, 36);
   StyleList(lstSaves, 40);
+  TCyberButtonStyler.ApplyTo(Self);
 end;
 
 procedure TFrmStartCareer.FormKeyDown(Sender: TObject; var Key: Word;

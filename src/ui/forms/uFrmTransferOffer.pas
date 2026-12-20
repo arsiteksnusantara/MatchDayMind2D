@@ -7,7 +7,7 @@ interface
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, Dialogs, ExtCtrls,
   StdCtrls, LCLType, Math,
-  uAppConstants, uGameTypes, uMathRNG,
+  uAppConstants, uGameTypes, uMathRNG,   uCtrlCyberButton,
   uModelPlayer, uModelClub, uGameState,
   uTransferEngine, uEconomyEngine,
   uUITheme, uStatusColors, uFormatHelpers, uAssetManager, uFrmConfirmDialog;
@@ -180,6 +180,7 @@ begin
   cbContractYears.Font.Name  := UI_FONT_NAME;
   cbContractYears.Font.Size  := UI_FONT_SM;
   cbContractYears.Font.Color := CLR_TEXT_PRIMARY;
+  TCyberButtonStyler.ApplyTo(Self)
 end;
 
 procedure TFrmTransferOffer.FormKeyDown(Sender: TObject; var Key: Word;

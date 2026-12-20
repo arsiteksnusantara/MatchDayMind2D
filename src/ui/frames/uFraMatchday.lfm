@@ -16,198 +16,24 @@ object FraMatchday: TFraMatchday
   TabOrder = 0
   DesignLeft = 280
   DesignTop = 140
-  object pnlScoreboard: TPanel
-    Left = 0
-    Height = 84
-    Top = 0
-    Width = 1020
-    Align = alTop
-    BevelOuter = bvNone
-    ClientHeight = 84
-    ClientWidth = 1020
-    Color = 3153429
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 0
-    object pbHomeLogo: TPaintBox
-      Left = 16
-      Height = 52
-      Top = 14
-      Width = 52
-      OnPaint = pbHomeLogoPaint
-    end
-    object lblHomeName: TLabel
-      Left = 76
-      Height = 32
-      Top = 16
-      Width = 334
-      Alignment = taRightJustify
-      AutoSize = False
-      Caption = 'HOME CLUB'
-      Font.Color = 16155195
-      Font.Height = -16
-      Font.Name = 'Segoe UI'
-      Font.Style = [fsBold]
-      Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
-    end
-    object lblScore: TLabel
-      Left = 420
-      Height = 34
-      Top = 6
-      Width = 180
-      Alignment = taCenter
-      AutoSize = False
-      Caption = '0  -  0'
-      Font.Color = 16381425
-      Font.Height = -24
-      Font.Name = 'Segoe UI'
-      Font.Style = [fsBold]
-      Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
-    end
-    object lblClock: TLabel
-      Left = 420
-      Height = 18
-      Top = 40
-      Width = 180
-      Alignment = taCenter
-      AutoSize = False
-      Caption = '00'''
-      Font.Color = 761589
-      Font.Height = -14
-      Font.Name = 'Segoe UI'
-      Font.Style = [fsBold]
-      Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
-    end
-    object lblAwayName: TLabel
-      Left = 610
-      Height = 32
-      Top = 16
-      Width = 334
-      AutoSize = False
-      Caption = 'AWAY CLUB'
-      Font.Color = 4474111
-      Font.Height = -16
-      Font.Name = 'Segoe UI'
-      Font.Style = [fsBold]
-      Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
-    end
-    object pbAwayLogo: TPaintBox
-      Left = 952
-      Height = 52
-      Top = 14
-      Width = 52
-      Anchors = [akTop, akRight]
-      OnPaint = pbAwayLogoPaint
-    end
-    object lblVenue: TLabel
-      Left = 76
-      Height = 18
-      Top = 60
-      Width = 868
-      Alignment = taCenter
-      Anchors = [akTop, akLeft, akRight]
-      AutoSize = False
-      Caption = 'MD 1  |  Stadium  |  Date'
-      ParentColor = False
-    end
-  end
-  object pnlControls: TPanel
-    Left = 0
-    Height = 46
-    Top = 84
-    Width = 1020
-    Align = alTop
-    BevelOuter = bvNone
-    ClientHeight = 46
-    ClientWidth = 1020
-    Color = 2101515
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 1
-    object btnPlayPause: TButton
-      Left = 14
-      Height = 30
-      Top = 8
-      Width = 116
-      Caption = 'Kick Off'
-      TabOrder = 0
-      OnClick = btnPlayPauseClick
-    end
-    object btnSpeed1x: TButton
-      Left = 142
-      Height = 30
-      Top = 8
-      Width = 48
-      Caption = '1x'
-      TabOrder = 1
-      OnClick = btnSpeed1xClick
-    end
-    object btnSpeed2x: TButton
-      Left = 196
-      Height = 30
-      Top = 8
-      Width = 48
-      Caption = '2x'
-      TabOrder = 2
-      OnClick = btnSpeed2xClick
-    end
-    object btnSpeed4x: TButton
-      Left = 250
-      Height = 30
-      Top = 8
-      Width = 48
-      Caption = '4x'
-      TabOrder = 3
-      OnClick = btnSpeed4xClick
-    end
-    object btnInstantSim: TButton
-      Left = 314
-      Height = 30
-      Top = 8
-      Width = 124
-      Caption = 'Instant Result'
-      TabOrder = 4
-      OnClick = btnInstantSimClick
-    end
-    object btnFinishMatch: TButton
-      Left = 866
-      Height = 30
-      Top = 8
-      Width = 140
-      Anchors = [akTop, akRight]
-      Caption = 'Finish Match ->'
-      Enabled = False
-      TabOrder = 5
-      Visible = False
-      OnClick = btnFinishMatchClick
-    end
-  end
   object pnlBody: TPanel
     Left = 0
-    Height = 490
-    Top = 130
-    Width = 1020
+    Height = 620
+    Top = 0
+    Width = 708
     Align = alClient
     BevelOuter = bvNone
     BorderWidth = 10
-    ClientHeight = 490
-    ClientWidth = 1020
-    Color = 2758415
+    ClientHeight = 620
+    ClientWidth = 708
+    Color = 2434341
     ParentBackground = False
     ParentColor = False
-    TabOrder = 2
+    TabOrder = 0
     object pnlCenter: TPanel
       Left = 10
       Height = 470
-      Top = 10
+      Top = 56
       Width = 688
       Align = alClient
       BevelOuter = bvNone
@@ -284,194 +110,386 @@ object FraMatchday: TFraMatchday
         end
       end
     end
-    object pnlRight: TPanel
-      Left = 708
-      Height = 470
+    object pnlControls: TPanel
+      Left = 10
+      Height = 46
       Top = 10
-      Width = 302
-      Align = alRight
-      BorderSpacing.Left = 10
+      Width = 688
+      Align = alTop
       BevelOuter = bvNone
-      ClientHeight = 470
-      ClientWidth = 302
-      Color = 2758415
+      ClientHeight = 46
+      ClientWidth = 688
+      Color = 2101515
       ParentBackground = False
       ParentColor = False
       TabOrder = 1
-      object pnlLiveTactics: TPanel
-        Left = 0
-        Height = 124
-        Top = 0
-        Width = 302
-        Align = alTop
-        BevelOuter = bvNone
-        ClientHeight = 124
-        ClientWidth = 302
-        Color = 4862002
-        ParentBackground = False
-        ParentColor = False
+      object btnPlayPause: TButton
+        Left = 14
+        Height = 30
+        Top = 8
+        Width = 116
+        Caption = 'Kick Off'
         TabOrder = 0
-        object lblTacticsHeader: TLabel
-          Left = 12
-          Height = 18
-          Top = 8
-          Width = 278
-          AutoSize = False
-          Caption = 'TOUCHLINE TACTICS'
-          ParentColor = False
-        end
-        object lblMentality: TLabel
-          Left = 12
-          Height = 24
-          Top = 32
-          Width = 86
-          AutoSize = False
-          Caption = 'MENTALITY'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object cbMentality: TComboBox
-          Left = 102
-          Height = 25
-          Top = 32
-          Width = 188
-          ItemHeight = 17
-          Style = csDropDownList
-          TabOrder = 0
-          OnChange = cbLiveTacticChange
-        end
-        object lblPressing: TLabel
-          Left = 12
-          Height = 24
-          Top = 62
-          Width = 86
-          AutoSize = False
-          Caption = 'PRESSING'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object cbPressing: TComboBox
-          Left = 102
-          Height = 25
-          Top = 62
-          Width = 188
-          ItemHeight = 17
-          Style = csDropDownList
-          TabOrder = 1
-          OnChange = cbLiveTacticChange
-        end
-        object lblTempo: TLabel
-          Left = 12
-          Height = 24
-          Top = 92
-          Width = 86
-          AutoSize = False
-          Caption = 'TEMPO'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object cbTempo: TComboBox
-          Left = 102
-          Height = 25
-          Top = 92
-          Width = 188
-          ItemHeight = 17
-          Style = csDropDownList
-          TabOrder = 2
-          OnChange = cbLiveTacticChange
-        end
+        OnClick = btnPlayPauseClick
       end
-      object pnlSubs: TPanel
-        Left = 0
-        Height = 124
-        Top = 134
-        Width = 302
-        Align = alTop
-        BorderSpacing.Top = 10
-        BevelOuter = bvNone
-        ClientHeight = 124
-        ClientWidth = 302
-        Color = 4862002
-        ParentBackground = False
-        ParentColor = False
+      object btnSpeed1x: TButton
+        Left = 142
+        Height = 30
+        Top = 8
+        Width = 48
+        Caption = '1x'
         TabOrder = 1
-        object lblSubsHeader: TLabel
-          Left = 12
-          Height = 18
-          Top = 8
-          Width = 278
-          AutoSize = False
-          Caption = 'SUBSTITUTIONS (5 LEFT)'
-          ParentColor = False
-        end
-        object cbSubOut: TComboBox
-          Left = 12
-          Height = 25
-          Top = 30
-          Width = 278
-          ItemHeight = 17
-          Style = csDropDownList
-          TabOrder = 0
-        end
-        object cbSubIn: TComboBox
-          Left = 12
-          Height = 25
-          Top = 60
-          Width = 278
-          ItemHeight = 17
-          Style = csDropDownList
-          TabOrder = 1
-        end
-        object btnMakeSub: TButton
-          Left = 12
-          Height = 26
-          Top = 90
-          Width = 278
-          Caption = 'Make Substitution'
-          TabOrder = 2
-          OnClick = btnMakeSubClick
-        end
+        OnClick = btnSpeed1xClick
       end
-      object pnlEvents: TPanel
+      object btnSpeed2x: TButton
+        Left = 196
+        Height = 30
+        Top = 8
+        Width = 48
+        Caption = '2x'
+        TabOrder = 2
+        OnClick = btnSpeed2xClick
+      end
+      object btnSpeed4x: TButton
+        Left = 250
+        Height = 30
+        Top = 8
+        Width = 48
+        Caption = '4x'
+        TabOrder = 3
+        OnClick = btnSpeed4xClick
+      end
+      object btnInstantSim: TButton
+        Left = 314
+        Height = 30
+        Top = 8
+        Width = 124
+        Caption = 'Instant Result'
+        TabOrder = 4
+        OnClick = btnInstantSimClick
+      end
+      object btnFinishMatch: TButton
+        Left = 534
+        Height = 30
+        Top = 8
+        Width = 140
+        Anchors = [akTop, akRight]
+        Caption = 'Finish Match ->'
+        Enabled = False
+        TabOrder = 5
+        Visible = False
+        OnClick = btnFinishMatchClick
+      end
+    end
+    object pnlScoreboard: TPanel
+      Left = 10
+      Height = 84
+      Top = 526
+      Width = 688
+      Align = alBottom
+      BevelOuter = bvNone
+      ClientHeight = 84
+      ClientWidth = 688
+      Color = 3153429
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      object pbHomeLogo: TPaintBox
+        AnchorSideLeft.Control = pnlScoreboard
+        Left = 4
+        Height = 52
+        Top = 14
+        Width = 52
+        BorderSpacing.Left = 4
+        OnPaint = pbHomeLogoPaint
+      end
+      object lblHomeName: TLabel
+        AnchorSideLeft.Control = pbHomeLogo
+        AnchorSideLeft.Side = asrBottom
+        Left = 59
+        Height = 32
+        Top = 16
+        Width = 184
+        AutoSize = False
+        BorderSpacing.Left = 3
+        Caption = 'HOME CLUB'
+        Font.Color = 16155195
+        Font.Height = -16
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        Layout = tlCenter
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblScore: TLabel
+        AnchorSideLeft.Control = pnlScoreboard
+        AnchorSideLeft.Side = asrCenter
+        Left = 254
+        Height = 34
+        Top = 6
+        Width = 180
+        Alignment = taCenter
+        AutoSize = False
+        Caption = '0  -  0'
+        Font.Color = 16381425
+        Font.Height = -24
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        Layout = tlCenter
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblClock: TLabel
+        AnchorSideRight.Control = pnlScoreboard
+        AnchorSideRight.Side = asrCenter
+        Left = 254
+        Height = 18
+        Top = 40
+        Width = 180
+        Alignment = taCenter
+        Anchors = [akRight]
+        AutoSize = False
+        Caption = '00'''
+        Font.Color = 761589
+        Font.Height = -14
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        Layout = tlCenter
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblAwayName: TLabel
+        AnchorSideRight.Control = pbAwayLogo
+        Left = 427
+        Height = 32
+        Top = 16
+        Width = 200
+        Alignment = taRightJustify
+        Anchors = [akRight]
+        AutoSize = False
+        BorderSpacing.Right = 5
+        Caption = 'AWAY CLUB'
+        Font.Color = 4474111
+        Font.Height = -16
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        Layout = tlCenter
+        ParentColor = False
+        ParentFont = False
+      end
+      object pbAwayLogo: TPaintBox
+        AnchorSideRight.Control = pnlScoreboard
+        AnchorSideRight.Side = asrBottom
+        Left = 632
+        Height = 52
+        Top = 14
+        Width = 52
+        Anchors = [akTop, akRight]
+        BorderSpacing.Right = 4
+        OnPaint = pbAwayLogoPaint
+      end
+      object lblVenue: TLabel
+        AnchorSideLeft.Control = pnlScoreboard
+        AnchorSideLeft.Side = asrCenter
+        AnchorSideRight.Side = asrBottom
+        Left = 41
+        Height = 18
+        Top = 64
+        Width = 607
+        Alignment = taCenter
+        AutoSize = False
+        Caption = 'MD 1  |  Stadium  |  Date'
+        ParentColor = False
+      end
+    end
+  end
+  object pnlRight: TPanel
+    Left = 718
+    Height = 620
+    Top = 0
+    Width = 302
+    Align = alRight
+    BorderSpacing.Left = 10
+    BevelOuter = bvNone
+    ClientHeight = 620
+    ClientWidth = 302
+    Color = 2758415
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object pnlLiveTactics: TPanel
+      Left = 0
+      Height = 124
+      Top = 0
+      Width = 302
+      Align = alTop
+      BevelOuter = bvNone
+      ClientHeight = 124
+      ClientWidth = 302
+      Color = 4862002
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object lblTacticsHeader: TLabel
+        Left = 12
+        Height = 18
+        Top = 8
+        Width = 278
+        AutoSize = False
+        Caption = 'TOUCHLINE TACTICS'
+        ParentColor = False
+      end
+      object lblMentality: TLabel
+        Left = 12
+        Height = 24
+        Top = 32
+        Width = 86
+        AutoSize = False
+        Caption = 'MENTALITY'
+        Layout = tlCenter
+        ParentColor = False
+      end
+      object cbMentality: TComboBox
+        Left = 102
+        Height = 25
+        Top = 32
+        Width = 188
+        ItemHeight = 17
+        Style = csDropDownList
+        TabOrder = 0
+        OnChange = cbLiveTacticChange
+      end
+      object lblPressing: TLabel
+        Left = 12
+        Height = 24
+        Top = 62
+        Width = 86
+        AutoSize = False
+        Caption = 'PRESSING'
+        Layout = tlCenter
+        ParentColor = False
+      end
+      object cbPressing: TComboBox
+        Left = 102
+        Height = 25
+        Top = 62
+        Width = 188
+        ItemHeight = 17
+        Style = csDropDownList
+        TabOrder = 1
+        OnChange = cbLiveTacticChange
+      end
+      object lblTempo: TLabel
+        Left = 12
+        Height = 24
+        Top = 92
+        Width = 86
+        AutoSize = False
+        Caption = 'TEMPO'
+        Layout = tlCenter
+        ParentColor = False
+      end
+      object cbTempo: TComboBox
+        Left = 102
+        Height = 25
+        Top = 92
+        Width = 188
+        ItemHeight = 17
+        Style = csDropDownList
+        TabOrder = 2
+        OnChange = cbLiveTacticChange
+      end
+    end
+    object pnlSubs: TPanel
+      Left = 0
+      Height = 124
+      Top = 134
+      Width = 302
+      Align = alTop
+      BorderSpacing.Top = 10
+      BevelOuter = bvNone
+      ClientHeight = 124
+      ClientWidth = 302
+      Color = 4862002
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object lblSubsHeader: TLabel
+        Left = 12
+        Height = 18
+        Top = 8
+        Width = 278
+        AutoSize = False
+        Caption = 'SUBSTITUTIONS (5 LEFT)'
+        ParentColor = False
+      end
+      object cbSubOut: TComboBox
+        Left = 12
+        Height = 25
+        Top = 30
+        Width = 278
+        ItemHeight = 17
+        Style = csDropDownList
+        TabOrder = 0
+      end
+      object cbSubIn: TComboBox
+        Left = 12
+        Height = 25
+        Top = 60
+        Width = 278
+        ItemHeight = 17
+        Style = csDropDownList
+        TabOrder = 1
+      end
+      object btnMakeSub: TButton
+        Left = 12
+        Height = 26
+        Top = 90
+        Width = 278
+        Caption = 'Make Substitution'
+        TabOrder = 2
+        OnClick = btnMakeSubClick
+      end
+    end
+    object pnlEvents: TPanel
+      Left = 0
+      Height = 352
+      Top = 268
+      Width = 302
+      Align = alClient
+      BorderSpacing.Top = 10
+      BevelOuter = bvNone
+      ClientHeight = 352
+      ClientWidth = 302
+      Color = 4862002
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      object lblEventsHeader: TLabel
+        Left = 12
+        Height = 17
+        Top = 4
+        Width = 278
+        Align = alTop
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 4
+        BorderSpacing.Right = 12
+        Caption = 'LIVE COMMENTARY'
+        Layout = tlCenter
+        ParentColor = False
+      end
+      object lstEvents: TListBox
         Left = 0
-        Height = 202
-        Top = 268
+        Height = 331
+        Top = 21
         Width = 302
         Align = alClient
-        BorderSpacing.Top = 10
-        BevelOuter = bvNone
-        ClientHeight = 202
-        ClientWidth = 302
-        Color = 4862002
-        ParentBackground = False
-        ParentColor = False
-        TabOrder = 2
-        object lblEventsHeader: TLabel
-          Left = 12
-          Height = 26
-          Top = 4
-          Width = 278
-          Align = alTop
-          BorderSpacing.Left = 12
-          BorderSpacing.Top = 4
-          BorderSpacing.Right = 12
-          Caption = 'LIVE COMMENTARY'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object lstEvents: TListBox
-          Left = 0
-          Height = 172
-          Top = 30
-          Width = 302
-          Align = alClient
-          BorderStyle = bsNone
-          Color = 3876379
-          ItemHeight = 28
-          Style = lbOwnerDrawFixed
-          TabOrder = 0
-          OnDrawItem = lstEventsDrawItem
-        end
+        BorderStyle = bsNone
+        Color = 3876379
+        ItemHeight = 28
+        Style = lbOwnerDrawFixed
+        TabOrder = 0
+        OnDrawItem = lstEventsDrawItem
       end
     end
   end

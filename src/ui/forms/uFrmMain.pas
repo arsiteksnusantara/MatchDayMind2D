@@ -6,10 +6,10 @@ interface
 
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, Dialogs, ExtCtrls,
-  StdCtrls, LCLType, Math, uConfigManager, uDBConnection,
+  StdCtrls, LCLType, Menus, ComCtrls, Math, uConfigManager, uDBConnection,
   uAppConstants, uGameTypes, uAudioManager,
   uModelPlayer, uModelClub, uModelLeague, uModelFixture, uModelInbox,
-  uGameState, uSaveLoadManager,
+  uGameState, uSaveLoadManager,uCtrlCyberButton,
   uCalendarEngine, uLeagueTableEngine, uBoardEngine,
   uTransferEngine, uInboxGenerator,
   uUITheme, uStatusColors, uFormatHelpers, uAssetManager,
@@ -36,7 +36,17 @@ type
   { Main Application Shell & Career Orchestrator Form for LCL/Win32.
     Uses lazy frame instantiation, zero-HWND custom sidebar buttons, owner-drawn
     league standings, and a single-pass HUD refresh pipeline. }
+
+  { TFrmMain }
+
   TFrmMain = class(TForm)
+    MainMenu1: TMainMenu;
+    MenuItem1: TMenuItem;
+    MenuItem2: TMenuItem;
+    MenuItem3: TMenuItem;
+    mnAbout: TMenuItem;
+    mnHelp: TMenuItem;
+    mnTerminate: TMenuItem;
     pnlSidebar: TPanel;
     pnlBrand: TPanel;
     lblAppTitle: TLabel;
@@ -100,6 +110,7 @@ type
     pnlLeagueColHdr: TPanel;
     pbLeagueColHdr: TPaintBox;
     lstLeagueTable: TListBox;
+    Separator1: TMenuItem;
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -494,6 +505,7 @@ begin
 
   StyleList(lstMiniTable, 28);
   StyleList(lstLeagueTable, 34);
+   TCyberButtonStyler.ApplyTo(Self);
 end;
 
 procedure TFrmMain.SetNavigationLocked(ALocked: Boolean);

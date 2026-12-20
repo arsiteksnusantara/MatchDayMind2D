@@ -4,7 +4,7 @@ object FrmMain: TFrmMain
   Top = 60
   Width = 1280
   Caption = 'Matchday Mind 2D'
-  ClientHeight = 760
+  ClientHeight = 749
   ClientWidth = 1280
   Color = 2758415
   Constraints.MinHeight = 680
@@ -14,21 +14,24 @@ object FrmMain: TFrmMain
   Font.Height = -13
   Font.Name = 'Segoe UI'
   KeyPreview = True
+  Menu = MainMenu1
   ParentDoubleBuffered = False
   Position = poScreenCenter
   LCLVersion = '4.8.0.0'
+  WindowState = wsMaximized
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   OnKeyDown = FormKeyDown
   OnShow = FormShow
   object pnlSidebar: TPanel
     Left = 0
-    Height = 749
+    Height = 744
     Top = 0
     Width = 216
     Align = alLeft
+    BorderSpacing.Bottom = 5
     BevelOuter = bvNone
-    ClientHeight = 749
+    ClientHeight = 744
     ClientWidth = 216
     Color = 3876379
     ParentBackground = False
@@ -53,7 +56,7 @@ object FrmMain: TFrmMain
         Top = 10
         Width = 184
         AutoSize = False
-        Caption = 'FOOTBALL MGR'
+        Caption = 'MATCHDAY MIND'
         Font.Color = 8501520
         Font.Height = -16
         Font.Name = 'Segoe UI'
@@ -77,7 +80,7 @@ object FrmMain: TFrmMain
     end
     object pnlNavList: TPanel
       Left = 0
-      Height = 559
+      Height = 554
       Top = 64
       Width = 216
       Align = alClient
@@ -90,7 +93,7 @@ object FrmMain: TFrmMain
     object pnlSideFooter: TPanel
       Left = 0
       Height = 126
-      Top = 623
+      Top = 618
       Width = 216
       Align = alBottom
       BevelOuter = bvNone
@@ -131,12 +134,13 @@ object FrmMain: TFrmMain
   end
   object pnlWorkspace: TPanel
     Left = 216
-    Height = 749
+    Height = 744
     Top = 0
     Width = 1064
     Align = alClient
+    BorderSpacing.Bottom = 5
     BevelOuter = bvNone
-    ClientHeight = 749
+    ClientHeight = 744
     ClientWidth = 1064
     Color = 2758415
     ParentBackground = False
@@ -238,12 +242,12 @@ object FrmMain: TFrmMain
     end
     object pnlContent: TPanel
       Left = 0
-      Height = 685
+      Height = 680
       Top = 64
       Width = 1064
       Align = alClient
       BevelOuter = bvNone
-      ClientHeight = 685
+      ClientHeight = 680
       ClientWidth = 1064
       Color = 2758415
       ParentBackground = False
@@ -251,13 +255,13 @@ object FrmMain: TFrmMain
       TabOrder = 1
       object pnlDashboard: TPanel
         Left = 0
-        Height = 685
+        Height = 680
         Top = 0
         Width = 1064
         Align = alClient
         BevelOuter = bvNone
         BorderWidth = 14
-        ClientHeight = 685
+        ClientHeight = 680
         ClientWidth = 1064
         Color = 2758415
         ParentBackground = False
@@ -431,13 +435,13 @@ object FrmMain: TFrmMain
         end
         object pnlDashBottomRow: TPanel
           Left = 14
-          Height = 453
+          Height = 448
           Top = 218
           Width = 1036
           Align = alClient
           BorderSpacing.Top = 12
           BevelOuter = bvNone
-          ClientHeight = 453
+          ClientHeight = 448
           ClientWidth = 1036
           Color = 2758415
           ParentBackground = False
@@ -445,12 +449,12 @@ object FrmMain: TFrmMain
           TabOrder = 1
           object pnlMiniTableCard: TPanel
             Left = 0
-            Height = 453
+            Height = 448
             Top = 0
             Width = 604
             Align = alClient
             BevelOuter = bvNone
-            ClientHeight = 453
+            ClientHeight = 448
             ClientWidth = 604
             Color = 4862002
             ParentBackground = False
@@ -479,7 +483,7 @@ object FrmMain: TFrmMain
             end
             object lstMiniTable: TListBox
               Left = 0
-              Height = 404
+              Height = 399
               Top = 49
               Width = 604
               Align = alClient
@@ -493,13 +497,13 @@ object FrmMain: TFrmMain
           end
           object pnlDashFinanceCard: TPanel
             Left = 616
-            Height = 453
+            Height = 448
             Top = 0
             Width = 420
             Align = alRight
             BorderSpacing.Left = 12
             BevelOuter = bvNone
-            ClientHeight = 453
+            ClientHeight = 448
             ClientWidth = 420
             Color = 4862002
             ParentBackground = False
@@ -573,12 +577,12 @@ object FrmMain: TFrmMain
       end
       object pnlSquadView: TPanel
         Left = 0
-        Height = 685
+        Height = 680
         Top = 0
         Width = 1064
         Align = alClient
         BevelOuter = bvNone
-        ClientHeight = 685
+        ClientHeight = 680
         ClientWidth = 1064
         Color = 3876379
         ParentBackground = False
@@ -643,7 +647,7 @@ object FrmMain: TFrmMain
         end
         object pnlSquadGridHost: TPanel
           Left = 0
-          Height = 633
+          Height = 628
           Top = 52
           Width = 1064
           Align = alClient
@@ -656,12 +660,12 @@ object FrmMain: TFrmMain
       end
       object pnlLeagueView: TPanel
         Left = 0
-        Height = 685
+        Height = 680
         Top = 0
         Width = 1064
         Align = alClient
         BevelOuter = bvNone
-        ClientHeight = 685
+        ClientHeight = 680
         ClientWidth = 1064
         Color = 3876379
         ParentBackground = False
@@ -727,7 +731,7 @@ object FrmMain: TFrmMain
         end
         object lstLeagueTable: TListBox
           Left = 0
-          Height = 605
+          Height = 600
           Top = 80
           Width = 1064
           Align = alClient
@@ -738,6 +742,31 @@ object FrmMain: TFrmMain
           TabOrder = 2
           OnDrawItem = lstLeagueTableDrawItem
         end
+      end
+    end
+  end
+  object MainMenu1: TMainMenu
+    Left = 495
+    Top = 467
+    object MenuItem1: TMenuItem
+      Caption = 'Application'
+      object mnTerminate: TMenuItem
+        Caption = 'Exit'
+      end
+    end
+    object MenuItem2: TMenuItem
+      Caption = 'Help'
+      object MenuItem3: TMenuItem
+        Caption = 'Tutorial ID'
+      end
+      object mnHelp: TMenuItem
+        Caption = 'Tutorial EN'
+      end
+      object Separator1: TMenuItem
+        Caption = '-'
+      end
+      object mnAbout: TMenuItem
+        Caption = 'About Me'
       end
     end
   end

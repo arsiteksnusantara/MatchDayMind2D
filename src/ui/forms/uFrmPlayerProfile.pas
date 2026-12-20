@@ -7,7 +7,7 @@ interface
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, Dialogs, ExtCtrls,
   StdCtrls, LCLType, Math,
-  uAppConstants, uGameTypes,
+  uAppConstants, uGameTypes, uCtrlCyberButton,
   uModelPlayer, uModelClub, uGameState,
   uScoutingEngine, uTransferEngine, uPlayerLifecycleEngine,
   uUITheme, uStatusColors, uFormatHelpers, uAssetManager,
@@ -226,6 +226,7 @@ begin
   TUITheme.ApplyLabelTheme(lblAvgRatingVal, UI_FONT_SM, CLR_ACCENT_GOLD, True);
   TUITheme.ApplyLabelTheme(lblDisciplineVal, UI_FONT_SM, CLR_TEXT_SECONDARY, False);
   TUITheme.ApplyLabelTheme(lblScoutVerdictVal, UI_FONT_SM, CLR_ACCENT_INFO, True);
+  TCyberButtonStyler.ApplyTo(Self);
 end;
 
 function TFrmPlayerProfile.IsOwnPlayer: Boolean;

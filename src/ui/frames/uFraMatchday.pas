@@ -9,7 +9,7 @@ uses
   LCLType, Math,
   uAppConstants, uGameTypes, uMathRNG, uAudioManager,
   uModelPlayer, uModelClub, uModelFixture, uModelMatch, uModelTactics,
-  uGameState,
+  uGameState,  uCtrlCyberButton,
   uMatchEngine, uMatchRatingEngine, uCalendarEngine, uBoardEngine,
   uUITheme, uStatusColors, uFormatHelpers, uAssetManager,
   uCtrlMatchPitch2D, uFrmPlayerProfile, uFrmConfirmDialog;
@@ -21,47 +21,50 @@ type
   { High-efficiency Live Matchday Simulation & Touchline Management Frame.
     Drives the 2D pitch at 30-60 FPS while throttling scoreboard, stats, and
     owner-drawn commentary repaints strictly to state transitions. }
+
+  { TFraMatchday }
+
   TFraMatchday = class(TFrame)
-    pnlScoreboard: TPanel;
-    pbHomeLogo: TPaintBox;
-    lblHomeName: TLabel;
-    lblScore: TLabel;
-    lblClock: TLabel;
-    lblAwayName: TLabel;
-    pbAwayLogo: TPaintBox;
-    lblVenue: TLabel;
-    pnlControls: TPanel;
+    btnFinishMatch: TButton;
+    btnInstantSim: TButton;
+    btnMakeSub: TButton;
     btnPlayPause: TButton;
     btnSpeed1x: TButton;
     btnSpeed2x: TButton;
     btnSpeed4x: TButton;
-    btnInstantSim: TButton;
-    btnFinishMatch: TButton;
+    cbMentality: TComboBox;
+    cbPressing: TComboBox;
+    cbSubIn: TComboBox;
+    cbSubOut: TComboBox;
+    cbTempo: TComboBox;
+    lblAwayName: TLabel;
+    lblClock: TLabel;
+    lblEventsHeader: TLabel;
+    lblHomeName: TLabel;
+    lblMentality: TLabel;
+    lblPressing: TLabel;
+    lblScore: TLabel;
+    lblSubsHeader: TLabel;
+    lblTacticsHeader: TLabel;
+    lblTempo: TLabel;
+    lblVenue: TLabel;
+    lstEvents: TListBox;
+    pbAwayLogo: TPaintBox;
+    pbHomeLogo: TPaintBox;
+    pnlControls: TPanel;
+    pnlEvents: TPanel;
+    pnlLiveTactics: TPanel;
+    pnlRight: TPanel;
     pnlBody: TPanel;
     pnlCenter: TPanel;
     pnlPitchHost: TPanel;
+    pnlScoreboard: TPanel;
     pnlStatsBar: TPanel;
     lblStatPoss: TLabel;
     lblStatShots: TLabel;
     lblStatOnTarget: TLabel;
     lblStatFouls: TLabel;
-    pnlRight: TPanel;
-    pnlLiveTactics: TPanel;
-    lblTacticsHeader: TLabel;
-    lblMentality: TLabel;
-    cbMentality: TComboBox;
-    lblPressing: TLabel;
-    cbPressing: TComboBox;
-    lblTempo: TLabel;
-    cbTempo: TComboBox;
     pnlSubs: TPanel;
-    lblSubsHeader: TLabel;
-    cbSubOut: TComboBox;
-    cbSubIn: TComboBox;
-    btnMakeSub: TButton;
-    pnlEvents: TPanel;
-    lblEventsHeader: TLabel;
-    lstEvents: TListBox;
     tmrMatchLoop: TTimer;
     procedure pbHomeLogoPaint(Sender: TObject);
     procedure pbAwayLogoPaint(Sender: TObject);
@@ -318,6 +321,7 @@ begin
   lstEvents.Font.Name      := UI_FONT_NAME;
   lstEvents.Font.Size      := UI_FONT_XS;
   lstEvents.Font.Color     := CLR_TEXT_PRIMARY;
+  TCyberButtonStyler.ApplyTo(Self);
 end;
 
 procedure TFraMatchday.pbHomeLogoPaint(Sender: TObject);

@@ -7,7 +7,7 @@ interface
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, ExtCtrls, StdCtrls,
   LCLType, Math,
-  uAppConstants, uGameTypes,
+  uAppConstants, uGameTypes, uCtrlCyberButton,
   uModelPlayer, uModelClub, uModelLeague, uModelFixture,
   uGameState,
   uUITheme, uStatusColors, uFormatHelpers,
@@ -303,6 +303,7 @@ begin
   StyleList(lstHonors, 34);
   StyleList(lstLeaders, 34);
   StyleList(lstResults, 36);
+  TCyberButtonStyler.ApplyTo(Self);
 end;
 
 procedure TFraHistory.SwitchTab(ATab: THistoryTab);

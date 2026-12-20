@@ -26,8 +26,8 @@ const
   CLR_BORDER_ACCENT   = TColor($0081B910); // #10B981
 
   // Typography
-  CLR_TEXT_PRIMARY    = TColor($00F9F5F1); // #F1F5F9
-  CLR_TEXT_SECONDARY  = TColor($00B8A394); // #94A3B8
+  CLR_TEXT_PRIMARY    = TColor($00CD8DE2); // #F1F5F9
+  CLR_TEXT_SECONDARY  = TColor($00EAEA00); // #94A3B8
   CLR_TEXT_MUTED      = TColor($008B7464); // #64748B
   CLR_TEXT_INVERSE    = TColor($0020110B); // #0B1120
 
@@ -56,8 +56,8 @@ const
   // ===========================================================================
   // Typography & Layout Metrics (Win32 Native)
   // ===========================================================================
-  UI_FONT_NAME        = 'Segoe UI';
-  UI_FONT_MONO        = 'Consolas';
+  UI_FONT_NAME        = 'Verdana';
+  UI_FONT_MONO        = 'Roboto';
 
   UI_FONT_XS          = 8;
   UI_FONT_SM          = 9;
@@ -107,6 +107,8 @@ type
   end;
 
 implementation
+uses
+  uCtrlCyberButton ;
 
 type
   { Local accessors to reach protected LCL properties on base control classes }
@@ -114,6 +116,7 @@ type
   TStringGridAccess = class(TCustomStringGrid);
 
 { TUITheme }
+
 
 class function TUITheme.GetAttributeColor(AVal: Byte): TColor;
 begin
@@ -245,6 +248,7 @@ begin
   AForm.Font.Size := UI_FONT_MD;
   AForm.Font.Color := CLR_TEXT_PRIMARY;
   AForm.DoubleBuffered := True;
+
 end;
 
 class procedure TUITheme.ApplyPanelTheme(APanel: TCustomPanel; ACardStyle: Boolean);

@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, Dialogs, ExtCtrls,
-  StdCtrls, ExtDlgs, LCLType, Math, uMathRNG,
+  StdCtrls, ExtDlgs, LCLType, Math, uMathRNG,uCtrlCyberButton,
   uAppConstants, uGameTypes,
   uModelPlayer, uModelClub, uModelLeague, uModelFixture, uGameState,
   uUITheme, uStatusColors, uFormatHelpers, uAssetManager, uFrmConfirmDialog;
@@ -20,7 +20,11 @@ type
   { Full CRUD & Asset Upload Editor for Clubs (with Logos) and Players (with Photos).
     Uses compact pointer arrays, owner-drawn lists, and TAssetManager for instant
     PNG standardization and cache invalidation. }
+
+  { TFrmDataEditor }
+
   TFrmDataEditor = class(TForm)
+    Label1: TLabel;
     pnlFrame: TPanel;
     pnlAccent: TPanel;
     pnlHeader: TPanel;
@@ -391,6 +395,7 @@ begin
 
   StyleList(lstClubs, 38);
   StyleList(lstPlayers, 36);
+  TCyberButtonStyler.ApplyTo(Self)
 end;
 
 procedure TFrmDataEditor.PopulateLeagueCombos;

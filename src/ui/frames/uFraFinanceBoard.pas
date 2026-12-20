@@ -7,7 +7,7 @@ interface
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, ExtCtrls, StdCtrls,
   LCLType, Math,
-  uAppConstants, uGameTypes,
+  uAppConstants, uGameTypes,   uCtrlCyberButton,
   uModelClub, uModelLeague, uGameState,
   uEconomyEngine, uBoardEngine, uLeagueTableEngine,
   uUITheme, uStatusColors, uFormatHelpers,
@@ -227,6 +227,7 @@ begin
   TUITheme.ApplyLabelTheme(lblTrainFacVal, UI_FONT_SM, CLR_TEXT_PRIMARY, True);
   TUITheme.ApplyLabelTheme(lblMedFacVal, UI_FONT_SM, CLR_TEXT_PRIMARY, True);
   TUITheme.ApplyLabelTheme(lblYouthFacVal, UI_FONT_SM, CLR_TEXT_PRIMARY, True);
+  TCyberButtonStyler.ApplyTo(Self);
 end;
 
 procedure TFraFinanceBoard.UpdateHeaderStrip;
@@ -262,7 +263,7 @@ begin
   if FClub = nil then
     Exit;
 
-  WeeklyWages := FClub.GetTotalWeeklyWages;
+  WeeklyWages := Int64(FClub.GetTotalWeeklyWages);
   AnnualWages := WeeklyWages * WEEKS_PER_YEAR;
   Headroom    := Int64(FClub.WageBudgetWeekly) - WeeklyWages;
 
@@ -272,18 +273,20 @@ begin
   lblTransferVal.Caption := TFormatHelpers.FormatMoneyCompact(FClub.TransferBudget);
 
   lblWageBillVal.Caption :=
-    TFormatHelpers.FormatWageWeekly(Integer(WeeklyWages)) + ' / ' +
+    TFormatHelpers.FormatWageWeekly(Integer(Min(WeeklyWages, Int64(High(Integer))))) + ' / ' +
     TFormatHelpers.FormatWageWeekly(FClub.WageBudgetWeekly) +
     '  (' + TFormatHelpers.FormatMoneyCompact(AnnualWages) + '/yr)';
 
   if Headroom >= 0 then
   begin
-    lblWageHeadroomVal.Caption    := 'Available Wage Headroom: ' + TFormatHelpers.FormatWageWeekly(Integer(Headroom));
+    lblWageHeadroomVal.Caption    := 'Available Wage Headroom: ' +
+      TFormatHelpers.FormatWageWeekly(Integer(Min(Headroom, Int64(High(Integer)))));
     lblWageHeadroomVal.Font.Color := CLR_STATUS_SUCCESS;
   end
   else
   begin
-    lblWageHeadroomVal.Caption    := 'Wage Budget Overspend: ' + TFormatHelpers.FormatWageWeekly(Integer(-Headroom));
+    lblWageHeadroomVal.Caption    := 'Wage Budget Overspend: ' +
+      TFormatHelpers.FormatWageWeekly(Integer(Min(-Headroom, Int64(High(Integer)))));
     lblWageHeadroomVal.Font.Color := CLR_STATUS_DANGER;
   end;
 
@@ -320,8 +323,7 @@ end;
 
 procedure TFraFinanceBoard.UpdateShiftButtons;
 var
-  WeeklyWages: Int64;
-  MinAllowedWageBudget: Int64;
+  WeeklyWages, MinAllowedWageBudget, SafeTransferCap: Int64;
 begin
   if FClub = nil then
   begin
@@ -332,13 +334,18 @@ begin
     Exit;
   end;
 
-  WeeklyWages := FClub.GetTotalWeeklyWages;
+  WeeklyWages          := Int64(FClub.GetTotalWeeklyWages);
   MinAllowedWageBudget := Max(Int64(MIN_WAGE_BUDGET_WEEKLY), WeeklyWages);
+  SafeTransferCap      := FClub.GetSpendableCash;
 
   btnShiftToWageSmall.Enabled  := FClub.TransferBudget >= SHIFT_SMALL_TRANSFER;
   btnShiftToWageLarge.Enabled  := FClub.TransferBudget >= SHIFT_LARGE_TRANSFER;
-  btnShiftToTransSmall.Enabled := (Int64(FClub.WageBudgetWeekly) - (SHIFT_SMALL_TRANSFER div WEEKS_PER_YEAR)) >= MinAllowedWageBudget;
-  btnShiftToTransLarge.Enabled := (Int64(FClub.WageBudgetWeekly) - (SHIFT_LARGE_TRANSFER div WEEKS_PER_YEAR)) >= MinAllowedWageBudget;
+  btnShiftToTransSmall.Enabled :=
+    ((Int64(FClub.WageBudgetWeekly) - (SHIFT_SMALL_TRANSFER div WEEKS_PER_YEAR)) >= MinAllowedWageBudget) and
+    ((FClub.TransferBudget + SHIFT_SMALL_TRANSFER) <= SafeTransferCap);
+  btnShiftToTransLarge.Enabled :=
+    ((Int64(FClub.WageBudgetWeekly) - (SHIFT_LARGE_TRANSFER div WEEKS_PER_YEAR)) >= MinAllowedWageBudget) and
+    ((FClub.TransferBudget + SHIFT_LARGE_TRANSFER) <= SafeTransferCap);
 end;
 
 procedure TFraFinanceBoard.UpdateBoardCard;
@@ -373,8 +380,8 @@ begin
       'Active Ultimatum: ' + IntToStr(FState.UltimatumPoints) + ' pts collected | ' +
       IntToStr(FState.UltimatumMatches) + ' matches remaining to save your job.';
 
-  btnReqTransfer.Enabled := True;
-  btnReqWage.Enabled     := True;
+  btnReqTransfer.Enabled := FState.BoardStatus <> bsUltimatum;
+  btnReqWage.Enabled     := FState.BoardStatus <> bsUltimatum;
   btnReqTime.Enabled     := FState.BoardStatus = bsUltimatum;
 end;
 
@@ -416,25 +423,24 @@ end;
 
 procedure TFraFinanceBoard.ShiftBudget(ATransferDelta: Int64);
 var
-  WageDelta: Int64;
-  NewTransfer, NewWage, MinWage: Int64;
+  ProjectedWage: Int64;
 begin
-  if FClub = nil then
+  if (FClub = nil) or (ATransferDelta = 0) then
     Exit;
 
-  WageDelta   := -(ATransferDelta div WEEKS_PER_YEAR);
-  NewTransfer := FClub.TransferBudget + ATransferDelta;
-  NewWage     := Int64(FClub.WageBudgetWeekly) + WageDelta;
-  MinWage     := Max(Int64(MIN_WAGE_BUDGET_WEEKLY), FClub.GetTotalWeeklyWages);
-
-  if (NewTransfer < 0) or (NewWage < MinWage) then
+  ProjectedWage := Int64(FClub.WageBudgetWeekly) - (ATransferDelta div WEEKS_PER_YEAR);
+  if ProjectedWage < MIN_WAGE_BUDGET_WEEKLY then
+  begin
+    UpdateShiftButtons;
     Exit;
+  end;
 
-  FClub.TransferBudget   := NewTransfer;
-  FClub.WageBudgetWeekly := Integer(NewWage);
-
-  if FState <> nil then
-    FState.MarkDirty;
+  // Delegate strictly to TEconomyEngine to enforce operational reserve & rounding safety
+  if not TEconomyEngine.ReallocateBudget(FClub, ATransferDelta, FState) then
+  begin
+    UpdateShiftButtons;
+    Exit;
+  end;
 
   UpdateFinanceCard;
   NotifyChanged;
@@ -576,7 +582,7 @@ begin
 
   CashVal       := FClub.CashBalance;
   TransVal      := FClub.TransferBudget;
-  AnnualWageVal := FClub.GetTotalWeeklyWages * WEEKS_PER_YEAR;
+  AnnualWageVal := Int64(FClub.GetTotalWeeklyWages) * WEEKS_PER_YEAR;
   AnnualCapVal  := Int64(FClub.WageBudgetWeekly) * WEEKS_PER_YEAR;
 
   MaxRef := Max(Int64(100000), Max(Max(Abs(CashVal), TransVal), Max(AnnualWageVal, AnnualCapVal)));

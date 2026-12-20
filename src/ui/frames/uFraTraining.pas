@@ -7,7 +7,7 @@ interface
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, ExtCtrls, StdCtrls,
   LCLType, Math,
-  uAppConstants, uGameTypes, uMathRNG,
+  uAppConstants, uGameTypes, uMathRNG, uCtrlCyberButton,
   uModelPlayer, uModelStaff, uModelClub, uModelTactics, uModelTraining,
   uGameState, uTrainingEngine, uEconomyEngine,
   uUITheme, uStatusColors, uFormatHelpers,
@@ -79,6 +79,10 @@ type
     FOnTrainingChanged: TNotifyEvent;
 
     function ResolveState(AState: TGameState): TGameState; inline;
+    function GetEffectiveFocus: TTrainingFocus; inline;
+    function GetEffectiveIntensity: TTrainingIntensity; inline;
+    function GetEffectiveGrowthScore(APlayer: TPlayer): Double;
+    function GetEffectiveInjuryRisk(APlayer: TPlayer): Double;
     procedure CreateRuntimeControls;
     procedure PopulateDropdowns;
     procedure ApplyThemeLayout;
@@ -128,6 +132,49 @@ begin
     Result := FState
   else
     Result := GameState;
+end;
+
+function TFraTraining.GetEffectiveFocus: TTrainingFocus;
+begin
+  if (FClub <> nil) and (FClub.Tactics <> nil) then
+    Result := FClub.Tactics.TrainingFocus
+  else
+    Result := tfPhysical;
+end;
+
+function TFraTraining.GetEffectiveIntensity: TTrainingIntensity;
+begin
+  if (FClub = nil) or (FClub.Tactics = nil) then
+    Exit(tiMedium);
+
+  // Mirror uTrainingEngine rule: Recovery weeks cap effective intensity to Light
+  if FClub.Tactics.TrainingFocus = tfRecovery then
+    Result := tiLight
+  else
+    Result := FClub.Tactics.TrainingIntensity;
+end;
+
+function TFraTraining.GetEffectiveGrowthScore(APlayer: TPlayer): Double;
+begin
+  if (APlayer = nil) or APlayer.IsInjured or APlayer.IsRetired then
+    Exit(0.0);
+
+  // Mirror uTrainingEngine Potential ceiling for established players
+  if (APlayer.GetOverallRating >= APlayer.Potential) and (APlayer.Age >= 23) then
+    Exit(0.0);
+
+  Result := CalcPlayerWeeklyGrowthScore(APlayer, FClub, GetEffectiveIntensity);
+  if GetEffectiveFocus = tfRecovery then
+    Result := Result * 0.25;
+end;
+
+function TFraTraining.GetEffectiveInjuryRisk(APlayer: TPlayer): Double;
+begin
+  if (APlayer = nil) or APlayer.IsInjured or APlayer.IsRetired or
+     (GetEffectiveFocus = tfRecovery) then
+    Exit(0.0);
+
+  Result := CalcPlayerTrainingInjuryChance(APlayer, FClub, GetEffectiveIntensity);
 end;
 
 procedure TFraTraining.CreateRuntimeControls;
@@ -259,6 +306,7 @@ begin
   lstPlayers.Font.Name      := UI_FONT_NAME;
   lstPlayers.Font.Size      := UI_FONT_SM;
   lstPlayers.Font.Color     := CLR_TEXT_PRIMARY;
+  TCyberButtonStyler.ApplyTo(Self);
 end;
 
 function TFraTraining.MatchesFilter(APlayer: TPlayer;
@@ -283,23 +331,17 @@ end;
 
 function TFraTraining.ComparePlayers(A, B: TPlayer): Integer;
 var
-  IntMode: TTrainingIntensity;
   ValA, ValB: Double;
 begin
   if A = B then
     Exit(0);
 
-  if (FClub <> nil) and (FClub.Tactics <> nil) then
-    IntMode := FClub.Tactics.TrainingIntensity
-  else
-    IntMode := tiMedium;
-
   Result := 0;
   case cbSortMode.ItemIndex of
     0: // Growth Rate DESC
       begin
-        ValA := CalcPlayerWeeklyGrowthScore(A, FClub, IntMode);
-        ValB := CalcPlayerWeeklyGrowthScore(B, FClub, IntMode);
+        ValA := GetEffectiveGrowthScore(A);
+        ValB := GetEffectiveGrowthScore(B);
         if ValB > ValA + 0.001 then Result := 1
         else if ValB < ValA - 0.001 then Result := -1;
       end;
@@ -310,8 +352,8 @@ begin
       end;
     2: // Injury Risk DESC
       begin
-        ValA := CalcPlayerTrainingInjuryChance(A, FClub, IntMode);
-        ValB := CalcPlayerTrainingInjuryChance(B, FClub, IntMode);
+        ValA := GetEffectiveInjuryRisk(A);
+        ValB := GetEffectiveInjuryRisk(B);
         if ValB > ValA + 0.0001 then Result := 1
         else if ValB < ValA - 0.0001 then Result := -1;
       end;
@@ -396,22 +438,32 @@ end;
 procedure TFraTraining.UpdateScheduleImpactPreview;
 var
   Focus: TTrainingFocus;
-  Intensity: TTrainingIntensity;
+  EffIntensity: TTrainingIntensity;
   FProf: TTrainingFocusProfile;
   IProf: TTrainingIntensityProfile;
   NetCond: Double;
 begin
   if (FClub = nil) or (FClub.Tactics = nil) then
+  begin
+    cbFocus.Enabled     := False;
+    cbIntensity.Enabled := False;
     Exit;
+  end;
 
-  Focus     := FClub.Tactics.TrainingFocus;
-  Intensity := FClub.Tactics.TrainingIntensity;
-  FProf     := GetTrainingFocusProfile(Focus);
-  IProf     := GetTrainingIntensityProfile(Intensity);
+  Focus        := GetEffectiveFocus;
+  EffIntensity := GetEffectiveIntensity;
+  FProf        := GetTrainingFocusProfile(Focus);
+  IProf        := GetTrainingIntensityProfile(EffIntensity);
 
-  lblFocusDesc.Caption :=
-    'Focus: ' + FProf.DisplayName + '  |  Intensity: ' +
-    TFormatHelpers.FormatTrainingIntensity(Intensity);
+  cbFocus.Enabled     := True;
+  cbIntensity.Enabled := Focus <> tfRecovery;
+
+  if Focus = tfRecovery then
+    lblFocusDesc.Caption := 'Focus: ' + FProf.DisplayName + '  |  Intensity: Light (Locked)'
+  else
+    lblFocusDesc.Caption :=
+      'Focus: ' + FProf.DisplayName + '  |  Intensity: ' +
+      TFormatHelpers.FormatTrainingIntensity(EffIntensity);
 
   NetCond := FProf.RecoveryBonus - IProf.ConditionDrain;
   if NetCond >= 0.0 then
@@ -441,7 +493,7 @@ begin
   else
   begin
     lblImpactRisk.Caption    := 'Base Injury Risk: ' + TFormatHelpers.FormatPercent(IProf.BaseInjuryRisk * 100.0, 1) + ' / wk';
-    lblImpactRisk.Font.Color := TStatusColors.ForTrainingIntensity(Intensity);
+    lblImpactRisk.Font.Color := TStatusColors.ForTrainingIntensity(EffIntensity);
   end;
 end;
 
@@ -453,7 +505,11 @@ var
   FacMult: Double;
 begin
   if FClub = nil then
+  begin
+    btnUpgradeTrain.Enabled := False;
+    btnUpgradeMed.Enabled   := False;
     Exit;
+  end;
 
   FacMult := GetTrainingFacilityMultiplier(FClub.TrainingFacilityLvl);
   lblTrainFacVal.Caption :=
@@ -612,7 +668,7 @@ begin
     if (FClub <> nil) and (FClub.Tactics <> nil) then
     begin
       cbFocus.ItemIndex     := ClampInt(Ord(FClub.Tactics.TrainingFocus), 0, cbFocus.Items.Count - 1);
-      cbIntensity.ItemIndex := ClampInt(Ord(FClub.Tactics.TrainingIntensity), 0, cbIntensity.Items.Count - 1);
+      cbIntensity.ItemIndex := ClampInt(Ord(GetEffectiveIntensity), 0, cbIntensity.Items.Count - 1);
     end;
   finally
     FUpdatingUI := False;
@@ -626,30 +682,49 @@ begin
 end;
 
 procedure TFraTraining.cbFocusChange(Sender: TObject);
+var
+  NewFocus: TTrainingFocus;
+  NewIntensity: TTrainingIntensity;
 begin
-  if FUpdatingUI or (FClub = nil) or (FClub.Tactics = nil) then
+  if FUpdatingUI or (FClub = nil) or (FClub.Tactics = nil) or (cbFocus.ItemIndex < 0) then
     Exit;
 
-  TTrainingEngine.SetClubTrainingSchedule(
-    FClub,
-    TTrainingFocus(cbFocus.ItemIndex),
-    FClub.Tactics.TrainingIntensity,
-    FState
-  );
+  NewFocus := TTrainingFocus(ClampInt(cbFocus.ItemIndex, Ord(Low(TTrainingFocus)), Ord(High(TTrainingFocus))));
+  if NewFocus = tfRecovery then
+    NewIntensity := tiLight
+  else
+    NewIntensity := FClub.Tactics.TrainingIntensity;
+
+  TTrainingEngine.SetClubTrainingSchedule(FClub, NewFocus, NewIntensity, FState);
+
+  FUpdatingUI := True;
+  try
+    cbIntensity.ItemIndex := ClampInt(Ord(NewIntensity), 0, cbIntensity.Items.Count - 1);
+  finally
+    FUpdatingUI := False;
+  end;
+
   UpdateScheduleImpactPreview;
   RebuildSquadList;
   NotifyChanged;
 end;
 
 procedure TFraTraining.cbIntensityChange(Sender: TObject);
+var
+  NewIntensity: TTrainingIntensity;
 begin
-  if FUpdatingUI or (FClub = nil) or (FClub.Tactics = nil) then
+  if FUpdatingUI or (FClub = nil) or (FClub.Tactics = nil) or (cbIntensity.ItemIndex < 0) then
     Exit;
+
+  if FClub.Tactics.TrainingFocus = tfRecovery then
+    NewIntensity := tiLight
+  else
+    NewIntensity := TTrainingIntensity(ClampInt(cbIntensity.ItemIndex, Ord(Low(TTrainingIntensity)), Ord(High(TTrainingIntensity))));
 
   TTrainingEngine.SetClubTrainingSchedule(
     FClub,
     FClub.Tactics.TrainingFocus,
-    TTrainingIntensity(cbIntensity.ItemIndex),
+    NewIntensity,
     FState
   );
   UpdateScheduleImpactPreview;
@@ -745,7 +820,6 @@ var
   BgClr, BarClr: TColor;
   PosPair: TStatusColorPair;
   BarR: TRect;
-  IntMode: TTrainingIntensity;
   FocusMode: TTrainingFocus;
   GrowthScore, InjRisk: Double;
   TS: TTextStyle;
@@ -775,16 +849,7 @@ begin
   C.Pen.Color := CLR_BORDER_SUBTLE;
   C.Line(ARect.Left, ARect.Bottom - 1, ARect.Right, ARect.Bottom - 1);
 
-  if (FClub <> nil) and (FClub.Tactics <> nil) then
-  begin
-    FocusMode := FClub.Tactics.TrainingFocus;
-    IntMode   := FClub.Tactics.TrainingIntensity;
-  end
-  else
-  begin
-    FocusMode := tfPhysical;
-    IntMode   := tiMedium;
-  end;
+  FocusMode := GetEffectiveFocus;
 
   XRisk   := ARect.Left + W - 78;
   XGrowth := XRisk - 68;
@@ -861,7 +926,7 @@ begin
     XSharp, ARect.Top, IntToStr(P.MatchSharpness) + '%', TS
   );
 
-  // 7. Weekly Growth Potential Score
+  // 7. Weekly Growth Potential Score (synchronized with uTrainingEngine rules)
   if P.IsInjured then
   begin
     C.Font.Style := [];
@@ -870,7 +935,7 @@ begin
   end
   else
   begin
-    GrowthScore := CalcPlayerWeeklyGrowthScore(P, FClub, IntMode);
+    GrowthScore := GetEffectiveGrowthScore(P);
     if GrowthScore >= 1.8 then
       C.Font.Color := CLR_ACCENT_GOLD
     else if GrowthScore >= 1.0 then
@@ -908,7 +973,7 @@ begin
   end
   else
   begin
-    InjRisk := CalcPlayerTrainingInjuryChance(P, FClub, IntMode) * 100.0;
+    InjRisk := GetEffectiveInjuryRisk(P) * 100.0;
     if InjRisk >= 4.0 then
       C.Font.Color := CLR_STATUS_DANGER
     else if InjRisk >= 2.0 then
@@ -934,4 +999,3 @@ begin
 end;
 
 end.
-

@@ -9,8 +9,10 @@ object FraTactics: TFraTactics
   Font.Color = 16381425
   Font.Height = -13
   Font.Name = 'Segoe UI'
+  LCLVersion = '4.8.0.0'
   ParentBackground = False
   ParentColor = False
+  ParentFont = False
   TabOrder = 0
   DesignLeft = 280
   DesignTop = 140
@@ -83,8 +85,8 @@ object FraTactics: TFraTactics
       Width = 142
       Anchors = [akTop, akRight]
       Caption = 'Auto-Pick Best XI'
-      OnClick = btnAutoPickClick
       TabOrder = 1
+      OnClick = btnAutoPickClick
     end
     object btnClearXI: TButton
       Left = 904
@@ -93,8 +95,8 @@ object FraTactics: TFraTactics
       Width = 100
       Anchors = [akTop, akRight]
       Caption = 'Clear XI'
-      OnClick = btnClearXIClick
       TabOrder = 2
+      OnClick = btnClearXIClick
     end
   end
   object pnlBody: TPanel
@@ -136,7 +138,7 @@ object FraTactics: TFraTactics
       object lblFormation: TLabel
         Left = 14
         Height = 16
-        Top = 44
+        Top = 41
         Width = 208
         AutoSize = False
         Caption = 'FORMATION'
@@ -148,14 +150,14 @@ object FraTactics: TFraTactics
         Top = 62
         Width = 208
         ItemHeight = 17
-        OnChange = cbFormationChange
         Style = csDropDownList
         TabOrder = 0
+        OnChange = cbFormationChange
       end
       object lblMentality: TLabel
         Left = 14
         Height = 16
-        Top = 98
+        Top = 95
         Width = 208
         AutoSize = False
         Caption = 'MENTALITY'
@@ -167,14 +169,14 @@ object FraTactics: TFraTactics
         Top = 116
         Width = 208
         ItemHeight = 17
-        OnChange = cbStyleChange
         Style = csDropDownList
         TabOrder = 1
+        OnChange = cbStyleChange
       end
       object lblPassing: TLabel
         Left = 14
         Height = 16
-        Top = 152
+        Top = 149
         Width = 208
         AutoSize = False
         Caption = 'PASSING STYLE'
@@ -186,14 +188,14 @@ object FraTactics: TFraTactics
         Top = 170
         Width = 208
         ItemHeight = 17
-        OnChange = cbStyleChange
         Style = csDropDownList
         TabOrder = 2
+        OnChange = cbStyleChange
       end
       object lblPressing: TLabel
         Left = 14
         Height = 16
-        Top = 206
+        Top = 203
         Width = 208
         AutoSize = False
         Caption = 'PRESSING INTENSITY'
@@ -205,14 +207,14 @@ object FraTactics: TFraTactics
         Top = 224
         Width = 208
         ItemHeight = 17
-        OnChange = cbStyleChange
         Style = csDropDownList
         TabOrder = 3
+        OnChange = cbStyleChange
       end
       object lblTempo: TLabel
         Left = 14
         Height = 16
-        Top = 260
+        Top = 257
         Width = 208
         AutoSize = False
         Caption = 'MATCH TEMPO'
@@ -224,9 +226,9 @@ object FraTactics: TFraTactics
         Top = 278
         Width = 208
         ItemHeight = 17
-        OnChange = cbStyleChange
         Style = csDropDownList
         TabOrder = 4
+        OnChange = cbStyleChange
       end
       object pnlTeamRatings: TPanel
         Left = 14
@@ -337,7 +339,7 @@ object FraTactics: TFraTactics
         TabOrder = 0
         object lblBenchHeader: TLabel
           Left = 8
-          Height = 18
+          Height = 17
           Top = 4
           Width = 412
           Align = alTop
@@ -349,8 +351,8 @@ object FraTactics: TFraTactics
         end
         object pbBench: TPaintBox
           Left = 4
-          Height = 54
-          Top = 22
+          Height = 51
+          Top = 25
           Width = 420
           Align = alClient
           BorderSpacing.Around = 4
@@ -401,18 +403,18 @@ object FraTactics: TFraTactics
           Top = 36
           Width = 114
           ItemHeight = 17
-          OnChange = cbPosFilterChange
           Style = csDropDownList
           TabOrder = 0
+          OnChange = cbPosFilterChange
         end
         object edtSearch: TEdit
           Left = 132
           Height = 25
           Top = 36
           Width = 166
-          OnChange = edtSearchChange
           TabOrder = 1
           TextHint = 'Search player...'
+          OnChange = edtSearchChange
         end
       end
       object lstSquad: TListBox
@@ -424,13 +426,12 @@ object FraTactics: TFraTactics
         BorderStyle = bsNone
         Color = 3876379
         ItemHeight = 36
+        Style = lbOwnerDrawFixed
+        TabOrder = 1
         OnClick = lstSquadClick
         OnDblClick = lstSquadDblClick
         OnDrawItem = lstSquadDrawItem
-        Style = lbOwnerDrawFixed
-        TabOrder = 1
       end
     end
   end
 end
-

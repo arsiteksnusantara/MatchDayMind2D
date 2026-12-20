@@ -14,10 +14,11 @@ object FrmPlayerProfile: TFrmPlayerProfile
   Font.Height = -13
   Font.Name = 'Segoe UI'
   KeyPreview = True
+  ParentDoubleBuffered = False
+  Position = poMainFormCenter
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnKeyDown = FormKeyDown
-  Position = poMainFormCenter
-  LCLVersion = '3.4.0.0'
   object pnlFrame: TPanel
     Left = 1
     Height = 518
@@ -199,7 +200,7 @@ object FrmPlayerProfile: TFrmPlayerProfile
       object lblCondCaption: TLabel
         Left = 16
         Height = 14
-        Top = 6
+        Top = 3
         Width = 156
         AutoSize = False
         Caption = 'CONDITION'
@@ -218,7 +219,7 @@ object FrmPlayerProfile: TFrmPlayerProfile
       object lblSharpCaption: TLabel
         Left = 190
         Height = 14
-        Top = 6
+        Top = 3
         Width = 156
         AutoSize = False
         Caption = 'SHARPNESS'
@@ -237,7 +238,7 @@ object FrmPlayerProfile: TFrmPlayerProfile
       object lblMoraleCaption: TLabel
         Left = 364
         Height = 14
-        Top = 6
+        Top = 3
         Width = 156
         AutoSize = False
         Caption = 'MORALE'
@@ -256,7 +257,7 @@ object FrmPlayerProfile: TFrmPlayerProfile
       object lblFormCaption: TLabel
         Left = 538
         Height = 14
-        Top = 6
+        Top = 3
         Width = 200
         AutoSize = False
         Caption = 'RECENT FORM'
@@ -303,7 +304,7 @@ object FrmPlayerProfile: TFrmPlayerProfile
         TabOrder = 0
         object lblAttrsHeader: TLabel
           Left = 12
-          Height = 24
+          Height = 17
           Top = 12
           Width = 420
           Align = alTop
@@ -312,8 +313,8 @@ object FrmPlayerProfile: TFrmPlayerProfile
         end
         object pbAttributes: TPaintBox
           Left = 12
-          Height = 262
-          Top = 36
+          Height = 269
+          Top = 29
           Width = 420
           Align = alClient
           OnPaint = pbAttributesPaint
@@ -349,7 +350,7 @@ object FrmPlayerProfile: TFrmPlayerProfile
           TabOrder = 0
           object lblContractHeader: TLabel
             Left = 12
-            Height = 22
+            Height = 17
             Top = 12
             Width = 254
             Align = alTop
@@ -427,7 +428,7 @@ object FrmPlayerProfile: TFrmPlayerProfile
           TabOrder = 1
           object lblStatsHeader: TLabel
             Left = 12
-            Height = 22
+            Height = 17
             Top = 12
             Width = 254
             Align = alTop
@@ -501,8 +502,8 @@ object FrmPlayerProfile: TFrmPlayerProfile
         Top = 12
         Width = 132
         Caption = 'Make Offer'
-        OnClick = btnPrimaryActionClick
         TabOrder = 0
+        OnClick = btnPrimaryActionClick
       end
       object btnSecondaryAction: TButton
         Left = 156
@@ -510,8 +511,8 @@ object FrmPlayerProfile: TFrmPlayerProfile
         Top = 12
         Width = 132
         Caption = 'Add Shortlist'
-        OnClick = btnSecondaryActionClick
         TabOrder = 1
+        OnClick = btnSecondaryActionClick
       end
       object btnTertiaryAction: TButton
         Left = 296
@@ -519,8 +520,8 @@ object FrmPlayerProfile: TFrmPlayerProfile
         Top = 12
         Width = 120
         Caption = 'Scout Player'
-        OnClick = btnTertiaryActionClick
         TabOrder = 2
+        OnClick = btnTertiaryActionClick
       end
       object btnClose: TButton
         Left = 638
@@ -528,12 +529,10 @@ object FrmPlayerProfile: TFrmPlayerProfile
         Top = 12
         Width = 104
         Anchors = [akTop, akRight]
-        Cancel = True
         Caption = 'Close'
-        Default = True
         ModalResult = 11
-        OnClick = btnCloseClick
         TabOrder = 3
+        OnClick = btnCloseClick
       end
     end
   end

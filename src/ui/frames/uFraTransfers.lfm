@@ -6,12 +6,13 @@ object FraTransfers: TFraTransfers
   ClientHeight = 620
   ClientWidth = 1020
   Color = 2758415
-  DoubleBuffered = True
   Font.Color = 16381425
   Font.Height = -13
   Font.Name = 'Segoe UI'
+  LCLVersion = '4.8.0.0'
   ParentBackground = False
   ParentColor = False
+  ParentFont = False
   TabOrder = 0
   DesignLeft = 280
   DesignTop = 140
@@ -73,8 +74,8 @@ object FraTransfers: TFraTransfers
       Width = 98
       Anchors = [akTop, akRight]
       Caption = 'Market'
-      OnClick = btnTabMarketClick
       TabOrder = 0
+      OnClick = btnTabMarketClick
     end
     object btnTabShortlist: TButton
       Left = 802
@@ -83,8 +84,8 @@ object FraTransfers: TFraTransfers
       Width = 98
       Anchors = [akTop, akRight]
       Caption = 'Shortlist'
-      OnClick = btnTabShortlistClick
       TabOrder = 1
+      OnClick = btnTabShortlistClick
     end
     object btnTabOffers: TButton
       Left = 906
@@ -93,8 +94,8 @@ object FraTransfers: TFraTransfers
       Width = 98
       Anchors = [akTop, akRight]
       Caption = 'Offers'
-      OnClick = btnTabOffersClick
       TabOrder = 2
+      OnClick = btnTabOffersClick
     end
   end
   object pnlBody: TPanel
@@ -143,9 +144,9 @@ object FraTransfers: TFraTransfers
           Top = 11
           Width = 118
           ItemHeight = 17
-          OnChange = FilterControlChange
           Style = csDropDownList
           TabOrder = 0
+          OnChange = FilterControlChange
         end
         object cbMarketFilter: TComboBox
           Left = 136
@@ -153,9 +154,9 @@ object FraTransfers: TFraTransfers
           Top = 11
           Width = 160
           ItemHeight = 17
-          OnChange = FilterControlChange
           Style = csDropDownList
           TabOrder = 1
+          OnChange = FilterControlChange
         end
         object cbAgeFilter: TComboBox
           Left = 304
@@ -163,9 +164,9 @@ object FraTransfers: TFraTransfers
           Top = 11
           Width = 140
           ItemHeight = 17
-          OnChange = FilterControlChange
           Style = csDropDownList
           TabOrder = 2
+          OnChange = FilterControlChange
         end
         object cbSortMode: TComboBox
           Left = 452
@@ -173,9 +174,9 @@ object FraTransfers: TFraTransfers
           Top = 11
           Width = 160
           ItemHeight = 17
-          OnChange = FilterControlChange
           Style = csDropDownList
           TabOrder = 3
+          OnChange = FilterControlChange
         end
         object edtSearch: TEdit
           Left = 620
@@ -183,9 +184,9 @@ object FraTransfers: TFraTransfers
           Top = 11
           Width = 266
           Anchors = [akTop, akLeft, akRight]
-          OnChange = FilterControlChange
           TabOrder = 4
           TextHint = 'Search player, position, or club...'
+          OnChange = FilterControlChange
         end
         object btnResetFilters: TButton
           Left = 894
@@ -194,8 +195,8 @@ object FraTransfers: TFraTransfers
           Width = 92
           Anchors = [akTop, akRight]
           Caption = 'Reset'
-          OnClick = btnResetFiltersClick
           TabOrder = 5
+          OnClick = btnResetFiltersClick
         end
       end
       object pnlColHeader: TPanel
@@ -229,11 +230,11 @@ object FraTransfers: TFraTransfers
         BorderStyle = bsNone
         Color = 3876379
         ItemHeight = 36
+        Style = lbOwnerDrawFixed
+        TabOrder = 2
         OnDblClick = lstMarketDblClick
         OnDrawItem = lstMarketDrawItem
         OnSelectionChange = lstMarketSelectionChange
-        Style = lbOwnerDrawFixed
-        TabOrder = 2
       end
       object pnlMarketActions: TPanel
         Left = 0
@@ -266,8 +267,8 @@ object FraTransfers: TFraTransfers
           Width = 112
           Anchors = [akTop, akRight]
           Caption = 'Player Profile'
-          OnClick = btnViewProfileClick
           TabOrder = 0
+          OnClick = btnViewProfileClick
         end
         object btnScoutPlayer: TButton
           Left = 594
@@ -276,8 +277,8 @@ object FraTransfers: TFraTransfers
           Width = 116
           Anchors = [akTop, akRight]
           Caption = 'Scout Player'
-          OnClick = btnScoutPlayerClick
           TabOrder = 1
+          OnClick = btnScoutPlayerClick
         end
         object btnToggleShortlist: TButton
           Left = 718
@@ -286,8 +287,8 @@ object FraTransfers: TFraTransfers
           Width = 128
           Anchors = [akTop, akRight]
           Caption = 'Add Shortlist'
-          OnClick = btnToggleShortlistClick
           TabOrder = 2
+          OnClick = btnToggleShortlistClick
         end
         object btnMakeOffer: TButton
           Left = 854
@@ -296,8 +297,8 @@ object FraTransfers: TFraTransfers
           Width = 130
           Anchors = [akTop, akRight]
           Caption = 'Make Offer'
-          OnClick = btnMakeOfferClick
           TabOrder = 3
+          OnClick = btnMakeOfferClick
         end
       end
     end
@@ -345,9 +346,9 @@ object FraTransfers: TFraTransfers
           Width = 174
           Anchors = [akTop, akRight]
           ItemHeight = 17
-          OnChange = cbOfferFilterChange
           Style = csDropDownList
           TabOrder = 0
+          OnChange = cbOfferFilterChange
         end
       end
       object pnlOffersColHeader: TPanel
@@ -381,11 +382,11 @@ object FraTransfers: TFraTransfers
         BorderStyle = bsNone
         Color = 3876379
         ItemHeight = 38
+        Style = lbOwnerDrawFixed
+        TabOrder = 2
         OnDblClick = lstOffersDblClick
         OnDrawItem = lstOffersDrawItem
         OnSelectionChange = lstOffersSelectionChange
-        Style = lbOwnerDrawFixed
-        TabOrder = 2
       end
       object pnlOfferActions: TPanel
         Left = 0
@@ -418,8 +419,8 @@ object FraTransfers: TFraTransfers
           Width = 116
           Anchors = [akTop, akRight]
           Caption = 'Player Profile'
-          OnClick = btnOfferProfileClick
           TabOrder = 0
+          OnClick = btnOfferProfileClick
         end
         object btnAcceptOffer: TButton
           Left = 624
@@ -428,8 +429,8 @@ object FraTransfers: TFraTransfers
           Width = 114
           Anchors = [akTop, akRight]
           Caption = 'Accept Bid'
-          OnClick = btnAcceptOfferClick
           TabOrder = 1
+          OnClick = btnAcceptOfferClick
         end
         object btnRejectOffer: TButton
           Left = 746
@@ -438,8 +439,8 @@ object FraTransfers: TFraTransfers
           Width = 114
           Anchors = [akTop, akRight]
           Caption = 'Reject Bid'
-          OnClick = btnRejectOfferClick
           TabOrder = 2
+          OnClick = btnRejectOfferClick
         end
         object btnCancelOffer: TButton
           Left = 868
@@ -448,11 +449,10 @@ object FraTransfers: TFraTransfers
           Width = 116
           Anchors = [akTop, akRight]
           Caption = 'Withdraw Bid'
-          OnClick = btnCancelOfferClick
           TabOrder = 3
+          OnClick = btnCancelOfferClick
         end
       end
     end
   end
 end
-

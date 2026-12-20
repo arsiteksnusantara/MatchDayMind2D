@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
-  LCLType,
+  LCLType, uCtrlCyberButton,
   uUITheme;
 
 type
@@ -130,6 +130,7 @@ begin
   btnCancel.Font.Name   := UI_FONT_NAME;
   btnCancel.Font.Size   := UI_FONT_SM;
   btnCancel.Font.Style  := [];
+  TCyberButtonStyler.ApplyTo(Self);
 end;
 
 function TFrmConfirmDialog.GetAccentColorForMode(

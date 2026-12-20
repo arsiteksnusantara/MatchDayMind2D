@@ -9,8 +9,10 @@ object FraInbox: TFraInbox
   Font.Color = 16381425
   Font.Height = -13
   Font.Name = 'Segoe UI'
+  LCLVersion = '4.8.0.0'
   ParentBackground = False
   ParentColor = False
+  ParentFont = False
   TabOrder = 0
   DesignLeft = 320
   DesignTop = 160
@@ -61,9 +63,9 @@ object FraInbox: TFraInbox
       Width = 148
       Anchors = [akTop, akRight]
       ItemHeight = 17
-      OnChange = cbCategoryChange
       Style = csDropDownList
       TabOrder = 0
+      OnChange = cbCategoryChange
     end
     object chkUnreadOnly: TCheckBox
       Left = 616
@@ -72,8 +74,8 @@ object FraInbox: TFraInbox
       Width = 98
       Anchors = [akTop, akRight]
       Caption = 'Unread Only'
-      OnChange = chkUnreadOnlyChange
       TabOrder = 1
+      OnChange = chkUnreadOnlyChange
     end
     object btnMarkAllRead: TButton
       Left = 724
@@ -82,8 +84,8 @@ object FraInbox: TFraInbox
       Width = 114
       Anchors = [akTop, akRight]
       Caption = 'Mark All Read'
-      OnClick = btnMarkAllReadClick
       TabOrder = 2
+      OnClick = btnMarkAllReadClick
     end
     object btnPrune: TButton
       Left = 846
@@ -92,8 +94,8 @@ object FraInbox: TFraInbox
       Width = 98
       Anchors = [akTop, akRight]
       Caption = 'Clean Read'
-      OnClick = btnPruneClick
       TabOrder = 3
+      OnClick = btnPruneClick
     end
   end
   object pnlBody: TPanel
@@ -132,10 +134,10 @@ object FraInbox: TFraInbox
         BorderStyle = bsNone
         Color = 3876379
         ItemHeight = 58
-        OnDrawItem = lstMessagesDrawItem
-        OnSelectionChange = lstMessagesSelectionChange
         Style = lbOwnerDrawFixed
         TabOrder = 0
+        OnDrawItem = lstMessagesDrawItem
+        OnSelectionChange = lstMessagesSelectionChange
       end
     end
     object pnlDetailPane: TPanel
@@ -219,7 +221,6 @@ object FraInbox: TFraInbox
           Width = 536
           Anchors = [akTop, akLeft, akRight]
           AutoSize = False
-          Caption = ''
           ParentColor = False
         end
       end
@@ -269,9 +270,9 @@ object FraInbox: TFraInbox
           Top = 13
           Width = 132
           Caption = 'Accept Offer'
-          OnClick = btnActionPrimaryClick
           TabOrder = 0
           Visible = False
+          OnClick = btnActionPrimaryClick
         end
         object btnActionSecondary: TButton
           Left = 156
@@ -279,9 +280,9 @@ object FraInbox: TFraInbox
           Top = 13
           Width = 120
           Caption = 'Reject Offer'
-          OnClick = btnActionSecondaryClick
           TabOrder = 1
           Visible = False
+          OnClick = btnActionSecondaryClick
         end
         object btnToggleRead: TButton
           Left = 344
@@ -290,8 +291,8 @@ object FraInbox: TFraInbox
           Width = 108
           Anchors = [akTop, akRight]
           Caption = 'Mark Unread'
-          OnClick = btnToggleReadClick
           TabOrder = 2
+          OnClick = btnToggleReadClick
         end
         object btnDeleteMsg: TButton
           Left = 460
@@ -300,11 +301,10 @@ object FraInbox: TFraInbox
           Width = 92
           Anchors = [akTop, akRight]
           Caption = 'Delete'
-          OnClick = btnDeleteMsgClick
           TabOrder = 3
+          OnClick = btnDeleteMsgClick
         end
       end
     end
   end
 end
-

@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, ExtCtrls, StdCtrls,
-  LCLType, Math,
+  LCLType, Math, uCtrlCyberButton,
   uAppConstants, uGameTypes,
   uModelPlayer, uModelClub, uModelTransfer, uGameState,
   uTransferEngine, uScoutingEngine, uEconomyEngine,
@@ -277,6 +277,7 @@ begin
   lstOffers.Font.Name      := UI_FONT_NAME;
   lstOffers.Font.Size      := UI_FONT_SM;
   lstOffers.Font.Color     := CLR_TEXT_PRIMARY;
+  TCyberButtonStyler.ApplyTo(Self);
 end;
 
 procedure TFraTransfers.SwitchTab(ATab: TTransferHubTab);
