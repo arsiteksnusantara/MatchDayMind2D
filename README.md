@@ -7,8 +7,7 @@ A 2D football club management simulation game built with Lazarus / Free Pascal f
 
 ---
 
-<img width="1355" height="686" alt="matchday" src="https://github.com/user-attachments/assets/8f74e9d3-dc6e-4f4e-a52a-98d5cac11778" />
-
+<img width="1355" height="658" alt="matchday" src="https://github.com/user-attachments/assets/f1b7bbe7-6157-4519-9a0e-3d96409385f6" />
 
 ## BUILDING FROM SOURCE
 
